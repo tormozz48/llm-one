@@ -2,6 +2,17 @@
 
 Новые записи сверху.
 
+## 2026-12-06. Тесты ядра
+
+- Тесты на встроенных `node:test` и `node:assert/strict`, без сторонних библиотек. Файлы
+  `*.test.ts` рядом с кодом, запуск `npm test` (через `node --import tsx --test`).
+  Покрытие `npm run test:coverage`: ~100% строк по всем модулям, кроме сетевого
+  `RusLitDocumentSource` (он не тестируется, чтобы не ходить в сеть).
+- Фейки доменных портов для тестов use cases: `src/testing/fakes.ts`.
+- `npm test` добавлен в CI и в `npm run check`.
+- Тесты нашли баг: две `BigramModel` нельзя было создать в одном процессе из-за
+  фиксированного имени tfjs-переменной. Имя убрано.
+
 ## 2026-12-06. Шаг 2: биграммная модель
 
 - Интерфейсы `LanguageModel` и `ModelTrainer`, `LossEstimator`, `Sampler` (температура, top-k).

@@ -17,12 +17,16 @@ description: Workflow for implementing the next step of the llm-one plan (branch
      Model math that needs tensors lives in `infrastructure` (or a dedicated `model` context
      behind interfaces) so the domain stays testable.
 4. Keep it small and readable: this is a teaching codebase. No speculative abstractions.
+   Add tests (`node:test` + `node:assert/strict`) for every new domain class, use case
+   (with fakes from `src/testing/fakes.ts`) and tfjs model (shapes, initial loss ln V,
+   loss decreases on a learnable pattern, no tensor leaks).
 5. Write `docs/NN-<name>.md` in Russian: what was built, the concept explained from first
    principles (formulas where useful), how to run it, what output to expect. Link it from
    `README.md`.
-6. Mark the step done in `docs/PLAN.md` (plus any new decisions) and add a dated entry at the
+6. Mark the step done in `docs/PLAN.md` (oxfmt pads the table columns, so edit the row
+   itself rather than search-and-replace an exact string; verify the diff) (plus any new decisions) and add a dated entry at the
    top of `docs/CHANGELOG.md`: what changed, results (loss, speed, samples), open questions.
-7. `npm run format && npm run check` until it passes. Run the new CLI and paste key output
+7. `npm run format && npm run check` (includes tests) until it passes. Run the new CLI and paste key output
    into the doc.
 8. Commit, push, open a PR to `main`. Then stop and explain the step to the user; wait for
    their go-ahead before the next step.
