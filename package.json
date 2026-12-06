@@ -7,6 +7,7 @@
   "type": "module",
   "scripts": {
     "data": "tsx src/cli/download-corpus.ts",
+    "prepare-dataset": "tsx src/cli/prepare-dataset.ts",
     "check-backend": "tsx src/cli/check-backend.ts",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --deny-warnings",

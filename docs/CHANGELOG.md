@@ -2,6 +2,15 @@
 
 Новые записи сверху.
 
+## 2026-12-06. Шаг 1: символьный токенизатор, train/val и батчи
+
+- Интерфейс `Tokenizer` и `CharTokenizer`: словарь из 161 токена (160 символов с частотой
+  50+ и `<unk>`), в `<unk>` ушло 417 символов из 17 млн. Словарь в `data/tokenizer.json`.
+- `TokenDataset.split`: каждый 10-й кусок по 100 000 токенов в validation
+  (train 15 382 998, val 1 700 000).
+- `TokenDataset.sampleBatch` с сидированным `Random`: x и y сдвинуты на 1 токен.
+- `npm run prepare-dataset` (~2 с).
+
 ## 2026-12-06. Настройки gh
 
 - `.claude/settings.json`: разрешён `env -u GH_TOKEN gh pr create` без подтверждения.

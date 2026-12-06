@@ -8,3 +8,4 @@
 Полный план и статус: [docs/PLAN.md](docs/PLAN.md). История: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 0. [Каркас проекта и данные](docs/00-setup.md)
+1. [Символьный токенизатор, train/val и батчи](docs/01-tokenizer.md)
