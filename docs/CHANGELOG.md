@@ -2,6 +2,11 @@
 
 Новые записи сверху.
 
+## 2026-12-06. Настройки gh
+
+- `.claude/settings.json`: разрешён `env -u GH_TOKEN gh pr create` без подтверждения.
+- В `AGENTS.md` записан обход недействительного `GH_TOKEN` в окружении сессии.
+
 ## 2026-12-06. Инфраструктура (0.1)
 
 - CI на GitHub Actions: `npm run lint` на каждый PR и push в `main`.

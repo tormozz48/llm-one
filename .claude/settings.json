@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "allow": ["Bash(env -u GH_TOKEN gh pr create:*)"]
+  }
+}

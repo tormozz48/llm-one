@@ -25,6 +25,8 @@ npm run check-backend  # tfjs WASM sanity check
 ## Rules
 
 - `main` is protected. Work on a branch, open a PR; CI runs `npm run lint`.
+- The session env may carry an invalid `GH_TOKEN`: run `env -u GH_TOKEN gh ...` (e.g.
+  `env -u GH_TOKEN gh pr create`, allowed in `.claude/settings.json`) to use the keyring login.
 - OOP, DDD layers, SOLID. Dependencies point inward:
   `cli → application → domain`; `infrastructure` implements `domain` interfaces (`ports.ts`).
   `domain` has no I/O and no tfjs.
