@@ -19,6 +19,7 @@ npm install
 npm run check          # tsc + oxlint (warnings fail) + oxfmt --check; must pass before a PR
 npm run format         # apply oxfmt
 npm run data           # download corpus to data/ (gitignored)
+npm run prepare-dataset  # build char vocabulary, train/val split, sample batch
 npm run check-backend  # tfjs WASM sanity check
 ```
 
