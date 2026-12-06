@@ -1,0 +1,28 @@
+{
+  "name": "llm-one",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tiny Russian GPT in TypeScript, built step by step",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "data": "tsx src/cli/download-corpus.ts",
+    "check-backend": "tsx src/cli/check-backend.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
