@@ -1,0 +1,24 @@
+---
+name: tfjs-wasm
+description: Gotchas of @tensorflow/tfjs with the WASM backend in this project (imports, missing gradient kernels, memory). Use when writing or debugging tensor/model/training code.
+---
+
+# tfjs + WASM in llm-one
+
+- Import tfjs only through `src/infrastructure/tensor/TensorBackend.ts` (`tf` export) and call
+  `await new TensorBackend().init()` before creating any tensor. Creating tensors first falls
+  back to the slow `cpu` backend (prints a "Hi, looks like you are running TensorFlow.js in
+  Node.js" warning).
+- Use the full `@tensorflow/tfjs` package, not `@tensorflow/tfjs-core`: core alone does not
+  register gradients and chained ops, and its ESM files cannot be deep-imported under tsx.
+- `@tensorflow/tfjs-node` is not used: unmaintained since Jan 2025, native install script is
+  blocked by npm 12, vulnerable deps.
+- WASM has no `UnsortedSegmentSum` kernel, so `tf.gather` has no gradient. Embedding lookup
+  for trainable tables: `tf.matMul(tf.oneHot(ids, vocab).cast('float32'), table)`.
+  `gather` is fine at inference time (no gradient needed).
+- `optimizer.minimize(f, true)` returns the loss tensor directly (not `{ value }`).
+- Wrap per-step work in `tf.tidy` and dispose returned tensors; check `tf.memory().numTensors`
+  stays flat across training steps.
+- Reference speed on M1: 256x256 matMul ~1 ms (wasm) vs ~36 ms (cpu).
+- An uncaught error prints the whole minified emscripten module; read the tail of the output
+  (`2>&1 | tail -c 1500`).
