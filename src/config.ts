@@ -14,4 +14,16 @@ export const config = {
     valEvery: 10,
     seed: 42,
   },
+  bigram: {
+    steps: 1000,
+    batchSize: 32,
+    blockSize: 64,
+    learningRate: 0.1,
+    evalInterval: 100,
+    evalBatches: 20,
+  },
+  generation: {
+    prompt: 'Князь ',
+    maxTokens: 200,
+  },
 } as const;
