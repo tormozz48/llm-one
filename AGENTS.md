@@ -16,7 +16,9 @@ so code stays simple and every step is explained.
 
 ```bash
 npm install
-npm run check          # tsc + oxlint (warnings fail) + oxfmt --check; must pass before a PR
+npm run check          # tsc + oxlint (warnings fail) + oxfmt --check + tests; must pass before a PR
+npm test               # node:test + node:assert, files src/**/*.test.ts
+npm run test:coverage  # same with built-in coverage report
 npm run format         # apply oxfmt
 npm run data           # download corpus to data/ (gitignored)
 npm run prepare-dataset  # build char vocabulary, train/val split, sample batch
@@ -26,7 +28,10 @@ npm run check-backend  # tfjs WASM sanity check
 
 ## Rules
 
-- `main` is protected. Work on a branch, open a PR; CI runs `npm run lint`.
+- `main` is protected. Work on a branch, open a PR; CI runs `npm run lint` and `npm test`.
+- Tests: only Node built-ins (`node:test`, `node:assert/strict`), no test libraries. Put
+  `X.test.ts` next to the code; shared fakes of domain ports live in `src/testing/fakes.ts`.
+  New code comes with tests.
 - The session env may carry an invalid `GH_TOKEN`: run `env -u GH_TOKEN gh ...` (e.g.
   `env -u GH_TOKEN gh pr create`, allowed in `.claude/settings.json`) to use the keyring login.
 - OOP, DDD layers, SOLID. Dependencies point inward:

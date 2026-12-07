@@ -14,7 +14,7 @@ export class BigramModel extends TfjsLanguageModel {
   constructor(vocabSize: number) {
     super(vocabSize);
     // Zeros: every next token starts equally likely, loss = ln(V).
-    this.table = tf.variable(tf.zeros([vocabSize, vocabSize]), true, 'bigram_table');
+    this.table = tf.variable(tf.zeros([vocabSize, vocabSize]));
   }
 
   get variables(): tf.Variable[] {
