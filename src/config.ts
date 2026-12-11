@@ -22,6 +22,19 @@ export const config = {
     evalInterval: 100,
     evalBatches: 20,
   },
+  attention: {
+    contextSize: 64,
+    embedSize: 64,
+    headSize: 64,
+    steps: 2000,
+    batchSize: 32,
+    blockSize: 64,
+    learningRate: 3e-3,
+    evalInterval: 250,
+    evalBatches: 20,
+    // Text whose attention weights are printed after training.
+    probe: 'Мой дядя самых честных правил',
+  },
   autograd: {
     // The 11 most frequent characters; everything else becomes <unk>, so V = 12.
     alphabet: [' ', 'а', 'в', 'е', 'и', 'л', 'н', 'о', 'р', 'с', 'т'],

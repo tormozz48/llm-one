@@ -14,8 +14,8 @@
 | 2   | Биграммная модель: логиты, softmax, cross-entropy, цикл обучения, генерация (температура, top-k) | ✅ готово ([docs](02-bigram.md))    |
 | 2.1 | Тесты ядра на `node:test` + `node:assert`, запуск в CI                                           | ✅ готово                           |
 | 3   | Свой мини-autograd на скалярах, чтобы понять backprop                                            | ✅ готово ([docs](03-autograd.md))  |
-| 4   | Self-attention: Q/K/V, каузальная маска, одна голова                                             | ⏳ следующий                        |
-| 5   | Блок трансформера: multi-head, MLP, residual, LayerNorm → маленький GPT                          |                                     |
+| 4   | Self-attention: Q/K/V, каузальная маска, одна голова                                             | ✅ готово ([docs](04-attention.md)) |
+| 5   | Блок трансформера: multi-head, MLP, residual, LayerNorm → маленький GPT                          | ⏳ следующий                        |
 | 6   | Позиционные кодировки: обучаемые, затем RoPE                                                     |                                     |
 | 7   | Обучение всерьёз: AdamW, warmup + cosine LR, gradient clipping, val loss, чекпоинты              |                                     |
 | 8   | Свой BPE-токенизатор и переобучение                                                              |                                     |
@@ -37,6 +37,7 @@
   `TfjsLanguageModel` и определяют только `forward` (ids → логиты). Оптимизатор Adam.
 - Чекпоинты (сохранение весов) откладываем до шага 7.
 - Свой autograd (`domain/autograd`) учебный: модели дальше обучаются на tfjs.
+- В шаге 4 позиции кодируются обучаемыми эмбеддингами (как в GPT-2); RoPE в шаге 6.
 - Тесты только на встроенных средствах Node (`node:test`, `node:assert`), часть CI.
 - Стиль кода: ООП, слои DDD, SOLID. Линтер `oxlint`, форматтер `oxfmt`.
 - Процесс: `main` защищена, каждая задача в своей ветке через PR, CI запускает lint.
