@@ -23,6 +23,7 @@ npm run format         # apply oxfmt
 npm run data           # download corpus to data/ (gitignored)
 npm run prepare-dataset  # build char vocabulary, train/val split, sample batch
 npm run train-bigram   # counting vs gradient-descent bigram, samples (~50 s)
+npm run autograd-demo  # own scalar autograd vs numeric vs tfjs, tiny MLP training (~30 s)
 npm run check-backend  # tfjs WASM sanity check
 ```
 

@@ -22,6 +22,17 @@ export const config = {
     evalInterval: 100,
     evalBatches: 20,
   },
+  autograd: {
+    // The 11 most frequent characters; everything else becomes <unk>, so V = 12.
+    alphabet: [' ', 'а', 'в', 'е', 'и', 'л', 'н', 'о', 'р', 'с', 'т'],
+    hiddenSize: 16,
+    steps: 600,
+    batchSize: 8,
+    blockSize: 8,
+    learningRate: 1.0,
+    evalInterval: 200,
+    evalBatches: 30,
+  },
   generation: {
     prompt: 'Князь ',
     maxTokens: 200,
