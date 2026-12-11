@@ -10,3 +10,4 @@
 0. [Каркас проекта и данные](docs/00-setup.md)
 1. [Символьный токенизатор, train/val и батчи](docs/01-tokenizer.md)
 2. [Биграммная модель: softmax, cross-entropy, обучение, генерация](docs/02-bigram.md)
+3. [Свой autograd на скалярах](docs/03-autograd.md)

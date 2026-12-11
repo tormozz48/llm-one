@@ -9,6 +9,7 @@
     "data": "tsx src/cli/download-corpus.ts",
     "prepare-dataset": "tsx src/cli/prepare-dataset.ts",
     "train-bigram": "tsx src/cli/train-bigram.ts",
+    "autograd-demo": "tsx src/cli/autograd-demo.ts",
     "check-backend": "tsx src/cli/check-backend.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
