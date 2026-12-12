@@ -38,15 +38,19 @@ export abstract class TfjsLanguageModel implements LanguageModel {
     tf.tidy(() => this.variables.forEach((v, i) => v.assign(tf.tensor(weights[i], v.shape))));
   }
 
-  /** Loss and dL/dp for every parameter, without updating anything. */
-  gradients(batch: Batch): { loss: number; grads: Float32Array[] } {
-    return tf.tidy(() => {
-      const { value, grads } = tf.variableGrads(() => this.lossTensor(batch), this.variables);
-      return {
-        loss: value.dataSync()[0],
-        grads: this.variables.map((v) => Float32Array.from(grads[v.name].dataSync())),
-      };
-    });
+  /**
+   * Loss and dL/dp for every parameter, without updating anything. Async because
+   * on the GPU (webgpu backend) results can only be read asynchronously.
+   */
+  async gradients(batch: Batch): Promise<{ loss: number; grads: Float32Array[] }> {
+    const { value, grads } = tf.variableGrads(() => this.lossTensor(batch), this.variables);
+    const tensors = [value, ...this.variables.map((v) => grads[v.name])];
+    try {
+      const [loss, ...rest] = await Promise.all(tensors.map((t) => t.data()));
+      return { loss: loss[0], grads: rest.map((g) => Float32Array.from(g)) };
+    } finally {
+      tf.dispose(tensors);
+    }
   }
 
   loss(batch: Batch): number {

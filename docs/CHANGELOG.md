@@ -2,6 +2,17 @@
 
 Новые записи сверху.
 
+## 2026-12-12. Шаг 5.2: обучение на GPU через WebGPU в воркере
+
+- Зависимости `webgpu` (Dawn для Node) и `@tensorflow/tfjs-backend-webgpu`.
+- `TensorBackend('webgpu')` и `TensorBackend.webgpuAvailable()`; бэкенд воркеров задаётся в
+  `ParallelTrainer.create(..., { backend })`. Главный поток остаётся на WASM.
+- `TfjsLanguageModel.gradients()` асинхронный (`await data()`), как требует GPU.
+- Замеры: на GPU быстрее всего 1 воркер (GPT 125 тыс.: 37 мс на шаг против 186 у 4 CPU-воркеров).
+- `train-gpt` теперь: 4 блока × 6 голов, C = 192, контекст 128, 1.87 млн параметров,
+  3000 шагов, ~14 минут. Val loss **1.573** (было 2.008).
+- Тест WebGPU сверяет обновления с однопоточным `TfjsTrainer`; в CI без GPU пропускается.
+
 ## 2026-12-12. Шаг 5.1: data-parallel обучение на worker_threads
 
 - `ParallelTrainer`: батч режется на части (`Batch.split`), воркеры считают градиенты

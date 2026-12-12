@@ -25,6 +25,8 @@ function batch(seed: number, rows = 6): Batch {
   return new Batch(Int32Array.from(inputs), Int32Array.from(targets), rows, 8);
 }
 
+const gpu = await TensorBackend.webgpuAvailable();
+
 const maxDiff = (a: Float32Array[], b: Float32Array[]) =>
   Math.max(...a.map((w, i) => Math.max(...w.map((x, j) => Math.abs(x - b[i][j])))));
 
@@ -53,13 +55,15 @@ describe('data-parallel training', () => {
     assert.equal(attention.name, 'single-head self-attention');
   });
 
-  it('weighted average of slice gradients equals the gradient of the whole batch', () => {
+  it('weighted average of slice gradients equals the gradient of the whole batch', async () => {
     const m = createModel(spec);
     const whole = batch(1);
-    const full = m.gradients(whole);
-    const parts = whole
-      .split(4)
-      .map((s) => ({ share: s.batchSize / whole.batchSize, ...m.gradients(s) }));
+    const full = await m.gradients(whole);
+    const parts = await Promise.all(
+      whole
+        .split(4)
+        .map(async (s) => ({ share: s.batchSize / whole.batchSize, ...(await m.gradients(s)) })),
+    );
     const averaged = full.grads.map((g, p) =>
       g.map((_, j) => parts.reduce((sum, part) => sum + part.share * part.grads[p][j], 0)),
     );
@@ -97,7 +101,7 @@ describe('data-parallel training', () => {
   });
 
   it('reports an error from inside the worker', async () => {
-    const worker = new GradientWorker(spec);
+    const worker = new GradientWorker({ spec, backend: 'wasm' });
     await worker.ready;
     await assert.rejects(worker.gradients([], batch(0)), /gradient worker/);
     await worker.terminate();
@@ -107,8 +111,32 @@ describe('data-parallel training', () => {
     await parallel.step(batch(0));
     const count = tf.memory().numTensors;
     for (let i = 0; i < 2; i++) await parallel.step(batch(i));
-    model.gradients(batch(0));
+    await model.gradients(batch(0));
     model.setWeights(model.getWeights());
     assert.equal(tf.memory().numTensors, count);
   });
+
+  it(
+    'workers on the GPU (webgpu) make the same updates',
+    { skip: !gpu && 'no GPU here' },
+    async () => {
+      const onGpu = createModel(spec);
+      const reference = createModel(spec);
+      const trainer = await ParallelTrainer.create(onGpu, spec, {
+        workers: 2,
+        learningRate: 0.01,
+        backend: 'webgpu',
+      });
+      const single = new TfjsTrainer(reference, 0.01);
+      try {
+        for (let i = 0; i < 3; i++) {
+          const b = batch(i);
+          assert.ok(Math.abs(single.step(b) - (await trainer.step(b))) < 1e-3);
+        }
+        assert.ok(maxDiff(reference.getWeights(), onGpu.getWeights()) < 1e-3);
+      } finally {
+        await trainer.close();
+      }
+    },
+  );
 });

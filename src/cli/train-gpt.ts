@@ -7,13 +7,12 @@ import { Sampler } from '../domain/generation/Sampler.js';
 import { LossEstimator } from '../domain/model/LossEstimator.js';
 import { FileCorpusRepository } from '../infrastructure/corpus/FileCorpusRepository.js';
 import { GptModel } from '../infrastructure/model/GptModel.js';
-import { TfjsTrainer } from '../infrastructure/model/TfjsTrainer.js';
 import { ParallelTrainer } from '../infrastructure/parallel/ParallelTrainer.js';
 import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 
 await new TensorBackend().init();
-const { workers, ...settings } = config.gpt;
+const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
 const { seed } = config.dataset;
 
 const { tokenizer, train, val } = await new LoadDataset(
@@ -24,24 +23,21 @@ const { tokenizer, train, val } = await new LoadDataset(
 
 const modelSettings = { vocabSize: tokenizer.vocabSize, seed, ...settings };
 const model = new GptModel(modelSettings);
-const trainer =
-  workers > 1
-    ? await ParallelTrainer.create(
-        model,
-        { kind: 'gpt', settings: modelSettings },
-        {
-          workers,
-          learningRate: settings.learningRate,
-        },
-      )
-    : new TfjsTrainer(model, settings.learningRate);
+const backend =
+  wanted === 'auto' ? ((await TensorBackend.webgpuAvailable()) ? 'webgpu' : 'wasm') : wanted;
+const workers = workersPerBackend[backend];
+const trainer = await ParallelTrainer.create(
+  model,
+  { kind: 'gpt', settings: modelSettings },
+  { workers, learningRate: settings.learningRate, backend },
+);
 console.log(
   `[${model.name}] ${settings.layers} blocks × ${settings.heads} heads, C = ${settings.embedSize}, ` +
     `context ${settings.contextSize}, ${model.parameterCount().toLocaleString('ru-RU')} parameters`,
 );
 console.log(
-  `Training on ${workers > 1 ? `${workers} worker threads` : 'the main thread'}. ` +
-    'For comparison: bigram val ~2.60, single head (step 4) val ~2.50\n',
+  `Gradients: ${workers} worker thread(s) on ${backend === 'webgpu' ? 'the GPU (WebGPU)' : 'CPU (WASM)'}. ` +
+    'For comparison: bigram val ~2.60, single head (step 4) val ~2.50, step 5 GPT val ~2.01\n',
 );
 
 await new TrainModel(
@@ -56,7 +52,7 @@ await new TrainModel(
   ),
 );
 
-if (trainer instanceof ParallelTrainer) await trainer.close();
+await trainer.close();
 
 const generator = new GenerateText(model, tokenizer);
 for (const temperature of [0.5, 0.8]) {

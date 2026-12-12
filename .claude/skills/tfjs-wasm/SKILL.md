@@ -29,5 +29,6 @@ description: Gotchas of @tensorflow/tfjs with the WASM backend in this project (
 - Threaded WASM build fails in Node ("WASM backend not initialized"). For multi-core use
   `infrastructure/parallel/ParallelTrainer` (worker_threads, data parallel): ~3x on 4
   workers, more workers do not help on M1. Workers load `.ts` via inherited tsx execArgv.
-- WebGPU works in Node via `webgpu` + `@tensorflow/tfjs-backend-webgpu` (import the backend
-  only after defining `navigator.gpu`), 12-32x faster, but `dataSync()` is unsupported.
+- WebGPU: `new TensorBackend('webgpu')` (Dawn via the `webgpu` package). `dataSync()` is
+  unsupported there, so only worker code (async `model.gradients`) runs on the GPU; the
+  main thread stays on WASM. 1 GPU worker is fastest; more workers only queue.
