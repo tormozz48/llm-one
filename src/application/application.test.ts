@@ -107,4 +107,26 @@ describe('TrainModel', () => {
     );
     assert.ok(reports.every((r) => r.trainLoss === 1 && r.valLoss === 1));
   });
+
+  it('continues from startStep and awaits async reports', async () => {
+    const data = new TokenDataset(Uint16Array.from({ length: 200 }, (_, i) => i % 4));
+    const trainer = new CountingTrainer();
+    const saved: number[] = [];
+    await new TrainModel(new FixedNextTokenModel(4, 1, 0), trainer, new LossEstimator(2, 2, 4), {
+      steps: 25,
+      batchSize: 2,
+      blockSize: 4,
+      evalInterval: 10,
+    }).execute(
+      { train: data, val: data },
+      new Random(1),
+      async (r) => {
+        await Promise.resolve();
+        saved.push(r.step);
+      },
+      20,
+    );
+    assert.equal(trainer.steps, 5);
+    assert.deepEqual(saved, [20, 25]);
+  });
 });

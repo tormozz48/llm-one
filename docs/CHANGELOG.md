@@ -2,6 +2,22 @@
 
 Новые записи сверху.
 
+## 2026-12-12. Шаг 7: обучение всерьёз
+
+- `domain/training`: свой `AdamW` (decoupled weight decay, состояние для продолжения),
+  `WarmupCosineSchedule` и `ConstantSchedule`, `clipByGlobalNorm`, тип `Checkpoint` и порт
+  `CheckpointRepository`.
+- `ParallelTrainer` держит веса в `Float32Array`: среднее градиентов → clipping →
+  LR по расписанию → AdamW → веса в модель главного потока. `lastStep` (lr, ‖g‖),
+  `snapshot()`. tfjs-оптимизатор больше не используется.
+- `FileCheckpointRepository`: `checkpoint.json` + float32-бинарники, атомарная запись.
+- `train-gpt`: чекпоинт на каждой оценке и лучший в `-best`, `-- --resume`.
+  Новый `npm run generate -- "текст" [температура] [токены]`.
+- `TrainModel.execute` принимает `startStep` и ждёт асинхронный `onReport`.
+- Та же модель, что в шаге 6: лучший val loss **1.453** против 1.534.
+- 14 новых тестов (всего 125), включая продолжение с чекпоинта без отличий от
+  непрерывного обучения.
+
 ## 2026-12-12. Шаг 6: RoPE
 
 - `RotaryEmbedding`: таблицы cos/sin, поворот q и k по позиции (rotate half, base 10000),

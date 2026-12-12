@@ -5,6 +5,7 @@ import { GptModel } from '../model/GptModel.js';
 import { TfjsTrainer } from '../model/TfjsTrainer.js';
 import { TensorBackend, tf } from '../tensor/TensorBackend.js';
 import { GradientWorker } from './GradientWorker.js';
+import { WarmupCosineSchedule } from '../../domain/training/LearningRateSchedule.js';
 import { createModel, type ModelSpec } from './ModelSpec.js';
 import { ParallelTrainer } from './ParallelTrainer.js';
 
@@ -37,7 +38,12 @@ describe('data-parallel training', () => {
   before(async () => {
     await new TensorBackend().init();
     model = createModel(spec) as GptModel;
-    parallel = await ParallelTrainer.create(model, spec, { workers: 3, learningRate: 0.01 });
+    // tf.train.adam uses ε = 1e-7 (the float32 backend epsilon); match it for comparisons.
+    parallel = await ParallelTrainer.create(model, spec, {
+      workers: 3,
+      learningRate: 0.01,
+      adamW: { epsilon: 1e-7 },
+    });
   });
 
   after(async () => {
@@ -100,6 +106,54 @@ describe('data-parallel training', () => {
     assert.ok(Number.isFinite(loss));
   });
 
+  it('follows the schedule, clips gradients and reports step stats', async () => {
+    const m = createModel(spec);
+    const trainer = await ParallelTrainer.create(m, spec, {
+      workers: 2,
+      learningRate: new WarmupCosineSchedule(0.01, 0.001, 2, 10),
+      clipNorm: 1e-3,
+    });
+    try {
+      await trainer.step(batch(0));
+      const first = trainer.lastStep;
+      await trainer.step(batch(1));
+      assert.equal(first?.learningRate, 0.005);
+      assert.equal(trainer.lastStep?.learningRate, 0.01);
+      assert.ok((trainer.lastStep?.gradNorm ?? 0) > 1e-3);
+      assert.equal(trainer.snapshot().optimizer.step, 2);
+    } finally {
+      await trainer.close();
+    }
+  });
+
+  it('resumes from a snapshot exactly like an uninterrupted run (AdamW)', async () => {
+    const options = { workers: 2, learningRate: 0.01, adamW: { weightDecay: 0.1 } };
+    const a = createModel(spec);
+    const uninterrupted = await ParallelTrainer.create(a, spec, options);
+    const b = createModel(spec);
+    const first = await ParallelTrainer.create(b, spec, options);
+    try {
+      for (let i = 0; i < 3; i++) await uninterrupted.step(batch(i));
+      for (let i = 0; i < 2; i++) await first.step(batch(i));
+      const { weights, optimizer } = first.snapshot();
+      const c = createModel(spec);
+      c.setWeights(weights);
+      const resumed = await ParallelTrainer.create(c, spec, {
+        ...options,
+        optimizerState: optimizer,
+      });
+      try {
+        await resumed.step(batch(2));
+        assert.ok(maxDiff(a.getWeights(), c.getWeights()) < 1e-6);
+      } finally {
+        await resumed.close();
+      }
+    } finally {
+      await uninterrupted.close();
+      await first.close();
+    }
+  });
+
   it('reports an error from inside the worker', async () => {
     const worker = new GradientWorker({ spec, backend: 'wasm' });
     await worker.ready;
@@ -126,14 +180,17 @@ describe('data-parallel training', () => {
         workers: 2,
         learningRate: 0.01,
         backend: 'webgpu',
+        adamW: { epsilon: 1e-7 },
       });
       const single = new TfjsTrainer(reference, 0.01);
       try {
         for (let i = 0; i < 3; i++) {
           const b = batch(i);
-          assert.ok(Math.abs(single.step(b) - (await trainer.step(b))) < 1e-3);
+          const [expected, actual] = [single.step(b), await trainer.step(b)];
+          assert.ok(Math.abs(expected - actual) < 1e-3, `loss ${expected} vs ${actual}`);
         }
-        assert.ok(maxDiff(reference.getWeights(), onGpu.getWeights()) < 1e-3);
+        const gpuDiff = maxDiff(reference.getWeights(), onGpu.getWeights());
+        assert.ok(gpuDiff < 1e-3, `max weight difference ${gpuDiff}`);
       } finally {
         await trainer.close();
       }

@@ -5,16 +5,22 @@ import { config } from '../config.js';
 import { Random } from '../domain/dataset/Random.js';
 import { Sampler } from '../domain/generation/Sampler.js';
 import { LossEstimator } from '../domain/model/LossEstimator.js';
+import { WarmupCosineSchedule } from '../domain/training/LearningRateSchedule.js';
 import { FileCorpusRepository } from '../infrastructure/corpus/FileCorpusRepository.js';
-import { GptModel } from '../infrastructure/model/GptModel.js';
+import { GptModel, type GptSettings } from '../infrastructure/model/GptModel.js';
+import type { ModelSpec } from '../infrastructure/parallel/ModelSpec.js';
 import { ParallelTrainer } from '../infrastructure/parallel/ParallelTrainer.js';
 import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
+import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
+
+// Usage: npm run train-gpt [-- rope|learned] [-- --resume]
+const args = process.argv.slice(2);
+const resume = args.includes('--resume');
+const positionalArg = args.find((a) => !a.startsWith('--'));
 
 await new TensorBackend().init();
-const { backend: wanted, workers: workersPerBackend, ...defaults } = config.gpt;
-const positional = parsePositional(process.argv[2] ?? defaults.positional);
-const settings = { ...defaults, positional };
+const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
 const { seed } = config.dataset;
 
 const { tokenizer, train, val } = await new LoadDataset(
@@ -23,39 +29,86 @@ const { tokenizer, train, val } = await new LoadDataset(
   config.dataset,
 ).execute();
 
-const modelSettings = { vocabSize: tokenizer.vocabSize, seed, ...settings };
+const latest = new FileCheckpointRepository(settings.checkpointDir);
+const best = new FileCheckpointRepository(`${settings.checkpointDir}-best`);
+const checkpoint = resume ? await latest.load() : undefined;
+if (resume && !checkpoint) throw new Error(`no checkpoint in ${settings.checkpointDir}`);
+
+const spec: ModelSpec = (checkpoint?.model as ModelSpec | undefined) ?? {
+  kind: 'gpt',
+  settings: {
+    vocabSize: tokenizer.vocabSize,
+    contextSize: settings.contextSize,
+    embedSize: settings.embedSize,
+    heads: settings.heads,
+    layers: settings.layers,
+    seed,
+    positional: parsePositional(positionalArg ?? settings.positional),
+  },
+};
+const modelSettings = spec.settings as GptSettings;
 const model = new GptModel(modelSettings);
+if (checkpoint) model.setWeights(checkpoint.weights);
+
 const backend =
   wanted === 'auto' ? ((await TensorBackend.webgpuAvailable()) ? 'webgpu' : 'wasm') : wanted;
 const workers = workersPerBackend[backend];
-const trainer = await ParallelTrainer.create(
-  model,
-  { kind: 'gpt', settings: modelSettings },
-  { workers, learningRate: settings.learningRate, backend },
-);
+const { max, min, warmupSteps } = settings.learningRate;
+const trainer = await ParallelTrainer.create(model, spec, {
+  workers,
+  backend,
+  learningRate: new WarmupCosineSchedule(max, min, warmupSteps, settings.steps),
+  adamW: settings.adamW,
+  clipNorm: settings.clipNorm,
+  optimizerState: checkpoint?.optimizer,
+});
+
 console.log(
-  `[${model.name}] ${settings.layers} blocks × ${settings.heads} heads, C = ${settings.embedSize}, ` +
-    `context ${settings.contextSize}, positions: ${settings.positional}, ` +
+  `[${model.name}] ${modelSettings.layers} blocks × ${modelSettings.heads} heads, ` +
+    `C = ${modelSettings.embedSize}, context ${modelSettings.contextSize}, ` +
+    `positions: ${modelSettings.positional}, ` +
     `${model.parameterCount().toLocaleString('ru-RU')} parameters`,
 );
 console.log(
-  `Gradients: ${workers} worker thread(s) on ${backend === 'webgpu' ? 'the GPU (WebGPU)' : 'CPU (WASM)'}. ` +
-    'For comparison: bigram val ~2.60, single head (step 4) val ~2.50, step 5 GPT val ~2.01, learned positions (step 5.2) val ~1.57\n',
+  `AdamW (weight decay ${settings.adamW.weightDecay}), lr warmup ${warmupSteps} steps to ${max}, ` +
+    `cosine to ${min}, clip ${settings.clipNorm}. ${workers} worker(s) on ${backend}.` +
+    (checkpoint ? ` Resuming from step ${checkpoint.step}.` : '') +
+    '\nFor comparison: step 6 (Adam, constant lr 1e-3) val 1.534 after 3000 steps\n',
 );
 
+let bestVal = checkpoint ? ((await best.load())?.valLoss ?? Infinity) : Infinity;
+const startStep = checkpoint?.step ?? 0;
 await new TrainModel(
   model,
   trainer,
   new LossEstimator(settings.evalBatches, settings.batchSize, settings.blockSize),
   settings,
-).execute({ train, val }, new Random(seed), (r) =>
-  console.log(
-    `step ${String(r.step).padStart(5)}: train ${r.trainLoss.toFixed(3)}, val ${r.valLoss.toFixed(3)}` +
-      (r.msPerStep ? `  (${r.msPerStep.toFixed(0)} ms/step)` : ''),
-  ),
+).execute(
+  { train, val },
+  // A different stream of batches after a resume, so the same ones are not repeated.
+  new Random(seed + startStep),
+  async (r) => {
+    const stats = trainer.lastStep;
+    console.log(
+      `step ${String(r.step).padStart(5)}: train ${r.trainLoss.toFixed(3)}, val ${r.valLoss.toFixed(3)}` +
+        (stats
+          ? `  lr ${stats.learningRate.toExponential(1)}, |g| ${stats.gradNorm.toFixed(2)}`
+          : '') +
+        (r.msPerStep ? `  (${r.msPerStep.toFixed(0)} ms/step)` : ''),
+    );
+    const saved = { model: spec, step: r.step, valLoss: r.valLoss, ...trainer.snapshot() };
+    await latest.save(saved);
+    if (r.valLoss < bestVal) {
+      bestVal = r.valLoss;
+      await best.save(saved);
+    }
+  },
+  startStep,
 );
-
 await trainer.close();
+console.log(
+  `\nCheckpoints: ${settings.checkpointDir} (last), ${settings.checkpointDir}-best (val ${bestVal.toFixed(3)})`,
+);
 
 const generator = new GenerateText(model, tokenizer);
 for (const temperature of [0.5, 0.8]) {
@@ -64,7 +117,7 @@ for (const temperature of [0.5, 0.8]) {
   console.log(`\n--- temperature ${temperature} ---\n${text}`);
 }
 
-// For every layer and head: where does the last letter of each word look on average?
+// For every layer and head: how far back does attention look on average?
 const chars = [...settings.probe].map((c) => (c === ' ' ? '␣' : c));
 const maps = model.attentionMaps(tokenizer.encode(settings.probe));
 console.log(
@@ -88,5 +141,5 @@ maps.forEach((layer, l) =>
 
 function parsePositional(value: string): 'rope' | 'learned' {
   if (value === 'rope' || value === 'learned') return value;
-  throw new Error(`usage: npm run train-gpt [-- rope|learned], got ${value}`);
+  throw new Error(`usage: npm run train-gpt [-- rope|learned] [-- --resume], got ${value}`);
 }
