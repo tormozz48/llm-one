@@ -18,6 +18,9 @@ export interface LanguageModel {
 
 /** Updates a model's parameters from one batch. */
 export interface ModelTrainer {
-  /** One gradient step; returns the batch loss before the update. */
-  step(batch: Batch): number;
+  /**
+   * One gradient step; returns the batch loss before the update. May be async when
+   * the work runs elsewhere (for example in worker threads).
+   */
+  step(batch: Batch): number | Promise<number>;
 }

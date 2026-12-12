@@ -76,7 +76,7 @@ console.log(
   `\n[${model.name}] ${V} -> ${settings.hiddenSize} (tanh) -> ${V}, ${model.parameterCount()} parameters`,
 );
 const started = performance.now();
-new TrainModel(
+await new TrainModel(
   model,
   new ScalarSgdTrainer(model, settings.learningRate),
   estimator,

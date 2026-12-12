@@ -90,11 +90,11 @@ describe('GenerateText', () => {
 });
 
 describe('TrainModel', () => {
-  it('takes `steps` training steps and reports every evalInterval and at the end', () => {
+  it('takes `steps` training steps and reports every evalInterval and at the end', async () => {
     const data = new TokenDataset(Uint16Array.from({ length: 200 }, (_, i) => i % 4));
     const trainer = new CountingTrainer();
     const reports: TrainingReport[] = [];
-    new TrainModel(new FixedNextTokenModel(4, 1, 0), trainer, new LossEstimator(2, 2, 4), {
+    await new TrainModel(new FixedNextTokenModel(4, 1, 0), trainer, new LossEstimator(2, 2, 4), {
       steps: 25,
       batchSize: 2,
       blockSize: 4,

@@ -29,6 +29,26 @@ export abstract class TfjsLanguageModel implements LanguageModel {
     return tf.losses.softmaxCrossEntropy(labels, logits.reshape([B * T, this.vocabSize]));
   }
 
+  /** Copies of all parameter values, in `variables` order. */
+  getWeights(): Float32Array[] {
+    return this.variables.map((v) => Float32Array.from(v.dataSync()));
+  }
+
+  setWeights(weights: Float32Array[]): void {
+    tf.tidy(() => this.variables.forEach((v, i) => v.assign(tf.tensor(weights[i], v.shape))));
+  }
+
+  /** Loss and dL/dp for every parameter, without updating anything. */
+  gradients(batch: Batch): { loss: number; grads: Float32Array[] } {
+    return tf.tidy(() => {
+      const { value, grads } = tf.variableGrads(() => this.lossTensor(batch), this.variables);
+      return {
+        loss: value.dataSync()[0],
+        grads: this.variables.map((v) => Float32Array.from(grads[v.name].dataSync())),
+      };
+    });
+  }
+
   loss(batch: Batch): number {
     return tf.tidy(() => this.lossTensor(batch).dataSync()[0]);
   }

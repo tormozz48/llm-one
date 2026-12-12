@@ -2,6 +2,20 @@
 
 Новые записи сверху.
 
+## 2026-12-12. Шаг 5.1: data-parallel обучение на worker_threads
+
+- `ParallelTrainer`: батч режется на части (`Batch.split`), воркеры считают градиенты
+  частей параллельно, главный поток усредняет их и делает шаг Adam.
+- `GradientWorker` + `gradient-worker.ts`: отдельный поток со своим tfjs и копией модели,
+  которую строит `ModelSpec`. `TfjsLanguageModel` получил `getWeights`, `setWeights`,
+  `gradients`.
+- `ModelTrainer.step` может быть асинхронным, `TrainModel.execute` стал `async`.
+- Замер: 4 воркера дают ~2.7–3× (GPT 125 тыс.: 554 → 208 мс на шаг), 8 не быстрее 4.
+  `train-gpt` с `workers: 4`: те же loss (val 2.008), ~6 минут вместо ~16.
+- Проверено, что многопоточная сборка tfjs-WASM в Node не запускается, а WebGPU
+  ускоряет шаг в 12–32 раза (оставлено как вариант в открытых вопросах плана).
+- 9 новых тестов (всего 102), включая совпадение весов с однопоточным `TfjsTrainer`.
+
 ## 2026-12-12. Шаг 5: блок трансформера, маленький GPT
 
 - Слои в `infrastructure/model/layers`: `Linear`, `LayerNorm`, `MultiHeadAttention`

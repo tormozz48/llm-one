@@ -28,7 +28,7 @@ console.log(
 );
 console.log('Bigram ceiling for comparison: val loss ~2.60\n');
 
-new TrainModel(
+await new TrainModel(
   model,
   new TfjsTrainer(model, settings.learningRate),
   new LossEstimator(settings.evalBatches, settings.batchSize, settings.blockSize),

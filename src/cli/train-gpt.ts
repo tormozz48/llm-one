@@ -8,11 +8,12 @@ import { LossEstimator } from '../domain/model/LossEstimator.js';
 import { FileCorpusRepository } from '../infrastructure/corpus/FileCorpusRepository.js';
 import { GptModel } from '../infrastructure/model/GptModel.js';
 import { TfjsTrainer } from '../infrastructure/model/TfjsTrainer.js';
+import { ParallelTrainer } from '../infrastructure/parallel/ParallelTrainer.js';
 import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 
 await new TensorBackend().init();
-const settings = config.gpt;
+const { workers, ...settings } = config.gpt;
 const { seed } = config.dataset;
 
 const { tokenizer, train, val } = await new LoadDataset(
@@ -21,16 +22,31 @@ const { tokenizer, train, val } = await new LoadDataset(
   config.dataset,
 ).execute();
 
-const model = new GptModel({ vocabSize: tokenizer.vocabSize, seed, ...settings });
+const modelSettings = { vocabSize: tokenizer.vocabSize, seed, ...settings };
+const model = new GptModel(modelSettings);
+const trainer =
+  workers > 1
+    ? await ParallelTrainer.create(
+        model,
+        { kind: 'gpt', settings: modelSettings },
+        {
+          workers,
+          learningRate: settings.learningRate,
+        },
+      )
+    : new TfjsTrainer(model, settings.learningRate);
 console.log(
   `[${model.name}] ${settings.layers} blocks × ${settings.heads} heads, C = ${settings.embedSize}, ` +
     `context ${settings.contextSize}, ${model.parameterCount().toLocaleString('ru-RU')} parameters`,
 );
-console.log('For comparison: bigram val ~2.60, single head (step 4) val ~2.50\n');
+console.log(
+  `Training on ${workers > 1 ? `${workers} worker threads` : 'the main thread'}. ` +
+    'For comparison: bigram val ~2.60, single head (step 4) val ~2.50\n',
+);
 
-new TrainModel(
+await new TrainModel(
   model,
-  new TfjsTrainer(model, settings.learningRate),
+  trainer,
   new LossEstimator(settings.evalBatches, settings.batchSize, settings.blockSize),
   settings,
 ).execute({ train, val }, new Random(seed), (r) =>
@@ -39,6 +55,8 @@ new TrainModel(
       (r.msPerStep ? `  (${r.msPerStep.toFixed(0)} ms/step)` : ''),
   ),
 );
+
+if (trainer instanceof ParallelTrainer) await trainer.close();
 
 const generator = new GenerateText(model, tokenizer);
 for (const temperature of [0.5, 0.8]) {
