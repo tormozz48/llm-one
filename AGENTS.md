@@ -25,7 +25,7 @@ npm run prepare-dataset  # build char vocabulary, train/val split, sample batch
 npm run train-bigram   # counting vs gradient-descent bigram, samples (~50 s)
 npm run autograd-demo  # own scalar autograd vs numeric vs tfjs, tiny MLP training (~30 s)
 npm run train-attention  # single-head self-attention model, attention map (~5 min)
-npm run train-gpt      # small GPT, 4 worker threads (config.gpt.workers), attention maps (~6 min)
+npm run train-gpt      # GPT 1.9M params, gradients in a WebGPU worker (CPU fallback), ~14 min
 npm run check-backend  # tfjs WASM sanity check
 ```
 

@@ -14,3 +14,4 @@
 4. [Self-attention: одна голова внимания](docs/04-attention.md)
 5. [Блок трансформера: маленький GPT](docs/05-gpt.md)
    - 5.1. [Обучение на нескольких ядрах: worker_threads](docs/05.1-parallel.md)
+   - 5.2. [Обучение на GPU: WebGPU в воркере](docs/05.2-webgpu.md)

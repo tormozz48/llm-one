@@ -36,18 +36,22 @@ export const config = {
     probe: 'Мой дядя самых честных правил',
   },
   gpt: {
-    contextSize: 64,
-    embedSize: 64,
-    heads: 4,
-    layers: 2,
-    /** Worker threads for data-parallel training; 1 = train on the main thread. */
-    workers: 4,
-    steps: 1500,
+    contextSize: 128,
+    embedSize: 192,
+    heads: 6,
+    layers: 4,
+    /**
+     * Where gradients are computed: 'webgpu' (GPU), 'wasm' (CPU) or 'auto' (GPU if
+     * available). Worker threads per backend; 1 GPU worker is fastest, 4 on CPU.
+     */
+    backend: 'auto' as 'auto' | 'wasm' | 'webgpu',
+    workers: { webgpu: 1, wasm: 4 },
+    steps: 3000,
     batchSize: 32,
-    blockSize: 64,
-    learningRate: 3e-3,
-    evalInterval: 250,
-    evalBatches: 10,
+    blockSize: 128,
+    learningRate: 1e-3,
+    evalInterval: 500,
+    evalBatches: 5,
     probe: 'Мой дядя самых честных правил',
   },
   autograd: {

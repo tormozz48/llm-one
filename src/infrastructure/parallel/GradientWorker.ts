@@ -1,7 +1,6 @@
 import { Worker } from 'node:worker_threads';
 import type { Batch } from '../../domain/dataset/Batch.js';
-import type { ModelSpec } from './ModelSpec.js';
-import type { GradientRequest, WorkerMessage } from './protocol.js';
+import type { GradientRequest, WorkerMessage, WorkerSetup } from './protocol.js';
 
 /** Main-thread handle of one gradient worker: request/response over postMessage. */
 export class GradientWorker {
@@ -9,8 +8,8 @@ export class GradientWorker {
   private pending?: { resolve: (m: WorkerMessage) => void; reject: (e: Error) => void };
   readonly ready: Promise<void>;
 
-  constructor(spec: ModelSpec) {
-    this.worker = new Worker(new URL('gradient-worker.ts', import.meta.url), { workerData: spec });
+  constructor(setup: WorkerSetup) {
+    this.worker = new Worker(new URL('gradient-worker.ts', import.meta.url), { workerData: setup });
     this.ready = new Promise((resolve, reject) => {
       this.pending = { resolve: () => resolve(), reject };
     });

@@ -1,7 +1,7 @@
 import type { Batch } from '../../domain/dataset/Batch.js';
 import type { ModelTrainer } from '../../domain/model/LanguageModel.js';
 import type { TfjsLanguageModel } from '../model/TfjsLanguageModel.js';
-import { tf } from '../tensor/TensorBackend.js';
+import { type BackendName, tf } from '../tensor/TensorBackend.js';
 import { GradientWorker } from './GradientWorker.js';
 import type { ModelSpec } from './ModelSpec.js';
 
@@ -14,7 +14,9 @@ import type { ModelSpec } from './ModelSpec.js';
  *      one Adam update to its own model.
  *
  * The averaged gradient equals the gradient of the whole batch, so this is the same
- * training as TfjsTrainer, only computed on several cores at once.
+ * training as TfjsTrainer, only computed on several cores at once. Workers may use a
+ * different tfjs backend than the main thread, e.g. 'webgpu' to compute on the GPU
+ * while the main thread (Adam, evaluation, generation) stays on 'wasm'.
  */
 export class ParallelTrainer implements ModelTrainer {
   private readonly optimizer: tf.Optimizer;
@@ -31,9 +33,10 @@ export class ParallelTrainer implements ModelTrainer {
   static async create(
     model: TfjsLanguageModel,
     spec: ModelSpec,
-    options: { workers: number; learningRate: number },
+    options: { workers: number; learningRate: number; backend?: BackendName },
   ): Promise<ParallelTrainer> {
-    const workers = Array.from({ length: options.workers }, () => new GradientWorker(spec));
+    const setup = { spec, backend: options.backend ?? 'wasm' };
+    const workers = Array.from({ length: options.workers }, () => new GradientWorker(setup));
     await Promise.all(workers.map((w) => w.ready));
     return new ParallelTrainer(model, workers, options.learningRate);
   }
