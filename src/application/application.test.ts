@@ -7,7 +7,7 @@ import { Random } from '../domain/dataset/Random.js';
 import { TokenDataset } from '../domain/dataset/TokenDataset.js';
 import { Sampler } from '../domain/generation/Sampler.js';
 import { LossEstimator } from '../domain/model/LossEstimator.js';
-import { CharTokenizer } from '../domain/tokenizer/CharTokenizer.js';
+import { CharTokenizer, CharTokenizerTrainer } from '../domain/tokenizer/CharTokenizer.js';
 import {
   CountingTrainer,
   FixedNextTokenModel,
@@ -40,16 +40,18 @@ describe('BuildCorpus', () => {
 
 describe('PrepareDataset and LoadDataset', () => {
   const text = 'абв'.repeat(100) + 'ж';
-  const settings = { minCharCount: 2, chunkSize: 30, valEvery: 5 };
+  const settings = { chunkSize: 30, valEvery: 5 };
 
   it('builds and saves the vocabulary, encodes and splits the corpus', async () => {
     const tokenizers = new InMemoryTokenizerRepository();
     const result = await new PrepareDataset(
       new InMemoryCorpusRepository(new Corpus(text)),
       tokenizers,
+      new CharTokenizerTrainer(2),
       settings,
     ).execute();
-    assert.deepEqual(result.tokenizer.chars, ['а', 'б', 'в']);
+    assert.deepEqual((result.tokenizer as CharTokenizer).chars, ['а', 'б', 'в']);
+    assert.equal(result.charsPerToken, 1);
     assert.equal(tokenizers.tokenizer, result.tokenizer);
     assert.equal(result.unknownTokens, 1);
     assert.equal(result.train.length + result.val.length, text.length);

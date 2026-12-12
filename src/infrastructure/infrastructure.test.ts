@@ -5,6 +5,8 @@ import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { Corpus } from '../domain/corpus/Corpus.js';
 import { Document } from '../domain/corpus/Document.js';
+import { BpeTokenizer } from '../domain/tokenizer/BpeTokenizer.js';
+import { BpeTrainer } from '../domain/tokenizer/BpeTrainer.js';
 import { CharTokenizer } from '../domain/tokenizer/CharTokenizer.js';
 import { InMemoryDocumentSource } from '../testing/fakes.js';
 import { CachedDocumentSource } from './corpus/CachedDocumentSource.js';
@@ -30,8 +32,22 @@ describe('file-based infrastructure', () => {
     const repo = new FileTokenizerRepository(path.join(dir, 'tokenizer.json'));
     await repo.save(new CharTokenizer(['\n', 'а', 'ё']));
     const loaded = await repo.load();
-    assert.deepEqual(loaded.chars, ['\n', 'а', 'ё']);
+    assert.deepEqual((loaded as CharTokenizer).chars, ['\n', 'а', 'ё']);
     assert.equal(loaded.decode(loaded.encode('ёа')), 'ёа');
+  });
+
+  it('FileTokenizerRepository round-trips a BPE tokenizer', async () => {
+    const repo = new FileTokenizerRepository(path.join(dir, 'tokenizer-bpe.json'));
+    const bpe = new BpeTrainer({ vocabSize: 10, minCharCount: 1 }).train('да да дадада');
+    await repo.save(bpe);
+    const loaded = await repo.load();
+    assert.ok(loaded instanceof BpeTokenizer);
+    assert.deepEqual(loaded.merges, bpe.merges);
+    assert.deepEqual([...loaded.encode('да дада')], [...bpe.encode('да дада')]);
+    await assert.rejects(
+      repo.save({ vocabSize: 1, encode: () => new Uint16Array(), decode: () => '' }),
+      /unsupported/,
+    );
   });
 
   it('CachedDocumentSource downloads once and then reads from disk', async () => {

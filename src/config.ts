@@ -6,7 +6,10 @@ export const config = {
     file: 'data/corpus.txt',
   },
   dataset: {
+    /** Character tokenizer, used by steps 1–7. */
     tokenizerFile: 'data/tokenizer.json',
+    /** BPE tokenizer (step 8): characters plus learned merges up to `vocabSize` tokens. */
+    bpe: { file: 'data/tokenizer-bpe.json', vocabSize: 4000 },
     // Characters seen fewer times become <unk>: too rare to learn anything about.
     minCharCount: 50,
     // Every 10th chunk of 100k tokens goes to validation (~10%).
@@ -40,6 +43,8 @@ export const config = {
     embedSize: 192,
     heads: 6,
     layers: 4,
+    /** 'bpe' (step 8) or 'char'; `npm run train-gpt -- char` overrides it. */
+    tokenizer: 'bpe' as 'bpe' | 'char',
     /** 'rope' (Llama) or 'learned' (GPT-2); `npm run train-gpt -- learned` overrides it. */
     positional: 'rope' as 'rope' | 'learned',
     /**
@@ -73,7 +78,8 @@ export const config = {
     evalBatches: 30,
   },
   generation: {
-    prompt: 'Князь ',
+    // No trailing space: with BPE a lone space is a rare token (see docs/08-bpe.md).
+    prompt: 'Князь',
     maxTokens: 200,
   },
 } as const;
