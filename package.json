@@ -10,6 +10,7 @@
     "prepare-dataset": "tsx src/cli/prepare-dataset.ts",
     "train-bigram": "tsx src/cli/train-bigram.ts",
     "train-attention": "tsx src/cli/train-attention.ts",
+    "train-gpt": "tsx src/cli/train-gpt.ts",
     "autograd-demo": "tsx src/cli/autograd-demo.ts",
     "check-backend": "tsx src/cli/check-backend.ts",
     "typecheck": "tsc --noEmit",

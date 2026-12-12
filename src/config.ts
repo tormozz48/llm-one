@@ -35,6 +35,19 @@ export const config = {
     // Text whose attention weights are printed after training.
     probe: 'Мой дядя самых честных правил',
   },
+  gpt: {
+    contextSize: 64,
+    embedSize: 64,
+    heads: 4,
+    layers: 2,
+    steps: 1500,
+    batchSize: 32,
+    blockSize: 64,
+    learningRate: 3e-3,
+    evalInterval: 250,
+    evalBatches: 10,
+    probe: 'Мой дядя самых честных правил',
+  },
   autograd: {
     // The 11 most frequent characters; everything else becomes <unk>, so V = 12.
     alphabet: [' ', 'а', 'в', 'е', 'и', 'л', 'н', 'о', 'р', 'с', 'т'],
