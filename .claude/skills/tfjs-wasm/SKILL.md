@@ -26,3 +26,8 @@ description: Gotchas of @tensorflow/tfjs with the WASM backend in this project (
   `BatchMatMul` dominates training time and its speed varies a lot with matrix shapes;
   profile with `await tf.profile(() => trainer.step(batch))` and aggregate `kernels` by name.
 - Reference: GPT 2 blocks, C = 64, batch 32×64 ~0.6 s/step; 4 blocks, C = 128 ~3.8 s/step.
+- Threaded WASM build fails in Node ("WASM backend not initialized"). For multi-core use
+  `infrastructure/parallel/ParallelTrainer` (worker_threads, data parallel): ~3x on 4
+  workers, more workers do not help on M1. Workers load `.ts` via inherited tsx execArgv.
+- WebGPU works in Node via `webgpu` + `@tensorflow/tfjs-backend-webgpu` (import the backend
+  only after defining `navigator.gpu`), 12-32x faster, but `dataSync()` is unsupported.

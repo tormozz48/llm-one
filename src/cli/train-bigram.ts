@@ -51,13 +51,15 @@ const model = new BigramModel(V);
 console.log(
   `\n[${model.name}] ${model.parameterCount()} parameters, training ${settings.steps} steps`,
 );
-new TrainModel(model, new TfjsTrainer(model, settings.learningRate), estimator, settings).execute(
-  { train, val },
-  new Random(seed),
-  (r) =>
-    console.log(
-      `step ${String(r.step).padStart(5)}: train ${r.trainLoss.toFixed(3)}, val ${r.valLoss.toFixed(3)}` +
-        (r.msPerStep ? `  (${r.msPerStep.toFixed(1)} ms/step)` : ''),
-    ),
+await new TrainModel(
+  model,
+  new TfjsTrainer(model, settings.learningRate),
+  estimator,
+  settings,
+).execute({ train, val }, new Random(seed), (r) =>
+  console.log(
+    `step ${String(r.step).padStart(5)}: train ${r.trainLoss.toFixed(3)}, val ${r.valLoss.toFixed(3)}` +
+      (r.msPerStep ? `  (${r.msPerStep.toFixed(1)} ms/step)` : ''),
+  ),
 );
 showSamples(model);

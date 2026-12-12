@@ -26,11 +26,11 @@ export class TrainModel {
     private readonly settings: TrainingSettings,
   ) {}
 
-  execute(
+  async execute(
     data: { train: TokenDataset; val: TokenDataset },
     random: Random,
     onReport: (r: TrainingReport) => void,
-  ): void {
+  ): Promise<void> {
     const { steps, batchSize, blockSize, evalInterval } = this.settings;
     let start = performance.now();
     for (let step = 0; step <= steps; step++) {
@@ -44,7 +44,8 @@ export class TrainModel {
         });
         start = performance.now();
       }
-      if (step < steps) this.trainer.step(data.train.sampleBatch(batchSize, blockSize, random));
+      if (step < steps)
+        await this.trainer.step(data.train.sampleBatch(batchSize, blockSize, random));
     }
   }
 }

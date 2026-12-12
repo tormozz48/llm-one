@@ -40,6 +40,8 @@ export const config = {
     embedSize: 64,
     heads: 4,
     layers: 2,
+    /** Worker threads for data-parallel training; 1 = train on the main thread. */
+    workers: 4,
     steps: 1500,
     batchSize: 32,
     blockSize: 64,
