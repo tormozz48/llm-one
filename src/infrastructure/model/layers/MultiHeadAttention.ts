@@ -1,6 +1,7 @@
 import { tf } from '../../tensor/TensorBackend.js';
 import { Linear } from './Linear.js';
 import type { Initializer, Module } from './Module.js';
+import type { RotaryEmbedding } from './RotaryEmbedding.js';
 
 /**
  * Several attention heads in parallel. The C-dimensional vector is split into
@@ -17,6 +18,8 @@ export class MultiHeadAttention implements Module {
     readonly heads: number,
     init: Initializer,
     residualStd: number,
+    /** When given, q and k are rotated by position (RoPE) before the scores. */
+    private readonly rope?: RotaryEmbedding,
   ) {
     if (embedSize % heads !== 0) throw new Error(`embedSize ${embedSize} % heads ${heads} != 0`);
     this.headSize = embedSize / heads;
@@ -36,7 +39,8 @@ export class MultiHeadAttention implements Module {
   /** Returns the attention weights [B, heads, T, T] too, for visualization. */
   attend(x: tf.Tensor3D): { out: tf.Tensor3D; weights: tf.Tensor4D } {
     const [B, T, C] = x.shape;
-    const [q, k, v] = tf.split(this.qkv.apply(x), 3, -1).map((t) => this.splitHeads(t));
+    let [q, k, v] = tf.split(this.qkv.apply(x), 3, -1).map((t) => this.splitHeads(t));
+    if (this.rope) [q, k] = [this.rope.apply(q), this.rope.apply(k)];
 
     const scores = tf.matMul(q, k, false, true).div(Math.sqrt(this.headSize));
     const weights = tf.softmax(scores.add(MultiHeadAttention.causalMask(T))) as tf.Tensor4D;

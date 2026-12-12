@@ -2,6 +2,7 @@ import { tf } from '../tensor/TensorBackend.js';
 import { LayerNorm } from './layers/LayerNorm.js';
 import { Linear } from './layers/Linear.js';
 import { Initializer } from './layers/Module.js';
+import { RotaryEmbedding } from './layers/RotaryEmbedding.js';
 import { TransformerBlock } from './layers/TransformerBlock.js';
 import { TfjsLanguageModel } from './TfjsLanguageModel.js';
 
@@ -12,12 +13,17 @@ export interface GptSettings {
   heads: number;
   layers: number;
   seed: number;
+  /**
+   * How the model knows token order: 'learned' adds a trained vector per position
+   * (GPT-2), 'rope' rotates q and k by position inside attention (Llama). Default 'learned'.
+   */
+  positional?: 'learned' | 'rope';
 }
 
 /**
  * A small GPT (decoder-only transformer):
  *
- *   x = tokenEmbedding(ids) + positionEmbedding
+ *   x = tokenEmbedding(ids) (+ positionEmbedding, unless RoPE is used)
  *   x = block_1(x) ... block_N(x)
  *   logits = head(norm(x))
  */
@@ -26,7 +32,7 @@ export class GptModel extends TfjsLanguageModel {
   readonly contextSize: number;
   readonly blocks: TransformerBlock[];
   private readonly tokenEmbedding: tf.Variable;
-  private readonly positionEmbedding: tf.Variable;
+  private readonly positionEmbedding?: tf.Variable;
   private readonly finalNorm: LayerNorm;
   private readonly head: Linear;
 
@@ -38,10 +44,11 @@ export class GptModel extends TfjsLanguageModel {
     // GPT-2: residual projections start smaller, so the sum of N blocks keeps its scale.
     const residualStd = 0.02 / Math.sqrt(2 * layers);
     this.tokenEmbedding = init.normal([V, C], 0.02);
-    this.positionEmbedding = init.normal([T, C], 0.02);
+    const rope = settings.positional === 'rope' ? new RotaryEmbedding(C / heads, T) : undefined;
+    if (!rope) this.positionEmbedding = init.normal([T, C], 0.02);
     this.blocks = Array.from(
       { length: layers },
-      () => new TransformerBlock(C, heads, init, residualStd),
+      () => new TransformerBlock(C, heads, init, residualStd, rope),
     );
     this.finalNorm = new LayerNorm(C, init);
     this.head = new Linear(C, V, init);
@@ -50,7 +57,7 @@ export class GptModel extends TfjsLanguageModel {
   get variables(): tf.Variable[] {
     return [
       this.tokenEmbedding,
-      this.positionEmbedding,
+      ...(this.positionEmbedding ? [this.positionEmbedding] : []),
       ...this.blocks.flatMap((b) => b.variables),
       ...this.finalNorm.variables,
       ...this.head.variables,
@@ -80,8 +87,9 @@ export class GptModel extends TfjsLanguageModel {
     const [, T] = inputs.shape;
     if (T > this.contextSize)
       throw new Error(`sequence ${T} longer than context ${this.contextSize}`);
-    const C = this.settings.embedSize;
-    const positions = this.positionEmbedding.slice([0, 0], [T, C]);
-    return this.embed(inputs, this.tokenEmbedding).add(positions) as tf.Tensor3D;
+    const tokens = this.embed(inputs, this.tokenEmbedding);
+    if (!this.positionEmbedding) return tokens; // RoPE: positions enter inside attention
+    const positions = this.positionEmbedding.slice([0, 0], [T, this.settings.embedSize]);
+    return tokens.add(positions) as tf.Tensor3D;
   }
 }
