@@ -29,14 +29,16 @@ export class TrainModel {
   async execute(
     data: { train: TokenDataset; val: TokenDataset },
     random: Random,
-    onReport: (r: TrainingReport) => void,
+    onReport: (r: TrainingReport) => unknown,
+    /** Continue a run from this step (e.g. after loading a checkpoint). */
+    startStep = 0,
   ): Promise<void> {
     const { steps, batchSize, blockSize, evalInterval } = this.settings;
     let start = performance.now();
-    for (let step = 0; step <= steps; step++) {
+    for (let step = startStep; step <= steps; step++) {
       if (step % evalInterval === 0 || step === steps) {
-        const msPerStep = step === 0 ? 0 : (performance.now() - start) / evalInterval;
-        onReport({
+        const msPerStep = step === startStep ? 0 : (performance.now() - start) / evalInterval;
+        await onReport({
           step,
           trainLoss: this.estimator.estimate(this.model, data.train, random),
           valLoss: this.estimator.estimate(this.model, data.val, random),

@@ -19,8 +19,8 @@
 | 5.1 | Data-parallel обучение на worker_threads                                                         | ✅ готово ([docs](05.1-parallel.md)) |
 | 5.2 | Обучение на GPU: WebGPU в воркере                                                                | ✅ готово ([docs](05.2-webgpu.md))   |
 | 6   | Позиционные кодировки: обучаемые, затем RoPE                                                     | ✅ готово ([docs](06-rope.md))       |
-| 7   | Обучение всерьёз: AdamW, warmup + cosine LR, gradient clipping, val loss, чекпоинты              | ⏳ следующий                         |
-| 8   | Свой BPE-токенизатор и переобучение                                                              |                                      |
+| 7   | Обучение всерьёз: AdamW, warmup + cosine LR, gradient clipping, val loss, чекпоинты              | ✅ готово ([docs](07-training.md))   |
+| 8   | Свой BPE-токенизатор и переобучение                                                              | ⏳ следующий                         |
 | 9   | Инференс: KV cache с замером ускорения, top-p                                                    |                                      |
 | 10  | Детали как в Llama: RMSNorm, SwiGLU, weight tying                                                |                                      |
 
@@ -44,6 +44,8 @@
 - GPT (шаг 5): pre-norm блоки, GELU, FFN 4C, выходные проекции 0.02/√(2N), без dropout.
 - Ускорение (шаги 5.1–5.2): градиенты в `worker_threads`; на GPU (WebGPU) 1 воркер, на CPU 4.
   Главный поток остаётся на WASM. `config.gpt.backend: 'auto'`.
+- Обучение (шаг 7): свой AdamW (β2 0.95, decay 0.1 только для матриц), warmup 200 +
+  cosine 2e-3 → 2e-4, clip 1.0; чекпоинты в `data/checkpoints/gpt` и `gpt-best`.
 - Тесты только на встроенных средствах Node (`node:test`, `node:assert`), часть CI.
 - Стиль кода: ООП, слои DDD, SOLID. Линтер `oxlint`, форматтер `oxfmt`.
 - Процесс: `main` защищена, каждая задача в своей ветке через PR, CI запускает lint.

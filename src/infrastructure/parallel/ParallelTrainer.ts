@@ -1,7 +1,13 @@
 import type { Batch } from '../../domain/dataset/Batch.js';
 import type { ModelTrainer } from '../../domain/model/LanguageModel.js';
 import type { TfjsLanguageModel } from '../model/TfjsLanguageModel.js';
-import { type BackendName, tf } from '../tensor/TensorBackend.js';
+import { AdamW, type AdamWSettings, type AdamWState } from '../../domain/training/AdamW.js';
+import { clipByGlobalNorm } from '../../domain/training/gradientClipping.js';
+import {
+  ConstantSchedule,
+  type LearningRateSchedule,
+} from '../../domain/training/LearningRateSchedule.js';
+import type { BackendName } from '../tensor/TensorBackend.js';
 import { GradientWorker } from './GradientWorker.js';
 import type { ModelSpec } from './ModelSpec.js';
 
@@ -10,51 +16,99 @@ import type { ModelSpec } from './ModelSpec.js';
  *
  *   1. split the batch into one slice per worker thread;
  *   2. each worker gets the current weights, computes loss and gradients on its slice;
- *   3. the main thread averages the gradients (weighted by slice size) and applies
- *      one Adam update to its own model.
+ *   3. the main thread averages the gradients (weighted by slice size), clips them by
+ *      global norm and applies one AdamW update with the scheduled learning rate.
  *
  * The averaged gradient equals the gradient of the whole batch, so this is the same
  * training as TfjsTrainer, only computed on several cores at once. Workers may use a
  * different tfjs backend than the main thread, e.g. 'webgpu' to compute on the GPU
  * while the main thread (Adam, evaluation, generation) stays on 'wasm'.
  */
+const copy = (xs: Float32Array[]) => xs.map((x) => x.slice());
+
+export interface ParallelTrainerOptions {
+  workers: number;
+  /** Backend of the worker threads; the main thread keeps its own. Default 'wasm'. */
+  backend?: BackendName;
+  /** A fixed learning rate or a schedule over optimizer steps. */
+  learningRate: number | LearningRateSchedule;
+  /** Defaults: β1 0.9, β2 0.999, ε 1e-8, no weight decay (plain Adam). */
+  adamW?: Partial<AdamWSettings>;
+  /** Clip the global gradient norm to this value. Default: no clipping. */
+  clipNorm?: number;
+  /** Continue from a checkpoint's optimizer state. */
+  optimizerState?: AdamWState;
+}
+
+export interface StepStats {
+  loss: number;
+  learningRate: number;
+  /** Global gradient norm before clipping. */
+  gradNorm: number;
+}
+
 export class ParallelTrainer implements ModelTrainer {
-  private readonly optimizer: tf.Optimizer;
+  /** The current weights; the main thread's model gets a copy after every step. */
+  private readonly weights: Float32Array[];
+  private stats?: StepStats;
 
   private constructor(
     private readonly model: TfjsLanguageModel,
     private readonly workers: GradientWorker[],
-    learningRate: number,
+    private readonly optimizer: AdamW,
+    private readonly schedule: LearningRateSchedule,
+    private readonly clipNorm: number,
   ) {
-    this.optimizer = tf.train.adam(learningRate);
+    this.weights = model.getWeights();
   }
 
   /** @param spec must describe the same model as `model` (workers rebuild it from this) */
   static async create(
     model: TfjsLanguageModel,
     spec: ModelSpec,
-    options: { workers: number; learningRate: number; backend?: BackendName },
+    options: ParallelTrainerOptions,
   ): Promise<ParallelTrainer> {
     const setup = { spec, backend: options.backend ?? 'wasm' };
     const workers = Array.from({ length: options.workers }, () => new GradientWorker(setup));
     await Promise.all(workers.map((w) => w.ready));
-    return new ParallelTrainer(model, workers, options.learningRate);
+    const { variables } = model;
+    const optimizer = new AdamW(
+      { beta1: 0.9, beta2: 0.999, epsilon: 1e-8, weightDecay: 0, ...options.adamW },
+      // Decay matrices (rank ≥ 2), not biases or LayerNorm gains and shifts.
+      variables.map((v) => v.rank >= 2),
+      variables.map((v) => v.size),
+      options.optimizerState,
+    );
+    const { learningRate } = options;
+    const schedule =
+      typeof learningRate === 'number' ? new ConstantSchedule(learningRate) : learningRate;
+    return new ParallelTrainer(model, workers, optimizer, schedule, options.clipNorm ?? Infinity);
   }
 
   get workerCount(): number {
     return this.workers.length;
   }
 
+  /** Loss, learning rate and gradient norm of the last step. */
+  get lastStep(): StepStats | undefined {
+    return this.stats;
+  }
+
+  /** Copies of the weights and optimizer state, for a checkpoint. */
+  snapshot(): { weights: Float32Array[]; optimizer: AdamWState } {
+    const { step, m, v } = this.optimizer.state;
+    return { weights: copy(this.weights), optimizer: { step, m: copy(m), v: copy(v) } };
+  }
+
   async step(batch: Batch): Promise<number> {
-    const weights = this.model.getWeights();
     const slices = batch.split(Math.min(this.workers.length, batch.batchSize));
     const results = await Promise.all(
-      slices.map((slice, i) => this.workers[i].gradients(weights, slice)),
+      slices.map((slice, i) => this.workers[i].gradients(this.weights, slice)),
     );
 
     const shares = slices.map((s) => s.batchSize / batch.batchSize);
     const loss = results.reduce((sum, r, i) => sum + shares[i] * r.loss, 0);
-    const averaged = weights.map((w, p) => {
+    const averaged = this.weights.map((w, p) => {
       const sum = new Float32Array(w.length);
       results.forEach((r, i) => {
         const g = r.grads[p];
@@ -63,14 +117,11 @@ export class ParallelTrainer implements ModelTrainer {
       return sum;
     });
 
-    tf.tidy(() =>
-      this.optimizer.applyGradients(
-        this.model.variables.map((v, p) => ({
-          name: v.name,
-          tensor: tf.tensor(averaged[p], v.shape),
-        })),
-      ),
-    );
+    const gradNorm = clipByGlobalNorm(averaged, this.clipNorm);
+    const learningRate = this.schedule.at(this.optimizer.stepCount);
+    this.optimizer.step(this.weights, averaged, learningRate);
+    this.model.setWeights(this.weights);
+    this.stats = { loss, learningRate, gradNorm };
     return loss;
   }
 

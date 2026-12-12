@@ -16,3 +16,4 @@
    - 5.1. [Обучение на нескольких ядрах: worker_threads](docs/05.1-parallel.md)
    - 5.2. [Обучение на GPU: WebGPU в воркере](docs/05.2-webgpu.md)
 6. [RoPE: позиции через вращение](docs/06-rope.md)
+7. [Обучение всерьёз: AdamW, расписание LR, clipping, чекпоинты](docs/07-training.md)
