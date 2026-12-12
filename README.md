@@ -12,3 +12,4 @@
 2. [Биграммная модель: softmax, cross-entropy, обучение, генерация](docs/02-bigram.md)
 3. [Свой autograd на скалярах](docs/03-autograd.md)
 4. [Self-attention: одна голова внимания](docs/04-attention.md)
+5. [Блок трансформера: маленький GPT](docs/05-gpt.md)

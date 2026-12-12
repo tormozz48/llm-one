@@ -22,3 +22,7 @@ description: Gotchas of @tensorflow/tfjs with the WASM backend in this project (
 - Reference speed on M1: 256x256 matMul ~1 ms (wasm) vs ~36 ms (cpu).
 - An uncaught error prints the whole minified emscripten module; read the tail of the output
   (`2>&1 | tail -c 1500`).
+- WASM in Node is single-threaded (`getThreadsCount()` = 1, threaded build unsupported).
+  `BatchMatMul` dominates training time and its speed varies a lot with matrix shapes;
+  profile with `await tf.profile(() => trainer.step(batch))` and aggregate `kernels` by name.
+- Reference: GPT 2 blocks, C = 64, batch 32×64 ~0.6 s/step; 4 blocks, C = 128 ~3.8 s/step.
