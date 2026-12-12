@@ -12,7 +12,9 @@ import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 
 await new TensorBackend().init();
-const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
+const { backend: wanted, workers: workersPerBackend, ...defaults } = config.gpt;
+const positional = parsePositional(process.argv[2] ?? defaults.positional);
+const settings = { ...defaults, positional };
 const { seed } = config.dataset;
 
 const { tokenizer, train, val } = await new LoadDataset(
@@ -33,11 +35,12 @@ const trainer = await ParallelTrainer.create(
 );
 console.log(
   `[${model.name}] ${settings.layers} blocks × ${settings.heads} heads, C = ${settings.embedSize}, ` +
-    `context ${settings.contextSize}, ${model.parameterCount().toLocaleString('ru-RU')} parameters`,
+    `context ${settings.contextSize}, positions: ${settings.positional}, ` +
+    `${model.parameterCount().toLocaleString('ru-RU')} parameters`,
 );
 console.log(
   `Gradients: ${workers} worker thread(s) on ${backend === 'webgpu' ? 'the GPU (WebGPU)' : 'CPU (WASM)'}. ` +
-    'For comparison: bigram val ~2.60, single head (step 4) val ~2.50, step 5 GPT val ~2.01\n',
+    'For comparison: bigram val ~2.60, single head (step 4) val ~2.50, step 5 GPT val ~2.01, learned positions (step 5.2) val ~1.57\n',
 );
 
 await new TrainModel(
@@ -82,3 +85,8 @@ maps.forEach((layer, l) =>
     head.forEach((row, i) => console.log(` ${chars[i]}  ${row.map(shade).join('')}`));
   }),
 );
+
+function parsePositional(value: string): 'rope' | 'learned' {
+  if (value === 'rope' || value === 'learned') return value;
+  throw new Error(`usage: npm run train-gpt [-- rope|learned], got ${value}`);
+}

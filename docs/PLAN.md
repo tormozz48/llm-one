@@ -18,8 +18,8 @@
 | 5   | Блок трансформера: multi-head, MLP, residual, LayerNorm → маленький GPT                          | ✅ готово ([docs](05-gpt.md))        |
 | 5.1 | Data-parallel обучение на worker_threads                                                         | ✅ готово ([docs](05.1-parallel.md)) |
 | 5.2 | Обучение на GPU: WebGPU в воркере                                                                | ✅ готово ([docs](05.2-webgpu.md))   |
-| 6   | Позиционные кодировки: обучаемые, затем RoPE                                                     | ⏳ следующий                         |
-| 7   | Обучение всерьёз: AdamW, warmup + cosine LR, gradient clipping, val loss, чекпоинты              |                                      |
+| 6   | Позиционные кодировки: обучаемые, затем RoPE                                                     | ✅ готово ([docs](06-rope.md))       |
+| 7   | Обучение всерьёз: AdamW, warmup + cosine LR, gradient clipping, val loss, чекпоинты              | ⏳ следующий                         |
 | 8   | Свой BPE-токенизатор и переобучение                                                              |                                      |
 | 9   | Инференс: KV cache с замером ускорения, top-p                                                    |                                      |
 | 10  | Детали как в Llama: RMSNorm, SwiGLU, weight tying                                                |                                      |
@@ -39,7 +39,8 @@
   `TfjsLanguageModel` и определяют только `forward` (ids → логиты). Оптимизатор Adam.
 - Чекпоинты (сохранение весов) откладываем до шага 7.
 - Свой autograd (`domain/autograd`) учебный: модели дальше обучаются на tfjs.
-- В шаге 4 позиции кодируются обучаемыми эмбеддингами (как в GPT-2); RoPE в шаге 6.
+- Позиции: обучаемые эмбеддинги в шагах 4–5 (GPT-2), с шага 6 по умолчанию RoPE (Llama),
+  вариант «rotate half», base 10000; обучаемые остаются через `positional: 'learned'`.
 - GPT (шаг 5): pre-norm блоки, GELU, FFN 4C, выходные проекции 0.02/√(2N), без dropout.
 - Ускорение (шаги 5.1–5.2): градиенты в `worker_threads`; на GPU (WebGPU) 1 воркер, на CPU 4.
   Главный поток остаётся на WASM. `config.gpt.backend: 'auto'`.

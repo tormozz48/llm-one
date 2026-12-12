@@ -89,4 +89,36 @@ describe('GptModel', () => {
     }
     assert.equal(tf.memory().numTensors, count);
   });
+
+  describe('with RoPE', () => {
+    const rope = { ...settings, positional: 'rope' as const };
+
+    it('has no position embedding parameters', () => {
+      const learned = new GptModel(settings).parameterCount();
+      assert.equal(new GptModel(rope).parameterCount(), learned - 8 * 16);
+    });
+
+    it('is causal and starts close to ln(V)', () => {
+      const model = new GptModel(rope);
+      const short = model.nextTokenLogits([1, 2, 3]);
+      const long = tf.tidy(() =>
+        model
+          .forward(tf.tensor2d([[1, 2, 3, 6, 6]], [1, 5], 'int32'))
+          .slice([0, 2, 0], [1, 1, V])
+          .dataSync(),
+      );
+      short.forEach((x, i) => assert.ok(Math.abs(x - long[i]) < 1e-4));
+      const loss = model.loss(patternBatch(0));
+      assert.ok(Math.abs(loss - Math.log(V)) < 0.1, `loss ${loss}`);
+    });
+
+    it('learns a task that needs context', () => {
+      const model = new GptModel(rope);
+      const trainer = new TfjsTrainer(model, 0.01);
+      const first = model.loss(patternBatch(0));
+      for (let i = 0; i < 250; i++) trainer.step(patternBatch(i));
+      const last = model.loss(patternBatch(999));
+      assert.ok(last < first / 2, `loss ${first} -> ${last}`);
+    });
+  });
 });

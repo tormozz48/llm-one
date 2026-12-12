@@ -40,6 +40,8 @@ export const config = {
     embedSize: 192,
     heads: 6,
     layers: 4,
+    /** 'rope' (Llama) or 'learned' (GPT-2); `npm run train-gpt -- learned` overrides it. */
+    positional: 'rope' as 'rope' | 'learned',
     /**
      * Where gradients are computed: 'webgpu' (GPU), 'wasm' (CPU) or 'auto' (GPU if
      * available). Worker threads per backend; 1 GPU worker is fastest, 4 on CPU.

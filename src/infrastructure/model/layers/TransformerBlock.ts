@@ -3,6 +3,7 @@ import { FeedForward } from './FeedForward.js';
 import { LayerNorm } from './LayerNorm.js';
 import type { Initializer, Module } from './Module.js';
 import { MultiHeadAttention } from './MultiHeadAttention.js';
+import type { RotaryEmbedding } from './RotaryEmbedding.js';
 
 /**
  * One transformer block, pre-norm variant (GPT-2 and later):
@@ -19,9 +20,15 @@ export class TransformerBlock implements Module {
   private readonly norm2: LayerNorm;
   private readonly feedForward: FeedForward;
 
-  constructor(embedSize: number, heads: number, init: Initializer, residualStd: number) {
+  constructor(
+    embedSize: number,
+    heads: number,
+    init: Initializer,
+    residualStd: number,
+    rope?: RotaryEmbedding,
+  ) {
     this.norm1 = new LayerNorm(embedSize, init);
-    this.attention = new MultiHeadAttention(embedSize, heads, init, residualStd);
+    this.attention = new MultiHeadAttention(embedSize, heads, init, residualStd, rope);
     this.norm2 = new LayerNorm(embedSize, init);
     this.feedForward = new FeedForward(embedSize, init, residualStd);
   }

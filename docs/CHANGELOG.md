@@ -2,6 +2,16 @@
 
 Новые записи сверху.
 
+## 2026-12-12. Шаг 6: RoPE
+
+- `RotaryEmbedding`: таблицы cos/sin, поворот q и k по позиции (rotate half, base 10000),
+  без обучаемых параметров. Подключается в `MultiHeadAttention` через `TransformerBlock`.
+- `GptSettings.positional: 'learned' | 'rope'`; с RoPE таблица `positionEmbedding` не
+  создаётся. `npm run train-gpt -- learned` для сравнения.
+- Та же модель, что в шаге 5.2: val loss **1.534** против 1.573, на шаге 500 1.974 против
+  2.200. Параметров 1 841 825. ~280 мс на шаг, ~16 минут.
+- 8 новых тестов (всего 111), включая «score зависит только от разности позиций».
+
 ## 2026-12-12. Шаг 5.2: обучение на GPU через WebGPU в воркере
 
 - Зависимости `webgpu` (Dawn для Node) и `@tensorflow/tfjs-backend-webgpu`.
