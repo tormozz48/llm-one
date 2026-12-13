@@ -1,5 +1,5 @@
 import type { Batch } from '../../domain/dataset/Batch.js';
-import type { ModelTrainer } from '../../domain/model/LanguageModel.js';
+import type { LossEvaluator, ModelTrainer } from '../../domain/model/LanguageModel.js';
 import type { TfjsLanguageModel } from '../model/TfjsLanguageModel.js';
 import { AdamW, type AdamWSettings, type AdamWState } from '../../domain/training/AdamW.js';
 import { clipByGlobalNorm } from '../../domain/training/gradientClipping.js';
@@ -45,9 +45,24 @@ export interface StepStats {
   learningRate: number;
   /** Global gradient norm before clipping. */
   gradNorm: number;
+  /** Where the step's time went, in milliseconds. */
+  timings: StepTimings;
 }
 
-export class ParallelTrainer implements ModelTrainer {
+export interface StepTimings {
+  /** Waiting for the workers, including sending weights and receiving gradients. */
+  workers: number;
+  /** Inside the slowest worker: uploading weights, computing gradients. */
+  workerSetWeights: number;
+  workerGradients: number;
+  /** Main thread: averaging, clipping, AdamW, copying weights into its model. */
+  average: number;
+  clip: number;
+  optimizer: number;
+  setWeights: number;
+}
+
+export class ParallelTrainer implements ModelTrainer, LossEvaluator {
   /** The current weights; the main thread's model gets a copy after every step. */
   private readonly weights: Float32Array[];
   private stats?: StepStats;
@@ -101,10 +116,12 @@ export class ParallelTrainer implements ModelTrainer {
   }
 
   async step(batch: Batch): Promise<number> {
+    const t0 = performance.now();
     const slices = batch.split(Math.min(this.workers.length, batch.batchSize));
     const results = await Promise.all(
       slices.map((slice, i) => this.workers[i].gradients(this.weights, slice)),
     );
+    const t1 = performance.now();
 
     const shares = slices.map((s) => s.batchSize / batch.batchSize);
     const loss = results.reduce((sum, r, i) => sum + shares[i] * r.loss, 0);
@@ -117,12 +134,38 @@ export class ParallelTrainer implements ModelTrainer {
       return sum;
     });
 
+    const t2 = performance.now();
     const gradNorm = clipByGlobalNorm(averaged, this.clipNorm);
+    const t3 = performance.now();
     const learningRate = this.schedule.at(this.optimizer.stepCount);
     this.optimizer.step(this.weights, averaged, learningRate);
+    const t4 = performance.now();
     this.model.setWeights(this.weights);
-    this.stats = { loss, learningRate, gradNorm };
+    const t5 = performance.now();
+    const slowest = results.reduce((a, b) =>
+      a.timings.setWeights + a.timings.gradients > b.timings.setWeights + b.timings.gradients
+        ? a
+        : b,
+    ).timings;
+    const timings = {
+      workers: t1 - t0,
+      workerSetWeights: slowest.setWeights,
+      workerGradients: slowest.gradients,
+      average: t2 - t1,
+      clip: t3 - t2,
+      optimizer: t4 - t3,
+      setWeights: t5 - t4,
+    };
+    this.stats = { loss, learningRate, gradNorm, timings };
     return loss;
+  }
+
+  /**
+   * Loss of a batch with the current weights, computed by the first worker (on the GPU
+   * when the workers use it) instead of the main thread.
+   */
+  loss(batch: Batch): Promise<number> {
+    return this.workers[0].loss(this.weights, batch);
   }
 
   async close(): Promise<void> {

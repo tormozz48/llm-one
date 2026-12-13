@@ -1,6 +1,6 @@
 import { Worker } from 'node:worker_threads';
 import type { Batch } from '../../domain/dataset/Batch.js';
-import type { GradientRequest, WorkerMessage, WorkerSetup } from './protocol.js';
+import type { GradientRequest, WorkerMessage, WorkerSetup, WorkerTimings } from './protocol.js';
 
 /** Main-thread handle of one gradient worker: request/response over postMessage. */
 export class GradientWorker {
@@ -20,8 +20,30 @@ export class GradientWorker {
   async gradients(
     weights: Float32Array[],
     batch: Batch,
-  ): Promise<{ loss: number; grads: Float32Array[] }> {
+  ): Promise<{ loss: number; grads: Float32Array[]; timings: WorkerTimings }> {
+    const reply = await this.request('gradients', weights, batch);
+    if (reply.type !== 'result') throw new Error(`gradient worker: unexpected ${reply.type}`);
+    return reply;
+  }
+
+  /** Loss of the batch with these weights: a forward pass in the worker. */
+  async loss(weights: Float32Array[], batch: Batch): Promise<number> {
+    const reply = await this.request('loss', weights, batch);
+    if (reply.type !== 'loss') throw new Error(`gradient worker: unexpected ${reply.type}`);
+    return reply.loss;
+  }
+
+  async terminate(): Promise<void> {
+    await this.worker.terminate();
+  }
+
+  private async request(
+    kind: GradientRequest['kind'],
+    weights: Float32Array[],
+    batch: Batch,
+  ): Promise<WorkerMessage> {
     const request: GradientRequest = {
+      kind,
       weights,
       inputs: batch.inputs.slice(),
       targets: batch.targets.slice(),
@@ -34,12 +56,7 @@ export class GradientWorker {
       this.worker.postMessage(request);
     });
     if (reply.type === 'error') throw new Error(`gradient worker: ${reply.message}`);
-    if (reply.type !== 'result') throw new Error(`gradient worker: unexpected ${reply.type}`);
     return reply;
-  }
-
-  async terminate(): Promise<void> {
-    await this.worker.terminate();
   }
 
   private settle(action: (p: NonNullable<GradientWorker['pending']>) => void): void {

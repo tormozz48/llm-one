@@ -2,6 +2,18 @@
 
 Новые записи сверху.
 
+## 2026-12-13. Шаг 13: быстрое обучение
+
+- `npm run profile-training`: разбивка времени шага (`StepTimings` в `lastStep`, время
+  воркера в ответе) и время оценки loss.
+- Оценка loss в GPU-воркере: `ParallelTrainer.loss`, порт `LossEvaluator`,
+  `LossEstimator.estimateAsync`, `TrainModel` принимает оценщик. 55 с → 0.7 с на оценку.
+- `crossEntropy` со своим градиентом (`tf.customGrad`) вместо `tf.losses.softmaxCrossEntropy`.
+- Эмбеддинг через `gather` на WebGPU (градиент есть), oneHot остаётся на WASM.
+- `globalNorm` циклом по индексу: 30 мс → 8 мс.
+- Шаг с оценкой ~450 → ~235 мс (1.9×), полное обучение 19.6 → 13.7 мин, loss тот же (1.270).
+- 5 новых тестов (всего 155).
+
 ## 2026-12-13. Шаг 10: детали как в Llama
 
 - Слои: `RmsNorm`, `SwiGluFeedForward` (8C/3, кратно 64, без bias), `Linear` без bias,

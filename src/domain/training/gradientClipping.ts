@@ -1,7 +1,8 @@
 /** L2 norm of all gradients together, as if they were one long vector. */
 export function globalNorm(grads: readonly Float32Array[]): number {
   let sum = 0;
-  for (const g of grads) for (const x of g) sum += x * x;
+  // Index loops: `for...of` over a typed array is several times slower in V8.
+  for (const g of grads) for (let i = 0; i < g.length; i++) sum += g[i] * g[i];
   return Math.sqrt(sum);
 }
 

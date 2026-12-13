@@ -16,6 +16,11 @@ description: Gotchas of @tensorflow/tfjs with the WASM backend in this project (
 - WASM has no `UnsortedSegmentSum` kernel, so `tf.gather` has no gradient. Embedding lookup
   for trainable tables: `tf.matMul(tf.oneHot(ids, vocab).cast('float32'), table)`.
   `gather` is fine at inference time (no gradient needed).
+  WebGPU has the gradient, so `TfjsLanguageModel.embed` uses `gather` there (step 13).
+- `tf.customGrad` passes every input as float32: cast integer inputs back (`toInt()`), and
+  multiply int32 tensors by `tf.scalar(n, 'int32')`, not a plain number (that upcasts).
+- Profile GPU kernels with `await tf.profile(...)`: `kernels[].kernelTimeMs` and
+  `inputShapes`. `npm run profile-training` splits a training step into its parts.
 - `optimizer.minimize(f, true)` returns the loss tensor directly (not `{ value }`).
 - Wrap per-step work in `tf.tidy` and dispose returned tensors; check `tf.memory().numTensors`
   stays flat across training steps.

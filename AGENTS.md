@@ -28,6 +28,7 @@ npm run train-attention  # single-head self-attention model, attention map (~5 m
 npm run train-gpt      # GPT on BPE tokens (`-- char`), RoPE, AdamW, checkpoints (`-- --resume`), ~20 min
 npm run generate       # text from the best checkpoint: `-- "prompt" [temperature] [tokens] [top-p]`
 npm run bench-inference  # generation with vs without KV cache (~1 min)
+npm run profile-training # where a training step's time goes (~1 min)
 npm run check-backend  # tfjs WASM sanity check
 ```
 

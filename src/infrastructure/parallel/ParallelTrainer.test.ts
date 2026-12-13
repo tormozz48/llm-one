@@ -121,6 +121,9 @@ describe('data-parallel training', () => {
       assert.equal(trainer.lastStep?.learningRate, 0.01);
       assert.ok((trainer.lastStep?.gradNorm ?? 0) > 1e-3);
       assert.equal(trainer.snapshot().optimizer.step, 2);
+      const t = trainer.lastStep!.timings;
+      assert.ok(t.workers >= t.workerGradients && t.workerGradients > 0, JSON.stringify(t));
+      assert.ok([t.average, t.clip, t.optimizer, t.setWeights].every((ms) => ms >= 0));
     } finally {
       await trainer.close();
     }
@@ -151,6 +154,18 @@ describe('data-parallel training', () => {
     } finally {
       await uninterrupted.close();
       await first.close();
+    }
+  });
+
+  it('evaluates the loss in a worker with the current weights', async () => {
+    const m = createModel(spec);
+    const trainer = await ParallelTrainer.create(m, spec, { workers: 1, learningRate: 0.01 });
+    try {
+      await trainer.step(batch(0));
+      const b = batch(5);
+      assert.ok(Math.abs((await trainer.loss(b)) - m.loss(b)) < 1e-5);
+    } finally {
+      await trainer.close();
     }
   });
 
@@ -191,6 +206,8 @@ describe('data-parallel training', () => {
         }
         const gpuDiff = maxDiff(reference.getWeights(), onGpu.getWeights());
         assert.ok(gpuDiff < 1e-3, `max weight difference ${gpuDiff}`);
+        const b = batch(7);
+        assert.ok(Math.abs((await trainer.loss(b)) - reference.loss(b)) < 1e-3);
       } finally {
         await trainer.close();
       }

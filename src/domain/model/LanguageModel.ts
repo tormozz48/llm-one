@@ -39,6 +39,11 @@ export function canCache(model: LanguageModel): model is CachingLanguageModel {
   return typeof (model as Partial<CachingLanguageModel>).startSession === 'function';
 }
 
+/** Anything that can compute the loss of a batch, possibly elsewhere (e.g. on a GPU worker). */
+export interface LossEvaluator {
+  loss(batch: Batch): number | Promise<number>;
+}
+
 /** Updates a model's parameters from one batch. */
 export interface ModelTrainer {
   /**

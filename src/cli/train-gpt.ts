@@ -96,6 +96,7 @@ await new TrainModel(
   trainer,
   new LossEstimator(settings.evalBatches, settings.batchSize, settings.blockSize),
   settings,
+  trainer, // evaluation runs in the worker (on the GPU), not on the main thread
 ).execute(
   { train, val },
   // A different stream of batches after a resume, so the same ones are not repeated.

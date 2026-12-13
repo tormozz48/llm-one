@@ -16,9 +16,20 @@ const model = createModel(setup.spec);
 port.on('message', async (request: GradientRequest) => {
   let reply: WorkerMessage;
   try {
+    const started = performance.now();
     model.setWeights(request.weights);
+    const weightsSet = performance.now();
     const batch = new Batch(request.inputs, request.targets, request.batchSize, request.blockSize);
-    reply = { type: 'result', ...(await model.gradients(batch)) };
+    if (request.kind === 'loss') {
+      reply = { type: 'loss', loss: await model.lossAsync(batch) };
+    } else {
+      const result = await model.gradients(batch);
+      const timings = {
+        setWeights: weightsSet - started,
+        gradients: performance.now() - weightsSet,
+      };
+      reply = { type: 'result', ...result, timings };
+    }
   } catch (error) {
     reply = { type: 'error', message: String(error) };
   }

@@ -159,4 +159,18 @@ describe('TrainModel', () => {
     assert.equal(trainer.steps, 5);
     assert.deepEqual(saved, [20, 25]);
   });
+
+  it('evaluates with the given evaluator instead of the model', async () => {
+    const data = new TokenDataset(Uint16Array.from({ length: 200 }, (_, i) => i % 4));
+    const reports: TrainingReport[] = [];
+    const evaluator = { loss: async () => 0.5 };
+    await new TrainModel(
+      new FixedNextTokenModel(4, 1, 0),
+      new CountingTrainer(),
+      new LossEstimator(2, 2, 4),
+      { steps: 10, batchSize: 2, blockSize: 4, evalInterval: 10 },
+      evaluator,
+    ).execute({ train: data, val: data }, new Random(1), (r) => reports.push(r));
+    assert.ok(reports.every((r) => r.trainLoss === 0.5 && r.valLoss === 0.5));
+  });
 });

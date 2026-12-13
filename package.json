@@ -11,6 +11,7 @@
     "train-bigram": "tsx src/cli/train-bigram.ts",
     "train-attention": "tsx src/cli/train-attention.ts",
     "train-gpt": "tsx src/cli/train-gpt.ts",
+    "profile-training": "tsx src/cli/profile-training.ts",
     "generate": "tsx src/cli/generate.ts",
     "bench-inference": "tsx src/cli/bench-inference.ts",
     "autograd-demo": "tsx src/cli/autograd-demo.ts",
