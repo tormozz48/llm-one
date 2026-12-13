@@ -1,7 +1,9 @@
+import type { CachingLanguageModel, InferenceSession } from '../../domain/model/LanguageModel.js';
 import { tf } from '../tensor/TensorBackend.js';
 import { LayerNorm } from './layers/LayerNorm.js';
 import { Linear } from './layers/Linear.js';
 import { Initializer } from './layers/Module.js';
+import type { KvCache } from './layers/MultiHeadAttention.js';
 import { RotaryEmbedding } from './layers/RotaryEmbedding.js';
 import { TransformerBlock } from './layers/TransformerBlock.js';
 import { TfjsLanguageModel } from './TfjsLanguageModel.js';
@@ -27,7 +29,7 @@ export interface GptSettings {
  *   x = block_1(x) ... block_N(x)
  *   logits = head(norm(x))
  */
-export class GptModel extends TfjsLanguageModel {
+export class GptModel extends TfjsLanguageModel implements CachingLanguageModel {
   readonly name = 'GPT';
   readonly contextSize: number;
   readonly blocks: TransformerBlock[];
@@ -69,6 +71,43 @@ export class GptModel extends TfjsLanguageModel {
     return this.head.apply(this.finalNorm.apply(x));
   }
 
+  startSession(): InferenceSession {
+    return new GptSession(this);
+  }
+
+  /**
+   * Runs new tokens through the model after the cached ones (one cache per block).
+   * Returns the logits after the last new token and the extended caches; the caller
+   * owns the returned tensors.
+   */
+  forwardCached(
+    ids: ArrayLike<number>,
+    caches: readonly KvCache[] | undefined,
+  ): { logits: Float32Array; caches: KvCache[] } {
+    const offset = caches?.[0]?.keys.shape[2] ?? 0;
+    const n = ids.length;
+    // tidy frees every intermediate tensor; the returned ones (logits, keys, values) stay.
+    const [logitsTensor, ...kv] = tf.tidy(() => {
+      let x = this.embedInputs(tf.tensor2d(Int32Array.from(ids), [1, n], 'int32'), offset);
+      const kept: tf.Tensor[] = [];
+      this.blocks.forEach((block, i) => {
+        const { out, cache } = block.applyCached(x, caches?.[i]);
+        kept.push(cache.keys, cache.values);
+        x = out;
+      });
+      // Only the last position is needed to pick the next token.
+      const last = x.slice([0, n - 1, 0], [1, 1, this.settings.embedSize]) as tf.Tensor3D;
+      return [this.head.apply(this.finalNorm.apply(last)), ...kept];
+    });
+    const logits = logitsTensor.dataSync() as Float32Array;
+    logitsTensor.dispose();
+    const next = this.blocks.map((_, i) => ({
+      keys: kv[2 * i] as tf.Tensor4D,
+      values: kv[2 * i + 1] as tf.Tensor4D,
+    }));
+    return { logits, caches: next };
+  }
+
   /** Attention weights of every layer and head for one sequence: [layer][head][T][T]. */
   attentionMaps(ids: ArrayLike<number>): number[][][][] {
     return tf.tidy(() => {
@@ -83,13 +122,36 @@ export class GptModel extends TfjsLanguageModel {
     });
   }
 
-  private embedInputs(inputs: tf.Tensor2D): tf.Tensor3D {
+  private embedInputs(inputs: tf.Tensor2D, offset = 0): tf.Tensor3D {
     const [, T] = inputs.shape;
-    if (T > this.contextSize)
-      throw new Error(`sequence ${T} longer than context ${this.contextSize}`);
+    if (offset + T > this.contextSize)
+      throw new Error(`sequence ${offset + T} longer than context ${this.contextSize}`);
     const tokens = this.embed(inputs, this.tokenEmbedding);
     if (!this.positionEmbedding) return tokens; // RoPE: positions enter inside attention
-    const positions = this.positionEmbedding.slice([0, 0], [T, this.settings.embedSize]);
+    const positions = this.positionEmbedding.slice([offset, 0], [T, this.settings.embedSize]);
     return tokens.add(positions) as tf.Tensor3D;
+  }
+}
+
+/** A generation session of a GptModel: holds the KV cache of every block. */
+class GptSession implements InferenceSession {
+  private caches?: KvCache[];
+
+  constructor(private readonly model: GptModel) {}
+
+  get length(): number {
+    return this.caches?.[0]?.keys.shape[2] ?? 0;
+  }
+
+  feed(ids: ArrayLike<number>): Float32Array {
+    const { logits, caches } = this.model.forwardCached(ids, this.caches);
+    this.dispose();
+    this.caches = caches;
+    return logits;
+  }
+
+  dispose(): void {
+    this.caches?.forEach((c) => tf.dispose([c.keys, c.values]));
+    this.caches = undefined;
   }
 }

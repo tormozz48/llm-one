@@ -26,7 +26,8 @@ npm run train-bigram   # counting vs gradient-descent bigram, samples (~50 s)
 npm run autograd-demo  # own scalar autograd vs numeric vs tfjs, tiny MLP training (~30 s)
 npm run train-attention  # single-head self-attention model, attention map (~5 min)
 npm run train-gpt      # GPT on BPE tokens (`-- char`), RoPE, AdamW, checkpoints (`-- --resume`), ~20 min
-npm run generate       # text from the best checkpoint: `-- "prompt" [temperature] [tokens]`
+npm run generate       # text from the best checkpoint: `-- "prompt" [temperature] [tokens] [top-p]`
+npm run bench-inference  # generation with vs without KV cache (~1 min)
 npm run check-backend  # tfjs WASM sanity check
 ```
 

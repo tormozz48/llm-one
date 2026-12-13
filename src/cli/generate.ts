@@ -2,31 +2,25 @@ import { GenerateText } from '../application/generation/GenerateText.js';
 import { config } from '../config.js';
 import { Random } from '../domain/dataset/Random.js';
 import { Sampler } from '../domain/generation/Sampler.js';
-import { createModel, type ModelSpec } from '../infrastructure/parallel/ModelSpec.js';
-import { gptFiles } from './gptFiles.js';
 import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
-import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
-import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
+import { loadBestGpt } from './gptFiles.js';
 
-// Usage: npm run generate [-- "prompt" [temperature [tokens]]] [-- --char]
+// Usage: npm run generate [-- "prompt" [temperature [tokens [top-p]]]] [-- --char]
 const args = process.argv.slice(2);
 const kind = args.includes('--char') ? 'char' : config.gpt.tokenizer;
-const [prompt = config.generation.prompt, temperature = '0.7', tokens = '200'] = args.filter(
-  (a) => a !== '--char',
-);
-const { tokenizerFile, checkpointDir } = gptFiles(kind);
+const g = config.generation;
+const [prompt = g.prompt, temperature = g.temperature, tokens = g.maxTokens, topP = g.topP] = args
+  .filter((a) => a !== '--char')
+  .map((a, i) => (i === 0 ? a : Number(a))) as [string?, number?, number?, number?];
 
 await new TensorBackend().init();
-const dir = `${checkpointDir}-best`;
-const checkpoint = await new FileCheckpointRepository(dir).load();
-if (!checkpoint) throw new Error(`no checkpoint in ${dir}: run npm run train-gpt first`);
-
-const model = createModel(checkpoint.model as ModelSpec);
-model.setWeights(checkpoint.weights);
-const tokenizer = await new FileTokenizerRepository(tokenizerFile).load();
+const { model, tokenizer, checkpoint } = await loadBestGpt(kind);
 console.log(
-  `[${model.name}] checkpoint from step ${checkpoint.step}, val ${checkpoint.valLoss.toFixed(3)}, ` +
-    `temperature ${temperature}\n`,
+  `[${model.name}] checkpoint from step ${checkpoint.step}, val ${checkpoint.valLoss.toFixed(3)}; ` +
+    `temperature ${temperature}, top-p ${topP}\n`,
 );
-const sampler = new Sampler({ temperature: Number(temperature), topK: 0 }, new Random(Date.now()));
-console.log(new GenerateText(model, tokenizer).execute(prompt, Number(tokens), sampler));
+const sampler = new Sampler({ temperature, topK: 0, topP }, new Random(Date.now()));
+const started = performance.now();
+console.log(new GenerateText(model, tokenizer).execute(prompt, tokens, sampler));
+const ms = (performance.now() - started) / tokens;
+console.log(`\n(${tokens} tokens, ${ms.toFixed(1)} ms per token with the KV cache)`);

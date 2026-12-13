@@ -16,6 +16,29 @@ export interface LanguageModel {
   loss(batch: Batch): number;
 }
 
+/**
+ * Generation state that remembers what the model has already read: for a transformer,
+ * the keys and values of every layer (the KV cache). Reading one more token then costs
+ * one position of work instead of the whole context.
+ */
+export interface InferenceSession {
+  /** Tokens read so far; at most the model's contextSize. */
+  readonly length: number;
+  /** Reads `ids` after everything read before; returns logits for the token that follows. */
+  feed(ids: ArrayLike<number>): Float32Array;
+  /** Frees the cache. */
+  dispose(): void;
+}
+
+/** A model that can generate incrementally with a cache. */
+export interface CachingLanguageModel extends LanguageModel {
+  startSession(): InferenceSession;
+}
+
+export function canCache(model: LanguageModel): model is CachingLanguageModel {
+  return typeof (model as Partial<CachingLanguageModel>).startSession === 'function';
+}
+
 /** Updates a model's parameters from one batch. */
 export interface ModelTrainer {
   /**

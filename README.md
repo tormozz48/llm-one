@@ -18,3 +18,4 @@
 6. [RoPE: позиции через вращение](docs/06-rope.md)
 7. [Обучение всерьёз: AdamW, расписание LR, clipping, чекпоинты](docs/07-training.md)
 8. [Свой BPE-токенизатор](docs/08-bpe.md)
+9. [Инференс: KV-cache и top-p](docs/09-inference.md)
