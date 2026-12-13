@@ -3,6 +3,7 @@ import { before, describe, it } from 'node:test';
 import { Batch } from '../../domain/dataset/Batch.js';
 import { TensorBackend, tf } from '../tensor/TensorBackend.js';
 import { GptModel } from './GptModel.js';
+import { MultiHeadAttention } from './layers/MultiHeadAttention.js';
 import { TfjsTrainer } from './TfjsTrainer.js';
 
 const V = 7;
@@ -120,5 +121,58 @@ describe('GptModel', () => {
       const last = model.loss(patternBatch(999));
       assert.ok(last < first / 2, `loss ${first} -> ${last}`);
     });
+  });
+});
+
+const maxDiff = (a: Float32Array, b: Float32Array) =>
+  a.reduce((m, x, i) => Math.max(m, Math.abs(x - b[i])), 0);
+
+describe('GptModel KV cache', () => {
+  before(async () => {
+    await new TensorBackend().init();
+  });
+
+  const ids = [3, 1, 4, 1, 5, 2, 6, 5];
+
+  for (const positional of ['learned', 'rope'] as const) {
+    it(`gives the same logits as the full forward pass (${positional})`, () => {
+      const model = new GptModel({ ...settings, positional });
+      const session = model.startSession();
+      // prefill 3 tokens, then one by one, then two at once
+      const feeds = [ids.slice(0, 3), [ids[3]], [ids[4]], ids.slice(5, 7), [ids[7]]];
+      let read = 0;
+      for (const feed of feeds) {
+        const cached = session.feed(feed);
+        read += feed.length;
+        assert.equal(session.length, read);
+        const full = model.nextTokenLogits(ids.slice(0, read));
+        assert.ok(maxDiff(cached, full) < 1e-5, `after ${read} tokens: ${maxDiff(cached, full)}`);
+      }
+      assert.throws(() => session.feed([1]), /longer than context/);
+      session.dispose();
+      assert.equal(session.length, 0);
+    });
+  }
+
+  it('frees its tensors on dispose', () => {
+    const model = new GptModel({ ...settings, positional: 'rope' });
+    const initial = tf.memory().numTensors;
+    const session = model.startSession();
+    session.feed(ids.slice(0, 4));
+    session.feed([2]);
+    assert.equal(tf.memory().numTensors, initial + 2 * settings.layers);
+    session.dispose();
+    assert.equal(tf.memory().numTensors, initial);
+  });
+
+  it('masks future keys for queries after an offset', () => {
+    const mask = tf.tidy(() => MultiHeadAttention.causalMask(2, 3).arraySync() as number[][]);
+    assert.deepEqual(
+      mask.map((row) => row.map((x) => (x === 0 ? 1 : 0))),
+      [
+        [1, 1, 1, 1, 0],
+        [1, 1, 1, 1, 1],
+      ],
+    );
   });
 });

@@ -2,7 +2,12 @@ import { Corpus } from '../domain/corpus/Corpus.js';
 import type { Document } from '../domain/corpus/Document.js';
 import type { CorpusRepository, DocumentSource } from '../domain/corpus/ports.js';
 import type { Batch } from '../domain/dataset/Batch.js';
-import type { LanguageModel, ModelTrainer } from '../domain/model/LanguageModel.js';
+import type {
+  CachingLanguageModel,
+  InferenceSession,
+  LanguageModel,
+  ModelTrainer,
+} from '../domain/model/LanguageModel.js';
 import type { Tokenizer } from '../domain/tokenizer/Tokenizer.js';
 import type { TokenizerRepository } from '../domain/tokenizer/ports.js';
 
@@ -74,6 +79,38 @@ export class FixedNextTokenModel implements LanguageModel {
 
   loss(_batch: Batch): number {
     return 1;
+  }
+}
+
+/**
+ * Like FixedNextTokenModel, with a cache: records what each session was fed, and how
+ * many sessions are still open.
+ */
+export class FixedCachingModel extends FixedNextTokenModel implements CachingLanguageModel {
+  readonly feeds: number[][][] = [];
+  openSessions = 0;
+
+  startSession(): InferenceSession {
+    const fed: number[][] = [];
+    this.feeds.push(fed);
+    this.openSessions++;
+    let length = 0;
+    let open = true;
+    return {
+      get length() {
+        return length;
+      },
+      feed: (ids) => {
+        if (length + ids.length > this.contextSize) throw new Error('cache overflow');
+        fed.push(Array.from(ids));
+        length += ids.length;
+        return this.nextTokenLogits([]);
+      },
+      dispose: () => {
+        if (open) this.openSessions--;
+        open = false;
+      },
+    };
   }
 }
 

@@ -2,6 +2,18 @@
 
 Новые записи сверху.
 
+## 2026-12-13. Шаг 9: инференс, KV-cache и top-p
+
+- `domain/model`: `InferenceSession` и `CachingLanguageModel`. `GenerateText` читает
+  подсказку один раз и дальше подаёт по токену; когда кэш полон, строит его заново из
+  последней половины текста. Опция `{ cache: false }` для сравнения.
+- `GptModel.startSession()`: KV-cache по слоям (`attendCached`, `applyCached`,
+  `forwardCached`), сдвиг позиций для выученных позиций и RoPE, маска со сдвигом.
+- `Sampler`: `topP` (nucleus sampling).
+- `npm run bench-inference`: с кэшем 2.9 мс на токен против 44 мс без кэша на 256 токенах
+  (15×), тексты совпадают. `generate` принимает top-p, по умолчанию 0.8 / 0.95.
+- 9 новых тестов (всего 144).
+
 ## 2026-12-12. Шаг 8: свой BPE-токенизатор
 
 - `domain/tokenizer`: `preTokenize` (слова с пробелом впереди, как в GPT-2), `BpeTrainer`

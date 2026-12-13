@@ -38,13 +38,16 @@ export class RotaryEmbedding {
     });
   }
 
-  /** x: [..., T, headSize] -> the same shape, position t rotated by t·θ. */
-  apply<T extends tf.Tensor>(x: T): T {
+  /**
+   * x: [..., T, headSize] -> the same shape, row t rotated by (offset + t)·θ. `offset` is
+   * the position of the first row: non-zero when new tokens follow cached ones.
+   */
+  apply<T extends tf.Tensor>(x: T, offset = 0): T {
     const T = x.shape.at(-2) ?? 0;
-    if (T > this.maxLength)
-      throw new Error(`sequence ${T} longer than RoPE table ${this.maxLength}`);
-    const cos = this.cos.slice([0, 0], [T, this.headSize]);
-    const sin = this.sin.slice([0, 0], [T, this.headSize]);
+    if (offset + T > this.maxLength)
+      throw new Error(`sequence ${offset + T} longer than RoPE table ${this.maxLength}`);
+    const cos = this.cos.slice([offset, 0], [T, this.headSize]);
+    const sin = this.sin.slice([offset, 0], [T, this.headSize]);
     const [x1, x2] = tf.split(x, 2, -1);
     const rotatedHalf = tf.concat([x2.neg(), x1], -1); // (x1, x2) -> (−x2, x1)
     return x.mul(cos).add(rotatedHalf.mul(sin)) as T;

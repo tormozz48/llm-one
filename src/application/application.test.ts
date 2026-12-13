@@ -10,6 +10,7 @@ import { LossEstimator } from '../domain/model/LossEstimator.js';
 import { CharTokenizer, CharTokenizerTrainer } from '../domain/tokenizer/CharTokenizer.js';
 import {
   CountingTrainer,
+  FixedCachingModel,
   FixedNextTokenModel,
   InMemoryCorpusRepository,
   InMemoryDocumentSource,
@@ -88,6 +89,33 @@ describe('GenerateText', () => {
       [2, 3],
       [3, 1],
     ]);
+  });
+
+  it('with a cache reads the prompt once, then one token per step', () => {
+    const model = new FixedCachingModel(tokenizer.vocabSize, 8, 3);
+    const sampler = new Sampler({ temperature: 1, topK: 0 }, new Random(1));
+    const text = new GenerateText(model, tokenizer).execute('аб', 3, sampler);
+    assert.equal(text, 'абввв');
+    assert.deepEqual(model.feeds, [[[1, 2], [3], [3]]]);
+    assert.equal(model.openSessions, 0);
+    assert.equal(model.contexts.length, 3); // logits only, no full-context passes
+  });
+
+  it('rebuilds a full cache from the last half of the text', () => {
+    const model = new FixedCachingModel(tokenizer.vocabSize, 4, 3);
+    const sampler = new Sampler({ temperature: 1, topK: 0 }, new Random(1));
+    new GenerateText(model, tokenizer).execute('абва', 3, sampler);
+    // context 4 is full after the prompt: next sessions start from the last 2 tokens
+    assert.deepEqual(model.feeds, [[[1, 2, 3, 1]], [[1, 3], [3]]]);
+    assert.equal(model.openSessions, 0);
+  });
+
+  it('can be told not to use the cache; an empty prompt is an error', () => {
+    const model = new FixedCachingModel(tokenizer.vocabSize, 8, 3);
+    const sampler = new Sampler({ temperature: 1, topK: 0 }, new Random(1));
+    new GenerateText(model, tokenizer).execute('а', 2, sampler, { cache: false });
+    assert.deepEqual(model.feeds, []);
+    assert.throws(() => new GenerateText(model, tokenizer).execute('', 2, sampler), /prompt/);
   });
 });
 

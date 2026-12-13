@@ -43,6 +43,28 @@ describe('Sampler', () => {
     });
   });
 
+  describe('top-p', () => {
+    // probabilities of [2, 1, 0, -1]: 0.644, 0.237, 0.087, 0.032
+    it('keeps the most likely tokens until their sum reaches p', () => {
+      const p = new Sampler({ temperature: 1, topK: 0, topP: 0.85 }, new Random(1)).probabilities(
+        logits,
+      );
+      assert.ok(p[0] > 0 && p[1] > 0);
+      assert.equal(p[2], 0);
+      assert.equal(p[3], 0);
+      assert.ok(Math.abs(p[0] - 0.731) < 1e-3); // 0.644 / (0.644 + 0.237)
+      assert.ok(close(p[0] + p[1], 1));
+    });
+
+    it('keeps at least the most likely token; topP 1 changes nothing', () => {
+      const tiny = new Sampler({ temperature: 1, topK: 0, topP: 0.01 }, new Random(1));
+      assert.deepEqual([...tiny.probabilities(logits)], [1, 0, 0, 0]);
+      const all = new Sampler({ temperature: 1, topK: 0, topP: 1 }, new Random(1));
+      const plain = new Sampler({ temperature: 1, topK: 0 }, new Random(1));
+      assert.deepEqual(all.probabilities(logits), plain.probabilities(logits));
+    });
+  });
+
   describe('sample', () => {
     it('always picks the only possible token with top-k = 1', () => {
       const sampler = new Sampler({ temperature: 1, topK: 1 }, new Random(1));

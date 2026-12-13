@@ -2,7 +2,7 @@ import type { tf } from '../../tensor/TensorBackend.js';
 import { FeedForward } from './FeedForward.js';
 import { LayerNorm } from './LayerNorm.js';
 import type { Initializer, Module } from './Module.js';
-import { MultiHeadAttention } from './MultiHeadAttention.js';
+import { type KvCache, MultiHeadAttention } from './MultiHeadAttention.js';
 import type { RotaryEmbedding } from './RotaryEmbedding.js';
 
 /**
@@ -45,6 +45,14 @@ export class TransformerBlock implements Module {
   apply(x: tf.Tensor3D): tf.Tensor3D {
     const h = x.add(this.attention.apply(this.norm1.apply(x))) as tf.Tensor3D;
     return h.add(this.feedForward.apply(this.norm2.apply(h))) as tf.Tensor3D;
+  }
+
+  /** Same as apply for new tokens after cached ones; returns the extended cache. */
+  applyCached(x: tf.Tensor3D, cache?: KvCache): { out: tf.Tensor3D; cache: KvCache } {
+    const attended = this.attention.attendCached(this.norm1.apply(x), cache);
+    const h = x.add(attended.out) as tf.Tensor3D;
+    const out = h.add(this.feedForward.apply(this.norm2.apply(h))) as tf.Tensor3D;
+    return { out, cache: attended.cache };
   }
 
   /** Same as apply, also returning this block's attention weights. */

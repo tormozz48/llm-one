@@ -81,5 +81,8 @@ export const config = {
     // No trailing space: with BPE a lone space is a rare token (see docs/08-bpe.md).
     prompt: 'Князь',
     maxTokens: 200,
+    temperature: 0.8,
+    /** Nucleus sampling: sample only from the tokens that make up 95% of the probability. */
+    topP: 0.95,
   },
 } as const;
