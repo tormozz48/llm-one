@@ -2,6 +2,49 @@
 
 Новые записи сверху.
 
+## 2026-12-13. Шаг 12: квантование int8 и int4
+
+- `Quantizer` (absmax по группам, упаковка int4 по два в байт), `quantizeWeights`,
+  `FileQuantizedModelRepository`; `npm run quantize`; `npm run generate -- --int8|--int4`.
+- Чекпоинт 9.9 МБ: int8 2.8 МБ без потерь, int4 с группами по 32 1.6 МБ (+0.012 на символ),
+  int4 с одним scale на тензор +0.164. Скорость генерации та же: tfjs распаковывает в float32.
+- 6 новых тестов (всего 177).
+
+## 2026-12-13. Шаг 11: grouped-query attention
+
+- `kvHeads` в `MultiHeadAttention`, `TransformerBlock`, `GptSettings`, `config.gpt`;
+  `npm run train-gpt -- kv=N`. Старые чекпоинты совместимы (при kvHeads = heads матрица qkv та же).
+- Запросы группы ставятся друг под другом и умножаются на общую k/v-голову, без копирования
+  кэша (`tile` ранга 5 не имеет градиента в tfjs).
+- `bench-inference` показывает размер KV cache.
+- 6 / 2 / 1 k/v-голов: кэш 768 / 256 / 128 КБ, val 1.326 / 1.343 / 1.336 на символ,
+  скорость та же. По умолчанию остаётся 6.
+- Шаг 15 отложен; 4 новых теста (всего 171).
+
+## 2026-12-13. Шаг 14: больше данных
+
+- Корпус: вся RusLit (проза, стихи, публицистика, 39 млн символов) + русская Википедия
+  (шард parquet с Hugging Face, 210 млн символов): 249 млн символов, 76 млн BPE-токенов.
+- `WikipediaDocumentSource` (чтение parquet через `hyparquet`), `CompositeDocumentSource`,
+  `WikiArticleCleaner` (разделы ссылок, категории, заготовки, статьи-списки).
+- `TextNormalizer` удаляет знаки ударения; `BuildCorpus` считает символы по источникам.
+- BPE для больших текстов: обучение по выборке 60 млн символов, кодирование кусками в `Uint16Array`.
+- Та же модель за 3000 шагов: разрыв train/val 0.27 → 0.06, но на литературе хуже
+  (1.452 против 1.270 на символ): данные пригодятся модели побольше на шаге 15.
+- 12 новых тестов (всего 167); dev-зависимость `hyparquet-writer` для теста parquet.
+
+## 2026-12-13. Шаг 13: быстрое обучение
+
+- `npm run profile-training`: разбивка времени шага (`StepTimings` в `lastStep`, время
+  воркера в ответе) и время оценки loss.
+- Оценка loss в GPU-воркере: `ParallelTrainer.loss`, порт `LossEvaluator`,
+  `LossEstimator.estimateAsync`, `TrainModel` принимает оценщик. 55 с → 0.7 с на оценку.
+- `crossEntropy` со своим градиентом (`tf.customGrad`) вместо `tf.losses.softmaxCrossEntropy`.
+- Эмбеддинг через `gather` на WebGPU (градиент есть), oneHot остаётся на WASM.
+- `globalNorm` циклом по индексу: 30 мс → 8 мс.
+- Шаг с оценкой ~450 → ~235 мс (1.9×), полное обучение 19.6 → 13.7 мин, loss тот же (1.270).
+- 5 новых тестов (всего 155).
+
 ## 2026-12-13. Шаг 10: детали как в Llama
 
 - Слои: `RmsNorm`, `SwiGluFeedForward` (8C/3, кратно 64, без bias), `Linear` без bias,

@@ -1,4 +1,4 @@
-import { BpeTokenizer, type Merge, mergePair, pairKey } from './BpeTokenizer.js';
+import { BpeTokenizer, type Merge, mergePair, pairKey, textPieces } from './BpeTokenizer.js';
 import { CharTokenizer } from './CharTokenizer.js';
 import type { TokenizerTrainer } from './ports.js';
 import { preTokenize } from './preTokenize.js';
@@ -8,6 +8,13 @@ export interface BpeSettings {
   vocabSize: number;
   /** Characters seen fewer times become <unk>. */
   minCharCount: number;
+  /**
+   * Learn merges from a sample of this many characters (evenly spaced windows of the
+   * text) instead of all of it. Merges are about frequent words, and a large sample
+   * finds the same ones; counting every word of a 250M-character corpus would need
+   * gigabytes of memory. Default: the whole text.
+   */
+  sampleChars?: number;
 }
 
 /**
@@ -33,7 +40,10 @@ export class BpeTrainer implements TokenizerTrainer {
       throw new Error(`vocabSize ${this.settings.vocabSize} < alphabet ${base.vocabSize}`);
 
     const counts = new Map<string, number>();
-    for (const w of preTokenize(text)) counts.set(w, (counts.get(w) ?? 0) + 1);
+    const sample = sampleText(text, this.settings.sampleChars ?? Infinity);
+    for (const piece of textPieces(sample, 1 << 20)) {
+      for (const w of preTokenize(piece)) counts.set(w, (counts.get(w) ?? 0) + 1);
+    }
     const words = [...counts.keys()].map((w) => [...base.encode(w)]);
     const freq = [...counts.values()];
 
@@ -56,6 +66,21 @@ export class BpeTrainer implements TokenizerTrainer {
     }
     return new BpeTokenizer(base, merges);
   }
+}
+
+/** `windows` evenly spaced slices of `text`, `maxChars` in total, each cut at spaces. */
+export function sampleText(text: string, maxChars: number, windows = 500): string {
+  if (text.length <= maxChars) return text;
+  const size = Math.floor(maxChars / windows);
+  const stride = Math.floor(text.length / windows);
+  const parts: string[] = [];
+  for (let w = 0; w < windows; w++) {
+    const from = text.indexOf(' ', w * stride);
+    if (from < 0) break;
+    const to = text.lastIndexOf(' ', from + size);
+    parts.push(text.slice(from, to > from ? to : from + size));
+  }
+  return parts.join('');
 }
 
 /** Pair counts weighted by word frequency, which words contain a pair, and a max-heap. */

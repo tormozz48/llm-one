@@ -1,15 +1,28 @@
 /** Project-wide settings. */
 export const config = {
   corpus: {
-    authors: ['Pushkin', 'Lermontov', 'Gogol', 'Turgenev', 'Chekhov', 'Tolstoy'],
+    /**
+     * Step 14: all of RusLit (prose, poems, essays; ~37M characters) plus Russian
+     * Wikipedia articles up to `wikipedia.maxChars`. Steps 0–13 used only the prose of
+     * Pushkin, Lermontov, Gogol, Turgenev, Chekhov and Tolstoy (17M characters).
+     */
+    ruslit: ['prose/', 'poems/', 'publicism/'],
+    wikipedia: {
+      url: 'https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.ru/train-00000-of-00021.parquet',
+      file: 'data/raw/wikipedia-ru/train-00000-of-00021.parquet',
+      maxChars: 210_000_000,
+      /** WikiArticleCleaner: skip stubs and list-like articles (~10% of the text). */
+      cleaner: { minChars: 1000, minProseShare: 0.7, paragraphChars: 100 },
+    },
     rawDir: 'data/raw',
     file: 'data/corpus.txt',
   },
+
   dataset: {
     /** Character tokenizer, used by steps 1–7. */
     tokenizerFile: 'data/tokenizer.json',
     /** BPE tokenizer (step 8): characters plus learned merges up to `vocabSize` tokens. */
-    bpe: { file: 'data/tokenizer-bpe.json', vocabSize: 4000 },
+    bpe: { file: 'data/tokenizer-bpe.json', vocabSize: 4000, sampleChars: 60_000_000 },
     // Characters seen fewer times become <unk>: too rare to learn anything about.
     minCharCount: 50,
     // Every 10th chunk of 100k tokens goes to validation (~10%).
@@ -56,6 +69,11 @@ export const config = {
     feedForward: 'swiglu' as 'swiglu' | 'gelu',
     tieEmbeddings: true,
     /**
+     * Grouped-query attention (step 11): heads with own keys and values. 6 = ordinary
+     * multi-head attention, 1 = multi-query. `npm run train-gpt -- kv=2` overrides it.
+     */
+    kvHeads: 6,
+    /**
      * Where gradients are computed: 'webgpu' (GPU), 'wasm' (CPU) or 'auto' (GPU if
      * available). Worker threads per backend; 1 GPU worker is fastest, 4 on CPU.
      */
@@ -84,6 +102,13 @@ export const config = {
     learningRate: 1.0,
     evalInterval: 200,
     evalBatches: 30,
+  },
+  /** Step 12: post-training quantization (npm run quantize). */
+  quantization: {
+    /** Values per scale, as in llama.cpp's Q8_0 and Q4_0. */
+    groupSize: 32,
+    evalBatches: 40,
+    evalBatchSize: 16,
   },
   generation: {
     // No trailing space: with BPE a lone space is a rare token (see docs/08-bpe.md).

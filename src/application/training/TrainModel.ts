@@ -1,6 +1,10 @@
 import type { Random } from '../../domain/dataset/Random.js';
 import type { TokenDataset } from '../../domain/dataset/TokenDataset.js';
-import type { LanguageModel, ModelTrainer } from '../../domain/model/LanguageModel.js';
+import type {
+  LanguageModel,
+  LossEvaluator,
+  ModelTrainer,
+} from '../../domain/model/LanguageModel.js';
 import type { LossEstimator } from '../../domain/model/LossEstimator.js';
 
 export interface TrainingSettings {
@@ -24,6 +28,8 @@ export class TrainModel {
     private readonly trainer: ModelTrainer,
     private readonly estimator: LossEstimator,
     private readonly settings: TrainingSettings,
+    /** Computes evaluation losses; default the model itself, on this thread. */
+    private readonly evaluator: LossEvaluator = model,
   ) {}
 
   async execute(
@@ -40,8 +46,8 @@ export class TrainModel {
         const msPerStep = step === startStep ? 0 : (performance.now() - start) / evalInterval;
         await onReport({
           step,
-          trainLoss: this.estimator.estimate(this.model, data.train, random),
-          valLoss: this.estimator.estimate(this.model, data.val, random),
+          trainLoss: await this.estimator.estimateAsync(this.evaluator, data.train, random),
+          valLoss: await this.estimator.estimateAsync(this.evaluator, data.val, random),
           msPerStep,
         });
         start = performance.now();

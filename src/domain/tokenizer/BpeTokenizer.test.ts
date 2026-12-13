@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { BpeTokenizer, mergePair } from './BpeTokenizer.js';
-import { BpeTrainer } from './BpeTrainer.js';
+import { BpeTokenizer, mergePair, textPieces } from './BpeTokenizer.js';
+import { BpeTrainer, sampleText } from './BpeTrainer.js';
 import { CharTokenizer } from './CharTokenizer.js';
 import { preTokenize } from './preTokenize.js';
 
@@ -93,5 +93,34 @@ describe('BpeTokenizer', () => {
     // "аба": pairs (а,б) rank 1 and (б,а) rank 0 -> merge (б,а) first: а + ба
     assert.deepEqual(pieces(t, 'аба'), ['а', 'ба']);
     assert.equal(t.vocabSize, 5);
+  });
+});
+
+describe('large texts', () => {
+  const text = 'Мой дядя самых честных правил,  когда не в шутку занемог.\n'.repeat(40);
+
+  it('textPieces cuts only before a space that follows a non-space', () => {
+    const parts = [...textPieces(text, 30)];
+    assert.equal(parts.join(''), text);
+    assert.deepEqual(
+      parts.flatMap((p) => preTokenize(p)),
+      preTokenize(text),
+    );
+    for (let i = 1; i < parts.length; i++) {
+      assert.ok(parts[i].startsWith(' ') && !/\s/.test(parts[i - 1].at(-1) ?? ''), parts[i]);
+    }
+  });
+
+  it('encodes a text the same as before splitting it into pieces', () => {
+    const bpe = new BpeTrainer({ vocabSize: 80, minCharCount: 1 }).train(text);
+    const words = preTokenize(text).flatMap((w) => [...bpe.encode(w)]);
+    assert.deepEqual([...bpe.encode(text)], words);
+  });
+
+  it('sampleText takes evenly spaced windows that start at spaces', () => {
+    const sample = sampleText(text, 300, 5);
+    assert.ok(sample.length <= 300 && sample.length > 200, `${sample.length}`);
+    assert.ok(sample.startsWith(' '));
+    assert.equal(sampleText(text, text.length), text);
   });
 });

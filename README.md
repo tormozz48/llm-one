@@ -20,3 +20,7 @@
 8. [Свой BPE-токенизатор](docs/08-bpe.md)
 9. [Инференс: KV-cache и top-p](docs/09-inference.md)
 10. [Детали как в Llama: RMSNorm, SwiGLU, weight tying](docs/10-llama.md)
+11. [Быстрое обучение: профилирование и узкие места](docs/13-fast-training.md)
+12. [Больше данных: литература и Википедия](docs/14-corpus.md)
+13. [Grouped-query attention](docs/11-gqa.md)
+14. [Квантование int8 и int4](docs/12-quantization.md)

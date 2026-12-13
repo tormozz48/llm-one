@@ -27,4 +27,13 @@ describe('LossEstimator', () => {
     assert.equal(seen.length, 3);
     assert.ok(seen.every((b) => b.batchSize === 2 && b.blockSize === 5));
   });
+
+  it('estimateAsync awaits an asynchronous evaluator', async () => {
+    let calls = 0;
+    const evaluator = { loss: async () => ++calls };
+    const data = new TokenDataset(Uint16Array.from({ length: 100 }, (_, i) => i % 10));
+    const result = await new LossEstimator(4, 2, 5).estimateAsync(evaluator, data, new Random(1));
+    assert.equal(result, 2.5);
+    assert.equal(calls, 4);
+  });
 });

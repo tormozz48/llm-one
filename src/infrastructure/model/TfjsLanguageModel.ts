@@ -1,6 +1,7 @@
 import type { Batch } from '../../domain/dataset/Batch.js';
 import type { LanguageModel } from '../../domain/model/LanguageModel.js';
 import { tf } from '../tensor/TensorBackend.js';
+import { crossEntropy } from './crossEntropy.js';
 
 /**
  * Base class for models built on tfjs. A subclass only defines `forward`:
@@ -25,8 +26,8 @@ export abstract class TfjsLanguageModel implements LanguageModel {
   lossTensor(batch: Batch): tf.Scalar {
     const { batchSize: B, blockSize: T } = batch;
     const logits = this.forward(tf.tensor2d(batch.inputs, [B, T], 'int32'));
-    const labels = tf.oneHot(tf.tensor1d(batch.targets, 'int32'), this.vocabSize);
-    return tf.losses.softmaxCrossEntropy(labels, logits.reshape([B * T, this.vocabSize]));
+    const targets = tf.tensor1d(batch.targets, 'int32');
+    return crossEntropy(logits.reshape([B * T, this.vocabSize]), targets);
   }
 
   /** Copies of all parameter values, in `variables` order. */
@@ -53,6 +54,16 @@ export abstract class TfjsLanguageModel implements LanguageModel {
     }
   }
 
+  /** Same as loss, readable on backends without synchronous reads (webgpu). */
+  async lossAsync(batch: Batch): Promise<number> {
+    const value = tf.tidy(() => this.lossTensor(batch));
+    try {
+      return (await value.data())[0];
+    } finally {
+      value.dispose();
+    }
+  }
+
   loss(batch: Batch): number {
     return tf.tidy(() => this.lossTensor(batch).dataSync()[0]);
   }
@@ -71,6 +82,10 @@ export abstract class TfjsLanguageModel implements LanguageModel {
    */
   protected embed(ids: tf.Tensor2D, table: tf.Variable): tf.Tensor3D {
     const [B, T] = ids.shape;
+    if (tf.getBackend() === 'webgpu') {
+      // The GPU backend has the gradient of gather: no [B·T, V] one-hot matrix needed.
+      return tf.gather(table, ids.reshape([B * T])).reshape([B, T, table.shape[1]!]);
+    }
     const oneHot = tf.oneHot(ids.reshape([B * T]), this.vocabSize).toFloat();
     return tf.matMul(oneHot, table).reshape([B, T, table.shape[1]!]);
   }

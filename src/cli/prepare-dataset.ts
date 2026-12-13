@@ -25,6 +25,7 @@ const variants: { title: string; file: string; trainer: TokenizerTrainer }[] = [
     trainer: new BpeTrainer({
       vocabSize: settings.bpe.vocabSize,
       minCharCount: settings.minCharCount,
+      sampleChars: settings.bpe.sampleChars,
     }),
   },
 ];

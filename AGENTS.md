@@ -20,14 +20,16 @@ npm run check          # tsc + oxlint (warnings fail) + oxfmt --check + tests; m
 npm test               # node:test + node:assert, files src/**/*.test.ts
 npm run test:coverage  # same with built-in coverage report
 npm run format         # apply oxfmt
-npm run data           # download corpus to data/ (gitignored)
-npm run prepare-dataset  # char and BPE tokenizers, train/val split, sample rows (~20 s)
+npm run data           # RusLit + Russian Wikipedia shard (560 MB once) -> data/corpus.txt (~30 s)
+npm run prepare-dataset  # char and BPE tokenizers, train/val split, sample rows (~2 min)
 npm run train-bigram   # counting vs gradient-descent bigram, samples (~50 s)
 npm run autograd-demo  # own scalar autograd vs numeric vs tfjs, tiny MLP training (~30 s)
 npm run train-attention  # single-head self-attention model, attention map (~5 min)
 npm run train-gpt      # GPT on BPE tokens (`-- char`), RoPE, AdamW, checkpoints (`-- --resume`), ~20 min
-npm run generate       # text from the best checkpoint: `-- "prompt" [temperature] [tokens] [top-p]`
+npm run generate       # text from the best checkpoint: `-- "prompt" [temperature] [tokens] [top-p] [--int8|--int4]`
 npm run bench-inference  # generation with vs without KV cache (~1 min)
+npm run quantize       # int8/int4 copies of the best checkpoint, loss and size (~6 min)
+npm run profile-training # where a training step's time goes (~1 min)
 npm run check-backend  # tfjs WASM sanity check
 ```
 

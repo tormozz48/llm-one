@@ -30,6 +30,11 @@ export interface GptSettings {
    * instead of having its own V × C matrix. Default false.
    */
   tieEmbeddings?: boolean;
+  /**
+   * Grouped-query attention: heads that get own keys and values; each is shared by
+   * heads / kvHeads query heads. Default: heads (ordinary multi-head attention).
+   */
+  kvHeads?: number;
 }
 
 /**
@@ -66,6 +71,7 @@ export class GptModel extends TfjsLanguageModel implements CachingLanguageModel 
           rope,
           norm: settings.norm,
           feedForward: settings.feedForward,
+          kvHeads: settings.kvHeads,
         }),
     );
     this.finalNorm = createNorm(settings.norm ?? 'layer', C, init);

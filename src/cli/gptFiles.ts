@@ -1,5 +1,8 @@
 import { config } from '../config.js';
+import { dequantizeWeights } from '../domain/quantization/QuantizedModel.js';
+import type { QuantBits } from '../domain/quantization/Quantizer.js';
 import { createModel, type ModelSpec } from '../infrastructure/parallel/ModelSpec.js';
+import { FileQuantizedModelRepository } from '../infrastructure/quantization/FileQuantizedModelRepository.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 
@@ -18,14 +21,31 @@ export function pickArg<T extends string>(args: string[], choices: readonly T[],
   return choices.find((c) => args.includes(c)) ?? fallback;
 }
 
-/** The best checkpoint of a GPT trained on `kind` tokens, with its tokenizer. */
-export async function loadBestGpt(kind: TokenizerKind) {
+/** Directory of the best checkpoint quantized to `bits` (written by npm run quantize). */
+export function quantizedDir(kind: TokenizerKind, bits: QuantBits): string {
+  return `${gptFiles(kind).checkpointDir}-int${bits}`;
+}
+
+/**
+ * The best checkpoint of a GPT trained on `kind` tokens, with its tokenizer; with
+ * `bits`, its quantized copy, dequantized back to float32 weights.
+ */
+export async function loadBestGpt(kind: TokenizerKind, bits?: QuantBits) {
   const { tokenizerFile, checkpointDir } = gptFiles(kind);
-  const dir = `${checkpointDir}-best`;
-  const checkpoint = await new FileCheckpointRepository(dir).load();
-  if (!checkpoint) throw new Error(`no checkpoint in ${dir}: run npm run train-gpt first`);
+  const dir = bits ? quantizedDir(kind, bits) : `${checkpointDir}-best`;
+  const checkpoint = bits
+    ? await loadQuantized(dir)
+    : await new FileCheckpointRepository(dir).load();
+  if (!checkpoint) {
+    throw new Error(`no model in ${dir}: run npm run ${bits ? 'quantize' : 'train-gpt'} first`);
+  }
   const model = createModel(checkpoint.model as ModelSpec);
   model.setWeights(checkpoint.weights);
   const tokenizer = await new FileTokenizerRepository(tokenizerFile).load();
   return { model, tokenizer, checkpoint };
+}
+
+async function loadQuantized(dir: string) {
+  const quantized = await new FileQuantizedModelRepository(dir).load();
+  return quantized && { ...quantized, weights: dequantizeWeights(quantized.tensors) };
 }

@@ -5,23 +5,40 @@ import { TextNormalizer } from '../domain/corpus/TextNormalizer.js';
 import { CachedDocumentSource } from '../infrastructure/corpus/CachedDocumentSource.js';
 import { FileCorpusRepository } from '../infrastructure/corpus/FileCorpusRepository.js';
 import { RusLitDocumentSource } from '../infrastructure/corpus/RusLitDocumentSource.js';
+import { WikipediaDocumentSource } from '../infrastructure/corpus/WikipediaDocumentSource.js';
+import { WikiArticleCleaner } from '../domain/corpus/WikiArticleCleaner.js';
+import { CompositeDocumentSource } from '../infrastructure/corpus/CompositeDocumentSource.js';
 
-const { authors, rawDir, file } = config.corpus;
+const { ruslit, wikipedia, rawDir, file } = config.corpus;
 const useCase = new BuildCorpus(
-  new CachedDocumentSource(new RusLitDocumentSource(authors), rawDir),
+  new CompositeDocumentSource([
+    new CachedDocumentSource(new RusLitDocumentSource(ruslit), rawDir),
+    new WikipediaDocumentSource(wikipedia, new WikiArticleCleaner(wikipedia.cleaner)),
+  ]),
   new TextNormalizer(),
   new FileCorpusRepository(file),
 );
 
-console.log(`Building corpus from: ${authors.join(', ')}`);
-const corpus = await useCase.execute(({ loaded, total }) => {
-  if (loaded % 50 === 0 || loaded === total) console.log(`  ${loaded}/${total} documents`);
-});
+console.log(
+  `Building corpus: RusLit ${ruslit.join(', ')} + Russian Wikipedia ` +
+    `(up to ${wikipedia.maxChars.toLocaleString('ru-RU')} characters; the ~600 MB shard ` +
+    'is downloaded once)',
+);
+const corpus = await useCase.execute(
+  ({ loaded, total }) => {
+    if (loaded % 5000 === 0 || loaded === total) console.log(`  ${loaded}/${total} documents`);
+  },
+  (d) => (d.author === 'Wikipedia' ? 'Wikipedia' : 'RusLit'),
+);
 
 const stats = corpus.stats();
 const show = ([ch, n]: readonly [string, number]) => `${JSON.stringify(ch)}×${n}`;
 console.log(`\nSaved ${file}`);
 console.log(`Characters: ${corpus.length.toLocaleString('ru-RU')}`);
+for (const [group, chars] of useCase.lastGroups) {
+  const share = ((100 * chars) / corpus.length).toFixed(0);
+  console.log(`  ${group}: ${chars.toLocaleString('ru-RU')} (${share}%)`);
+}
 console.log(`Unique characters: ${stats.uniqueChars}`);
 console.log(`Most frequent: ${stats.mostFrequent(15).map(show).join(' ')}`);
 console.log(`Rarest: ${stats.rarest(15).map(show).join(' ')}`);

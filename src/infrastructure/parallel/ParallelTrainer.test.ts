@@ -121,6 +121,9 @@ describe('data-parallel training', () => {
       assert.equal(trainer.lastStep?.learningRate, 0.01);
       assert.ok((trainer.lastStep?.gradNorm ?? 0) > 1e-3);
       assert.equal(trainer.snapshot().optimizer.step, 2);
+      const t = trainer.lastStep!.timings;
+      assert.ok(t.workers >= t.workerGradients && t.workerGradients > 0, JSON.stringify(t));
+      assert.ok([t.average, t.clip, t.optimizer, t.setWeights].every((ms) => ms >= 0));
     } finally {
       await trainer.close();
     }
@@ -154,6 +157,18 @@ describe('data-parallel training', () => {
     }
   });
 
+  it('evaluates the loss in a worker with the current weights', async () => {
+    const m = createModel(spec);
+    const trainer = await ParallelTrainer.create(m, spec, { workers: 1, learningRate: 0.01 });
+    try {
+      await trainer.step(batch(0));
+      const b = batch(5);
+      assert.ok(Math.abs((await trainer.loss(b)) - m.loss(b)) < 1e-5);
+    } finally {
+      await trainer.close();
+    }
+  });
+
   it('reports an error from inside the worker', async () => {
     const worker = new GradientWorker({ spec, backend: 'wasm' });
     await worker.ready;
@@ -170,30 +185,46 @@ describe('data-parallel training', () => {
     assert.equal(tf.memory().numTensors, count);
   });
 
-  it(
-    'workers on the GPU (webgpu) make the same updates',
-    { skip: !gpu && 'no GPU here' },
-    async () => {
-      const onGpu = createModel(spec);
-      const reference = createModel(spec);
-      const trainer = await ParallelTrainer.create(onGpu, spec, {
-        workers: 2,
-        learningRate: 0.01,
-        backend: 'webgpu',
-        adamW: { epsilon: 1e-7 },
-      });
-      const single = new TfjsTrainer(reference, 0.01);
-      try {
-        for (let i = 0; i < 3; i++) {
-          const b = batch(i);
-          const [expected, actual] = [single.step(b), await trainer.step(b)];
-          assert.ok(Math.abs(expected - actual) < 1e-3, `loss ${expected} vs ${actual}`);
+  const gqa: ModelSpec = {
+    kind: 'gpt',
+    settings: {
+      ...spec.settings,
+      heads: 4,
+      kvHeads: 2,
+      positional: 'rope',
+    } as GptModel['settings'],
+  };
+  for (const [name, gpuSpec] of [
+    ['', spec],
+    [', grouped-query attention', gqa],
+  ] as const) {
+    it(
+      `workers on the GPU (webgpu) make the same updates${name}`,
+      { skip: !gpu && 'no GPU here' },
+      async () => {
+        const onGpu = createModel(gpuSpec);
+        const reference = createModel(gpuSpec);
+        const trainer = await ParallelTrainer.create(onGpu, gpuSpec, {
+          workers: 2,
+          learningRate: 0.01,
+          backend: 'webgpu',
+          adamW: { epsilon: 1e-7 },
+        });
+        const single = new TfjsTrainer(reference, 0.01);
+        try {
+          for (let i = 0; i < 3; i++) {
+            const b = batch(i);
+            const [expected, actual] = [single.step(b), await trainer.step(b)];
+            assert.ok(Math.abs(expected - actual) < 1e-3, `loss ${expected} vs ${actual}`);
+          }
+          const gpuDiff = maxDiff(reference.getWeights(), onGpu.getWeights());
+          assert.ok(gpuDiff < 1e-3, `max weight difference ${gpuDiff}`);
+          const b = batch(7);
+          assert.ok(Math.abs((await trainer.loss(b)) - reference.loss(b)) < 1e-3);
+        } finally {
+          await trainer.close();
         }
-        const gpuDiff = maxDiff(reference.getWeights(), onGpu.getWeights());
-        assert.ok(gpuDiff < 1e-3, `max weight difference ${gpuDiff}`);
-      } finally {
-        await trainer.close();
-      }
-    },
-  );
+      },
+    );
+  }
 });

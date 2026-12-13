@@ -11,7 +11,9 @@
     "train-bigram": "tsx src/cli/train-bigram.ts",
     "train-attention": "tsx src/cli/train-attention.ts",
     "train-gpt": "tsx src/cli/train-gpt.ts",
+    "profile-training": "tsx src/cli/profile-training.ts",
     "generate": "tsx src/cli/generate.ts",
+    "quantize": "tsx src/cli/quantize.ts",
     "bench-inference": "tsx src/cli/bench-inference.ts",
     "autograd-demo": "tsx src/cli/autograd-demo.ts",
     "check-backend": "tsx src/cli/check-backend.ts",
@@ -27,10 +29,12 @@
     "@tensorflow/tfjs": "^4.22.0",
     "@tensorflow/tfjs-backend-wasm": "^4.22.0",
     "@tensorflow/tfjs-backend-webgpu": "^4.22.0",
+    "hyparquet": "^1.35.1",
     "webgpu": "^0.6.2"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "hyparquet-writer": "^0.18.9",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "tsx": "^4.23.15",
