@@ -1,12 +1,13 @@
 import { tf } from '../../tensor/TensorBackend.js';
-import type { Initializer, Module } from './Module.js';
+import type { Initializer } from './Module.js';
+import type { Norm } from './Norm.js';
 
 /**
  * Normalizes every position's vector to mean 0 and variance 1, then rescales
  * with learned gain (γ) and shift (β). Keeps activations in a stable range no
  * matter how deep the network is.
  */
-export class LayerNorm implements Module {
+export class LayerNorm implements Norm {
   readonly gain: tf.Variable;
   readonly shift: tf.Variable;
 

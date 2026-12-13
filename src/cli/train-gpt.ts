@@ -15,12 +15,13 @@ import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 
-// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- --resume]
+// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- --resume]
 const args = process.argv.slice(2);
 const resume = args.includes('--resume');
 const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
 const tokenizerKind = pickArg(args, ['bpe', 'char'], settings.tokenizer);
 const positional = pickArg(args, ['rope', 'learned'], settings.positional);
+const style = pickArg(args, ['gpt2', 'untied', 'llama'], 'llama');
 const { seed } = config.dataset;
 const { tokenizerFile, checkpointDir } = gptFiles(tokenizerKind);
 
@@ -46,6 +47,9 @@ const spec: ModelSpec = (checkpoint?.model as ModelSpec | undefined) ?? {
     layers: settings.layers,
     seed,
     positional,
+    norm: style === 'gpt2' ? 'layer' : settings.norm,
+    feedForward: style === 'gpt2' ? 'gelu' : settings.feedForward,
+    tieEmbeddings: style === 'llama' && settings.tieEmbeddings,
   },
 };
 const modelSettings = spec.settings as GptSettings;
@@ -72,7 +76,9 @@ console.log(
 console.log(
   `[${model.name}] ${modelSettings.layers} blocks × ${modelSettings.heads} heads, ` +
     `C = ${modelSettings.embedSize}, context ${modelSettings.contextSize}, ` +
-    `positions: ${modelSettings.positional}, ` +
+    `positions: ${modelSettings.positional}, norm: ${modelSettings.norm ?? 'layer'}, ` +
+    `feed-forward: ${modelSettings.feedForward ?? 'gelu'}, ` +
+    `${modelSettings.tieEmbeddings ? 'tied' : 'own'} output layer, ` +
     `${model.parameterCount().toLocaleString('ru-RU')} parameters`,
 );
 console.log(
@@ -80,7 +86,7 @@ console.log(
     `cosine to ${min}, clip ${settings.clipNorm}. ${workers} worker(s) on ${backend}.` +
     (checkpoint ? ` Resuming from step ${checkpoint.step}.` : '') +
     '\nLoss per character = loss per token / characters per token; ' +
-    'step 7 (characters) reached 1.453 per character\n',
+    'step 8 (BPE, GPT-2 style) reached 1.266 per character\n',
 );
 
 let bestVal = checkpoint ? ((await best.load())?.valLoss ?? Infinity) : Infinity;

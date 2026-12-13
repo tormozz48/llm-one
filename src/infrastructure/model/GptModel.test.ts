@@ -124,6 +124,62 @@ describe('GptModel', () => {
   });
 });
 
+describe('GptModel, Llama-style', () => {
+  const llama = {
+    ...settings,
+    positional: 'rope' as const,
+    norm: 'rms' as const,
+    feedForward: 'swiglu' as const,
+    tieEmbeddings: true,
+  };
+
+  before(async () => {
+    await new TensorBackend().init();
+  });
+
+  it('weight tying removes the output matrix; RMSNorm has no shift; SwiGLU has no biases', () => {
+    const C = 16;
+    const H = 64; // ceil(8·16/3 / 64)·64
+    const block = C + (C * 3 * C + 3 * C) + (C * C + C) + C + 3 * C * H;
+    assert.equal(new GptModel(llama).parameterCount(), V * C + 2 * block + C);
+    const untied = new GptModel({ ...llama, tieEmbeddings: false }).parameterCount();
+    assert.equal(untied - new GptModel(llama).parameterCount(), C * V + V);
+  });
+
+  it('tied logits are the final hidden state times the token embedding', () => {
+    const model = new GptModel(llama);
+    tf.tidy(() => {
+      const logits = model.forward(tf.tensor2d([[1, 2]], [1, 2], 'int32'));
+      assert.deepEqual(logits.shape, [1, 2, V]);
+    });
+    assert.equal(model.variables[0].shape.join(), `${V},16`);
+  });
+
+  it('starts close to ln(V), learns a task that needs context, and does not leak', () => {
+    const model = new GptModel(llama);
+    const trainer = new TfjsTrainer(model, 0.01);
+    const first = model.loss(patternBatch(0));
+    assert.ok(Math.abs(first - Math.log(V)) < 0.1, `loss ${first}`);
+    trainer.step(patternBatch(0));
+    const count = tf.memory().numTensors;
+    for (let i = 0; i < 400; i++) trainer.step(patternBatch(i));
+    assert.equal(tf.memory().numTensors, count);
+    const last = model.loss(patternBatch(999));
+    assert.ok(last < first / 2, `loss ${first} -> ${last}`);
+  });
+
+  it('the KV cache gives the same logits as the full pass', () => {
+    const model = new GptModel(llama);
+    const ids = [3, 1, 4, 1, 5, 2];
+    const session = model.startSession();
+    session.feed(ids.slice(0, 3));
+    session.feed([ids[3]]);
+    const cached = session.feed(ids.slice(4));
+    session.dispose();
+    assert.ok(maxDiff(cached, model.nextTokenLogits(ids)) < 1e-5);
+  });
+});
+
 const maxDiff = (a: Float32Array, b: Float32Array) =>
   a.reduce((m, x, i) => Math.max(m, Math.abs(x - b[i])), 0);
 

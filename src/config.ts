@@ -48,6 +48,14 @@ export const config = {
     /** 'rope' (Llama) or 'learned' (GPT-2); `npm run train-gpt -- learned` overrides it. */
     positional: 'rope' as 'rope' | 'learned',
     /**
+     * Llama-style details (step 10): RMSNorm, SwiGLU feed-forward, output layer tied to
+     * the token embedding. `npm run train-gpt -- gpt2` uses LayerNorm, GELU, own head;
+     * `-- untied` keeps RMSNorm and SwiGLU with an own head.
+     */
+    norm: 'rms' as 'rms' | 'layer',
+    feedForward: 'swiglu' as 'swiglu' | 'gelu',
+    tieEmbeddings: true,
+    /**
      * Where gradients are computed: 'webgpu' (GPU), 'wasm' (CPU) or 'auto' (GPU if
      * available). Worker threads per backend; 1 GPU worker is fastest, 4 on CPU.
      */
