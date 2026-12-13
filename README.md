@@ -24,3 +24,4 @@
 12. [Больше данных: литература и Википедия](docs/14-corpus.md)
 13. [Grouped-query attention](docs/11-gqa.md)
 14. [Квантование int8 и int4](docs/12-quantization.md)
+15. [Честная оценка по частям корпуса и EMA весов](docs/18-eval-ema.md)

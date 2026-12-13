@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { AdamW } from './AdamW.js';
 import { clipByGlobalNorm, globalNorm } from './gradientClipping.js';
 import { ConstantSchedule, WarmupCosineSchedule } from './LearningRateSchedule.js';
+import { WeightAverage } from './WeightAverage.js';
 
 const close = (a: number, b: number, eps = 1e-6) =>
   assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -100,5 +101,24 @@ describe('AdamW', () => {
     assert.deepEqual([...b[0]], [...a[0]]);
     assert.equal(resumed.stepCount, 5);
     assert.throws(() => new AdamW(adam, [true], [1, 2]), /differ/);
+  });
+});
+
+describe('WeightAverage', () => {
+  it('forgets the initial weights fast, then averages with the given decay', () => {
+    const average = new WeightAverage([Float32Array.from([100])], 0.9);
+    average.update([Float32Array.from([0])]); // effective decay 2/11
+    assert.ok(Math.abs(average.weights[0][0] - 200 / 11) < 1e-4);
+    for (let i = 0; i < 200; i++) average.update([Float32Array.from([1])]);
+    assert.ok(Math.abs(average.weights[0][0] - 1) < 1e-4);
+    average.update([Float32Array.from([11])]); // now the full decay 0.9
+    assert.ok(Math.abs(average.weights[0][0] - 2) < 1e-4);
+  });
+
+  it('does not share memory with the weights it starts from', () => {
+    const initial = Float32Array.from([1, 2]);
+    const average = new WeightAverage([initial], 0.5);
+    initial[0] = 5;
+    assert.equal(average.weights[0][0], 1);
   });
 });

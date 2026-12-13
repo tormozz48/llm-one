@@ -3,6 +3,7 @@ import type { LossEvaluator, ModelTrainer } from '../../domain/model/LanguageMod
 import type { TfjsLanguageModel } from '../model/TfjsLanguageModel.js';
 import { AdamW, type AdamWSettings, type AdamWState } from '../../domain/training/AdamW.js';
 import { clipByGlobalNorm } from '../../domain/training/gradientClipping.js';
+import { WeightAverage } from '../../domain/training/WeightAverage.js';
 import {
   ConstantSchedule,
   type LearningRateSchedule,
@@ -27,6 +28,8 @@ import type { ModelSpec } from './ModelSpec.js';
 const copy = (xs: Float32Array[]) => xs.map((x) => x.slice());
 
 export interface ParallelTrainerOptions {
+  /** Also keep an exponential moving average of the weights with this decay (e.g. 0.999). */
+  emaDecay?: number;
   workers: number;
   /** Backend of the worker threads; the main thread keeps its own. Default 'wasm'. */
   backend?: BackendName;
@@ -66,6 +69,7 @@ export class ParallelTrainer implements ModelTrainer, LossEvaluator {
   /** The current weights; the main thread's model gets a copy after every step. */
   private readonly weights: Float32Array[];
   private stats?: StepStats;
+  private readonly average?: WeightAverage;
 
   private constructor(
     private readonly model: TfjsLanguageModel,
@@ -73,8 +77,10 @@ export class ParallelTrainer implements ModelTrainer, LossEvaluator {
     private readonly optimizer: AdamW,
     private readonly schedule: LearningRateSchedule,
     private readonly clipNorm: number,
+    emaDecay?: number,
   ) {
     this.weights = model.getWeights();
+    if (emaDecay !== undefined) this.average = new WeightAverage(this.weights, emaDecay);
   }
 
   /** @param spec must describe the same model as `model` (workers rebuild it from this) */
@@ -97,7 +103,14 @@ export class ParallelTrainer implements ModelTrainer, LossEvaluator {
     const { learningRate } = options;
     const schedule =
       typeof learningRate === 'number' ? new ConstantSchedule(learningRate) : learningRate;
-    return new ParallelTrainer(model, workers, optimizer, schedule, options.clipNorm ?? Infinity);
+    return new ParallelTrainer(
+      model,
+      workers,
+      optimizer,
+      schedule,
+      options.clipNorm ?? Infinity,
+      options.emaDecay,
+    );
   }
 
   get workerCount(): number {
@@ -139,6 +152,7 @@ export class ParallelTrainer implements ModelTrainer, LossEvaluator {
     const t3 = performance.now();
     const learningRate = this.schedule.at(this.optimizer.stepCount);
     this.optimizer.step(this.weights, averaged, learningRate);
+    this.average?.update(this.weights);
     const t4 = performance.now();
     this.model.setWeights(this.weights);
     const t5 = performance.now();
@@ -166,6 +180,17 @@ export class ParallelTrainer implements ModelTrainer, LossEvaluator {
    */
   loss(batch: Batch): Promise<number> {
     return this.workers[0].loss(this.weights, batch);
+  }
+
+  /** A copy of the averaged weights, when emaDecay was given. */
+  averagedWeights(): Float32Array[] | undefined {
+    return this.average && copy(this.average.weights);
+  }
+
+  /** Evaluates the averaged weights in the first worker, like loss() does the current ones. */
+  averageEvaluator(): LossEvaluator | undefined {
+    const average = this.average;
+    return average && { loss: (batch) => this.workers[0].loss(average.weights, batch) };
   }
 
   async close(): Promise<void> {

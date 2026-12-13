@@ -70,7 +70,10 @@ const trainer = await ParallelTrainer.create(model, spec, {
   adamW: settings.adamW,
   clipNorm: settings.clipNorm,
   optimizerState: checkpoint?.optimizer,
+  emaDecay: settings.emaDecay,
 });
+const averaged = new FileCheckpointRepository(`${checkpointDir}-ema`);
+const averageEvaluator = trainer.averageEvaluator();
 
 console.log(
   `Tokens: ${tokenizerKind}, vocabulary ${tokenizer.vocabSize}, ` +
@@ -95,10 +98,11 @@ console.log(
 
 let bestVal = checkpoint ? ((await best.load())?.valLoss ?? Infinity) : Infinity;
 const startStep = checkpoint?.step ?? 0;
+const estimator = new LossEstimator(settings.evalBatches, settings.batchSize, settings.blockSize);
 await new TrainModel(
   model,
   trainer,
-  new LossEstimator(settings.evalBatches, settings.batchSize, settings.blockSize),
+  estimator,
   settings,
   trainer, // evaluation runs in the worker (on the GPU), not on the main thread
 ).execute(
@@ -115,6 +119,21 @@ await new TrainModel(
           : '') +
         (r.msPerStep ? `  (${r.msPerStep.toFixed(0)} ms/step)` : ''),
     );
+    if (averageEvaluator) {
+      // Own random stream: evaluating the average must not change the training batches.
+      const emaVal = await estimator.estimateAsync(averageEvaluator, val, new Random(r.step));
+      console.log(
+        `             EMA of the weights: val ${(emaVal / charsPerToken).toFixed(3)} per char`,
+      );
+      const weights = trainer.averagedWeights()!;
+      await averaged.save({
+        model: spec,
+        step: r.step,
+        valLoss: emaVal,
+        ...trainer.snapshot(),
+        weights,
+      });
+    }
     const saved = { model: spec, step: r.step, valLoss: r.valLoss, ...trainer.snapshot() };
     await latest.save(saved);
     if (r.valLoss < bestVal) {
@@ -127,7 +146,8 @@ await new TrainModel(
 await trainer.close();
 console.log(
   `\nCheckpoints: ${checkpointDir} (last), ${checkpointDir}-best ` +
-    `(val ${bestVal.toFixed(3)}, ${(bestVal / charsPerToken).toFixed(3)} per char)`,
+    `(val ${bestVal.toFixed(3)}, ${(bestVal / charsPerToken).toFixed(3)} per char)` +
+    (averageEvaluator ? `, ${checkpointDir}-ema (average of the weights)` : ''),
 );
 
 const generator = new GenerateText(model, tokenizer);

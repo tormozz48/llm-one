@@ -26,6 +26,21 @@ export class TokenDataset {
     return { train: TokenDataset.concat(train), val: TokenDataset.concat(val) };
   }
 
+  /**
+   * The validation tokens of [from, to): the part of the chunks that split() sends to
+   * validation which lies in that range. Used to evaluate one source of the corpus.
+   */
+  valPart(chunkSize: number, valEvery: number, from: number, to: number): TokenDataset {
+    const parts: TokenIds[] = [];
+    for (let start = 0, i = 0; start < to; start += chunkSize, i++) {
+      if (i % valEvery !== valEvery - 1) continue;
+      const begin = Math.max(start, from);
+      const end = Math.min(start + chunkSize, to);
+      if (begin < end) parts.push(this.tokens.subarray(begin, end));
+    }
+    return TokenDataset.concat(parts);
+  }
+
   /** Random windows of `blockSize + 1` tokens: inputs are the first T, targets the last T. */
   sampleBatch(batchSize: number, blockSize: number, random: Random): Batch {
     const inputs = new Int32Array(batchSize * blockSize);

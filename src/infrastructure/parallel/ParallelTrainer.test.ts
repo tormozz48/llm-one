@@ -185,6 +185,28 @@ describe('data-parallel training', () => {
     assert.equal(tf.memory().numTensors, count);
   });
 
+  it('keeps an average of the weights and evaluates it in a worker', async () => {
+    const own = createModel(spec);
+    const trainer = await ParallelTrainer.create(own, spec, {
+      workers: 1,
+      learningRate: 0.01,
+      emaDecay: 0.9,
+    });
+    try {
+      assert.equal(parallel.averagedWeights(), undefined);
+      for (let i = 0; i < 5; i++) await trainer.step(batch(i));
+      const average = trainer.averagedWeights()!;
+      assert.ok(maxDiff(average, own.getWeights()) > 0);
+      const reference = createModel(spec);
+      reference.setWeights(average);
+      const b = batch(9);
+      const loss = await trainer.averageEvaluator()!.loss(b);
+      assert.ok(Math.abs(loss - reference.loss(b)) < 1e-4);
+    } finally {
+      await trainer.close();
+    }
+  });
+
   const gqa: ModelSpec = {
     kind: 'gpt',
     settings: {
