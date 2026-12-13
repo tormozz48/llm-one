@@ -103,6 +103,13 @@ export const config = {
     evalInterval: 200,
     evalBatches: 30,
   },
+  /** Step 12: post-training quantization (npm run quantize). */
+  quantization: {
+    /** Values per scale, as in llama.cpp's Q8_0 and Q4_0. */
+    groupSize: 32,
+    evalBatches: 40,
+    evalBatchSize: 16,
+  },
   generation: {
     // No trailing space: with BPE a lone space is a rare token (see docs/08-bpe.md).
     prompt: 'Князь',

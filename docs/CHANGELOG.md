@@ -2,6 +2,14 @@
 
 Новые записи сверху.
 
+## 2026-12-13. Шаг 12: квантование int8 и int4
+
+- `Quantizer` (absmax по группам, упаковка int4 по два в байт), `quantizeWeights`,
+  `FileQuantizedModelRepository`; `npm run quantize`; `npm run generate -- --int8|--int4`.
+- Чекпоинт 9.9 МБ: int8 2.8 МБ без потерь, int4 с группами по 32 1.6 МБ (+0.012 на символ),
+  int4 с одним scale на тензор +0.164. Скорость генерации та же: tfjs распаковывает в float32.
+- 6 новых тестов (всего 177).
+
 ## 2026-12-13. Шаг 11: grouped-query attention
 
 - `kvHeads` в `MultiHeadAttention`, `TransformerBlock`, `GptSettings`, `config.gpt`;

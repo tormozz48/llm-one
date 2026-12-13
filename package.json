@@ -13,6 +13,7 @@
     "train-gpt": "tsx src/cli/train-gpt.ts",
     "profile-training": "tsx src/cli/profile-training.ts",
     "generate": "tsx src/cli/generate.ts",
+    "quantize": "tsx src/cli/quantize.ts",
     "bench-inference": "tsx src/cli/bench-inference.ts",
     "autograd-demo": "tsx src/cli/autograd-demo.ts",
     "check-backend": "tsx src/cli/check-backend.ts",
