@@ -10,29 +10,31 @@ import { FileCorpusRepository } from '../infrastructure/corpus/FileCorpusReposit
 import { GptModel, type GptSettings } from '../infrastructure/model/GptModel.js';
 import type { ModelSpec } from '../infrastructure/parallel/ModelSpec.js';
 import { ParallelTrainer } from '../infrastructure/parallel/ParallelTrainer.js';
+import { gptFiles, pickArg } from './gptFiles.js';
 import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 
-// Usage: npm run train-gpt [-- rope|learned] [-- --resume]
+// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- --resume]
 const args = process.argv.slice(2);
 const resume = args.includes('--resume');
-const positionalArg = args.find((a) => !a.startsWith('--'));
+const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
+const tokenizerKind = pickArg(args, ['bpe', 'char'], settings.tokenizer);
+const positional = pickArg(args, ['rope', 'learned'], settings.positional);
+const { seed } = config.dataset;
+const { tokenizerFile, checkpointDir } = gptFiles(tokenizerKind);
 
 await new TensorBackend().init();
-const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
-const { seed } = config.dataset;
-
-const { tokenizer, train, val } = await new LoadDataset(
+const { tokenizer, train, val, charsPerToken } = await new LoadDataset(
   new FileCorpusRepository(config.corpus.file),
-  new FileTokenizerRepository(config.dataset.tokenizerFile),
+  new FileTokenizerRepository(tokenizerFile),
   config.dataset,
 ).execute();
 
-const latest = new FileCheckpointRepository(settings.checkpointDir);
-const best = new FileCheckpointRepository(`${settings.checkpointDir}-best`);
+const latest = new FileCheckpointRepository(checkpointDir);
+const best = new FileCheckpointRepository(`${checkpointDir}-best`);
 const checkpoint = resume ? await latest.load() : undefined;
-if (resume && !checkpoint) throw new Error(`no checkpoint in ${settings.checkpointDir}`);
+if (resume && !checkpoint) throw new Error(`no checkpoint in ${checkpointDir}`);
 
 const spec: ModelSpec = (checkpoint?.model as ModelSpec | undefined) ?? {
   kind: 'gpt',
@@ -43,7 +45,7 @@ const spec: ModelSpec = (checkpoint?.model as ModelSpec | undefined) ?? {
     heads: settings.heads,
     layers: settings.layers,
     seed,
-    positional: parsePositional(positionalArg ?? settings.positional),
+    positional,
   },
 };
 const modelSettings = spec.settings as GptSettings;
@@ -64,6 +66,10 @@ const trainer = await ParallelTrainer.create(model, spec, {
 });
 
 console.log(
+  `Tokens: ${tokenizerKind}, vocabulary ${tokenizer.vocabSize}, ` +
+    `${charsPerToken.toFixed(2)} characters per token, ${train.length.toLocaleString('ru-RU')} train tokens`,
+);
+console.log(
   `[${model.name}] ${modelSettings.layers} blocks × ${modelSettings.heads} heads, ` +
     `C = ${modelSettings.embedSize}, context ${modelSettings.contextSize}, ` +
     `positions: ${modelSettings.positional}, ` +
@@ -73,7 +79,8 @@ console.log(
   `AdamW (weight decay ${settings.adamW.weightDecay}), lr warmup ${warmupSteps} steps to ${max}, ` +
     `cosine to ${min}, clip ${settings.clipNorm}. ${workers} worker(s) on ${backend}.` +
     (checkpoint ? ` Resuming from step ${checkpoint.step}.` : '') +
-    '\nFor comparison: step 6 (Adam, constant lr 1e-3) val 1.534 after 3000 steps\n',
+    '\nLoss per character = loss per token / characters per token; ' +
+    'step 7 (characters) reached 1.453 per character\n',
 );
 
 let bestVal = checkpoint ? ((await best.load())?.valLoss ?? Infinity) : Infinity;
@@ -90,7 +97,8 @@ await new TrainModel(
   async (r) => {
     const stats = trainer.lastStep;
     console.log(
-      `step ${String(r.step).padStart(5)}: train ${r.trainLoss.toFixed(3)}, val ${r.valLoss.toFixed(3)}` +
+      `step ${String(r.step).padStart(5)}: train ${r.trainLoss.toFixed(3)}, val ${r.valLoss.toFixed(3)} ` +
+        `(${(r.valLoss / charsPerToken).toFixed(3)} per char)` +
         (stats
           ? `  lr ${stats.learningRate.toExponential(1)}, |g| ${stats.gradNorm.toFixed(2)}`
           : '') +
@@ -107,7 +115,8 @@ await new TrainModel(
 );
 await trainer.close();
 console.log(
-  `\nCheckpoints: ${settings.checkpointDir} (last), ${settings.checkpointDir}-best (val ${bestVal.toFixed(3)})`,
+  `\nCheckpoints: ${checkpointDir} (last), ${checkpointDir}-best ` +
+    `(val ${bestVal.toFixed(3)}, ${(bestVal / charsPerToken).toFixed(3)} per char)`,
 );
 
 const generator = new GenerateText(model, tokenizer);
@@ -118,11 +127,14 @@ for (const temperature of [0.5, 0.8]) {
 }
 
 // For every layer and head: how far back does attention look on average?
-const chars = [...settings.probe].map((c) => (c === ' ' ? '␣' : c));
-const maps = model.attentionMaps(tokenizer.encode(settings.probe));
+const probe = tokenizer.encode(settings.probe);
+const labels = [...probe].map((id) => JSON.stringify(tokenizer.decode([id])));
+const width = Math.max(...labels.map((l) => l.length));
+const maps = model.attentionMaps(probe);
 console.log(
-  `\nMean attention distance (positions back) per head for ${JSON.stringify(settings.probe)}:`,
+  `\nProbe ${JSON.stringify(settings.probe)} = ${probe.length} tokens: ${labels.join(' ')}`,
 );
+console.log('Mean attention distance (tokens back) per head:');
 maps.forEach((layer, l) => {
   const distances = layer.map((head) => {
     let total = 0;
@@ -134,12 +146,9 @@ maps.forEach((layer, l) => {
 const shade = (w: number) => ' ░▒▓█'[Math.min(4, Math.floor(w * 5))];
 maps.forEach((layer, l) =>
   layer.forEach((head, h) => {
-    console.log(`\nlayer ${l + 1}, head ${h + 1}:\n    ${chars.join('')}`);
-    head.forEach((row, i) => console.log(` ${chars[i]}  ${row.map(shade).join('')}`));
+    console.log(`\nlayer ${l + 1}, head ${h + 1}:`);
+    head.forEach((row, i) =>
+      console.log(` ${labels[i].padStart(width)}  ${row.map(shade).join('')}`),
+    );
   }),
 );
-
-function parsePositional(value: string): 'rope' | 'learned' {
-  if (value === 'rope' || value === 'learned') return value;
-  throw new Error(`usage: npm run train-gpt [-- rope|learned] [-- --resume], got ${value}`);
-}

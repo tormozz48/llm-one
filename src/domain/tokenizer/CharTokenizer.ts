@@ -1,3 +1,4 @@
+import type { TokenizerTrainer } from './ports.js';
 import type { TokenIds, Tokenizer } from './Tokenizer.js';
 
 /**
@@ -43,5 +44,14 @@ export class CharTokenizer implements Tokenizer {
       text += ids[i] === CharTokenizer.UNK_ID ? CharTokenizer.UNK_TEXT : this.chars[ids[i] - 1];
     }
     return text;
+  }
+}
+
+/** Trains a CharTokenizer: keeps characters seen at least `minCount` times. */
+export class CharTokenizerTrainer implements TokenizerTrainer {
+  constructor(private readonly minCount: number) {}
+
+  train(text: string): CharTokenizer {
+    return CharTokenizer.fromText(text, this.minCount);
   }
 }

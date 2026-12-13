@@ -3,7 +3,7 @@ import type { Document } from '../domain/corpus/Document.js';
 import type { CorpusRepository, DocumentSource } from '../domain/corpus/ports.js';
 import type { Batch } from '../domain/dataset/Batch.js';
 import type { LanguageModel, ModelTrainer } from '../domain/model/LanguageModel.js';
-import type { CharTokenizer } from '../domain/tokenizer/CharTokenizer.js';
+import type { Tokenizer } from '../domain/tokenizer/Tokenizer.js';
 import type { TokenizerRepository } from '../domain/tokenizer/ports.js';
 
 /** In-memory test doubles for the domain ports. */
@@ -38,13 +38,13 @@ export class InMemoryCorpusRepository implements CorpusRepository {
 }
 
 export class InMemoryTokenizerRepository implements TokenizerRepository {
-  constructor(public tokenizer?: CharTokenizer) {}
+  constructor(public tokenizer?: Tokenizer) {}
 
-  async save(tokenizer: CharTokenizer): Promise<void> {
+  async save(tokenizer: Tokenizer): Promise<void> {
     this.tokenizer = tokenizer;
   }
 
-  async load(): Promise<CharTokenizer> {
+  async load(): Promise<Tokenizer> {
     if (!this.tokenizer) throw new Error('no tokenizer saved');
     return this.tokenizer;
   }

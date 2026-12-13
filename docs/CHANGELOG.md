@@ -2,6 +2,22 @@
 
 Новые записи сверху.
 
+## 2026-12-12. Шаг 8: свой BPE-токенизатор
+
+- `domain/tokenizer`: `preTokenize` (слова с пробелом впереди, как в GPT-2), `BpeTrainer`
+  (счётчики пар по уникальным словам, точечное обновление, куча), `BpeTokenizer`
+  (слияния по рангу, кэш слов). Порты `Tokenizer`-независимые: `TokenizerTrainer`,
+  `TokenizerRepository`; `CharTokenizerTrainer`.
+- `FileTokenizerRepository` хранит char и bpe (`type`, `chars`, `merges`); старый файл
+  читается как char.
+- `PrepareDataset` принимает тренер токенизатора и считает символы на токен;
+  `prepare-dataset` строит оба токенизатора (BPE 4000 за 15 с, 3.13 символа на токен).
+- `train-gpt -- bpe|char` (по умолчанию bpe), печатает loss на символ; чекпоинты BPE в
+  `data/checkpoints/gpt-bpe`. `generate -- --char` для символьной модели.
+- GPT на BPE: **1.266** на символ против 1.453 на символах (3.3 млн параметров, ~390 мс/шаг).
+- Подсказка по умолчанию без пробела в конце (ловушка одиночного пробела при BPE).
+- 10 новых тестов (всего 135).
+
 ## 2026-12-12. Шаг 7: обучение всерьёз
 
 - `domain/training`: свой `AdamW` (decoupled weight decay, состояние для продолжения),
