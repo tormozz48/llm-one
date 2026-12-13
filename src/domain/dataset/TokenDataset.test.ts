@@ -54,3 +54,17 @@ describe('TokenDataset', () => {
     });
   });
 });
+
+describe('TokenDataset.splitRange', () => {
+  it('gives the train and validation chunks of split() that lie in a range', () => {
+    const data = new TokenDataset(Uint16Array.from({ length: 20 }, (_, i) => i));
+    // chunks of 4, every 2nd to validation: val = [4..7], [12..15]
+    const { train, val } = data.splitRange(4, 2, 6, 14);
+    assert.deepEqual([...train.tokens], [8, 9, 10, 11]);
+    assert.deepEqual([...val.tokens], [6, 7, 12, 13]);
+    const whole = data.splitRange(4, 2, 0, 20);
+    const reference = data.split(4, 2);
+    assert.deepEqual([...whole.train.tokens], [...reference.train.tokens]);
+    assert.deepEqual([...whole.val.tokens], [...reference.val.tokens]);
+  });
+});

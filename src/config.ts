@@ -105,6 +105,16 @@ export const config = {
     evalInterval: 200,
     evalBatches: 30,
   },
+  /**
+   * Step 19: npm run finetune continues the best GPT on one source of the corpus with a
+   * small learning rate (`-- steps=N`, `-- lr=X` override).
+   */
+  finetune: {
+    source: 'RusLit',
+    steps: 1500,
+    learningRate: { max: 3e-4, minRatio: 0.1, warmupSteps: 50 },
+    evalInterval: 100,
+  },
   /** Steps 18–23: npm run evaluate, val loss per source on fixed batches. */
   evaluation: { batches: 40, batchSize: 16, seed: 7 },
   /** Step 12: post-training quantization (npm run quantize). */
