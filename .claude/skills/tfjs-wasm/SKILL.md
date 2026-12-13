@@ -19,6 +19,8 @@ description: Gotchas of @tensorflow/tfjs with the WASM backend in this project (
   WebGPU has the gradient, so `TfjsLanguageModel.embed` uses `gather` there (step 13).
 - `tf.customGrad` passes every input as float32: cast integer inputs back (`toInt()`), and
   multiply int32 tensors by `tf.scalar(n, 'int32')`, not a plain number (that upcasts).
+- `tile` has no gradient for rank-5 tensors (on WebGPU the error reads `OffscreenCanvas is not
+  defined`): stay at rank 4 or avoid tile (`MultiHeadAttention.grouped` stacks query heads).
 - Profile GPU kernels with `await tf.profile(...)`: `kernels[].kernelTimeMs` and
   `inputShapes`. `npm run profile-training` splits a training step into its parts.
 - `optimizer.minimize(f, true)` returns the loss tensor directly (not `{ value }`).
