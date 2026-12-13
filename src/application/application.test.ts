@@ -37,6 +37,23 @@ describe('BuildCorpus', () => {
     assert.equal(repo.corpus, corpus);
     assert.deepEqual(progress, [1, 2]);
   });
+
+  it('counts characters per group when a grouping is given', async () => {
+    const source = new InMemoryDocumentSource([
+      new Document('a', 'Wikipedia', 'статья'),
+      new Document('b', 'Chekhov', 'рассказ'),
+      new Document('c', 'Wikipedia', 'ещё'),
+    ]);
+    const useCase = new BuildCorpus(source, new TextNormalizer(), new InMemoryCorpusRepository());
+    await useCase.execute(undefined, (d) => d.author);
+    assert.deepEqual(
+      [...useCase.lastGroups],
+      [
+        ['Wikipedia', 9],
+        ['Chekhov', 7],
+      ],
+    );
+  });
 });
 
 describe('PrepareDataset and LoadDataset', () => {

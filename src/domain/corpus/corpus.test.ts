@@ -4,6 +4,7 @@ import { Corpus } from './Corpus.js';
 import { CorpusStats } from './CorpusStats.js';
 import { Document } from './Document.js';
 import { TextNormalizer } from './TextNormalizer.js';
+import { WikiArticleCleaner } from './WikiArticleCleaner.js';
 
 const normalize = (s: string) => new TextNormalizer().normalize(s);
 
@@ -14,6 +15,10 @@ describe('TextNormalizer', () => {
 
   it('removes trailing spaces and collapses blank lines', () => {
     assert.equal(normalize('  а  \n\n\n\nб \n'), 'а\n\nб');
+  });
+
+  it('drops stress marks', () => {
+    assert.equal(new TextNormalizer().normalize('Фотоколори\u0301метр'), 'Фотоколориметр');
   });
 
   it('applies NFC so й is one code point', () => {
@@ -48,5 +53,28 @@ describe('CorpusStats', () => {
       ['б', 2],
     ]);
     assert.equal(stats.rarest(2).length, 2);
+  });
+});
+
+describe('WikiArticleCleaner', () => {
+  const paragraph = 'Длинный абзац статьи, в котором достаточно символов, чтобы считаться прозой. '
+    .repeat(2)
+    .trim();
+  const cleaner = new WikiArticleCleaner({ minChars: 20, minProseShare: 0.7, paragraphChars: 100 });
+
+  it('cuts the article at the first reference section and drops category links', () => {
+    const text = `${paragraph}\nСм. :Категория:Люди\n${paragraph}\nПримечания\n1. Источник`;
+    assert.equal(cleaner.clean(text), `${paragraph}\n${paragraph}`);
+  });
+
+  it('keeps a line that only mentions a section name', () => {
+    const text = `${paragraph}\nСсылки на источники\n${paragraph}`;
+    assert.equal(cleaner.clean(text), text);
+  });
+
+  it('rejects stubs and list-like articles', () => {
+    assert.equal(cleaner.clean('Короткая.\nСсылки\nочень много ссылок'), undefined);
+    const list = `${paragraph}\n${'1178 — событие года\n'.repeat(20)}`;
+    assert.equal(cleaner.clean(list), undefined);
   });
 });

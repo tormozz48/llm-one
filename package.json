@@ -28,10 +28,12 @@
     "@tensorflow/tfjs": "^4.22.0",
     "@tensorflow/tfjs-backend-wasm": "^4.22.0",
     "@tensorflow/tfjs-backend-webgpu": "^4.22.0",
+    "hyparquet": "^1.35.1",
     "webgpu": "^0.6.2"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "hyparquet-writer": "^0.18.9",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "tsx": "^4.23.15",

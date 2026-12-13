@@ -17,10 +17,24 @@ export class BuildCorpus {
     private readonly concurrency = 8,
   ) {}
 
-  async execute(onProgress?: (p: BuildCorpusProgress) => void): Promise<Corpus> {
+  /** Characters per group of the last built corpus, when a grouping was given. */
+  lastGroups = new Map<string, number>();
+
+  async execute(
+    onProgress?: (p: BuildCorpusProgress) => void,
+    /** Optional: counts characters per group (e.g. per source) into lastGroups. */
+    groupOf?: (d: Document) => string,
+  ): Promise<Corpus> {
     const ids = await this.source.listIds();
     const documents = await this.loadAll(ids, onProgress);
     const normalized = documents.map((d) => d.withText(this.normalizer.normalize(d.text)));
+    this.lastGroups = new Map();
+    if (groupOf) {
+      for (const d of normalized) {
+        const group = groupOf(d);
+        this.lastGroups.set(group, (this.lastGroups.get(group) ?? 0) + d.text.length);
+      }
+    }
     const corpus = Corpus.fromDocuments(normalized);
     await this.repository.save(corpus);
     return corpus;

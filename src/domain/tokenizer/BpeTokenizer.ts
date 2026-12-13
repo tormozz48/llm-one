@@ -21,6 +21,7 @@ export class BpeTokenizer implements Tokenizer {
   readonly pieces: readonly string[];
   private readonly rankByPair: Map<number, number>;
   private readonly cache = new Map<string, number[]>();
+  private static readonly CACHE_LIMIT = 500_000;
 
   constructor(
     readonly base: CharTokenizer,
@@ -36,12 +37,27 @@ export class BpeTokenizer implements Tokenizer {
     return this.pieces.length;
   }
 
+  /**
+   * Encodes piece by piece (about a million characters each, cut before a space) so
+   * that a corpus of hundreds of millions of characters never becomes one array of
+   * words or of JS numbers.
+   */
   encode(text: string): TokenIds {
-    const ids: number[] = [];
-    for (const word of preTokenize(text)) {
-      for (const id of this.encodeWord(word)) ids.push(id);
+    let ids = new Uint16Array(Math.max(16, Math.ceil(text.length / 2)));
+    let n = 0;
+    for (const piece of textPieces(text, 1 << 20)) {
+      for (const word of preTokenize(piece)) {
+        for (const id of this.encodeWord(word)) {
+          if (n === ids.length) {
+            const grown = new Uint16Array(ids.length * 2);
+            grown.set(ids);
+            ids = grown;
+          }
+          ids[n++] = id;
+        }
+      }
     }
-    return Uint16Array.from(ids);
+    return ids.slice(0, n);
   }
 
   decode(ids: ArrayLike<number>): string {
@@ -69,8 +85,24 @@ export class BpeTokenizer implements Tokenizer {
       const merged = this.base.vocabSize + bestRank;
       ids = mergePair(ids, ids[best], ids[best + 1], merged);
     }
+    if (this.cache.size >= BpeTokenizer.CACHE_LIMIT) this.cache.clear();
     this.cache.set(word, ids);
     return ids;
+  }
+}
+
+/**
+ * Splits text into pieces of about `size` characters, each cut just before a space
+ * that follows a non-space character, so preTokenize gives the same words as on the
+ * whole text.
+ */
+export function* textPieces(text: string, size: number): Generator<string> {
+  let start = 0;
+  while (start < text.length) {
+    let end = Math.min(start + size, text.length);
+    while (end < text.length && !(text[end] === ' ' && !/\s/.test(text[end - 1]))) end++;
+    yield text.slice(start, end);
+    start = end;
   }
 }
 

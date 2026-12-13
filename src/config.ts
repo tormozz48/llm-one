@@ -1,15 +1,28 @@
 /** Project-wide settings. */
 export const config = {
   corpus: {
-    authors: ['Pushkin', 'Lermontov', 'Gogol', 'Turgenev', 'Chekhov', 'Tolstoy'],
+    /**
+     * Step 14: all of RusLit (prose, poems, essays; ~37M characters) plus Russian
+     * Wikipedia articles up to `wikipedia.maxChars`. Steps 0–13 used only the prose of
+     * Pushkin, Lermontov, Gogol, Turgenev, Chekhov and Tolstoy (17M characters).
+     */
+    ruslit: ['prose/', 'poems/', 'publicism/'],
+    wikipedia: {
+      url: 'https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.ru/train-00000-of-00021.parquet',
+      file: 'data/raw/wikipedia-ru/train-00000-of-00021.parquet',
+      maxChars: 210_000_000,
+      /** WikiArticleCleaner: skip stubs and list-like articles (~10% of the text). */
+      cleaner: { minChars: 1000, minProseShare: 0.7, paragraphChars: 100 },
+    },
     rawDir: 'data/raw',
     file: 'data/corpus.txt',
   },
+
   dataset: {
     /** Character tokenizer, used by steps 1–7. */
     tokenizerFile: 'data/tokenizer.json',
     /** BPE tokenizer (step 8): characters plus learned merges up to `vocabSize` tokens. */
-    bpe: { file: 'data/tokenizer-bpe.json', vocabSize: 4000 },
+    bpe: { file: 'data/tokenizer-bpe.json', vocabSize: 4000, sampleChars: 60_000_000 },
     // Characters seen fewer times become <unk>: too rare to learn anything about.
     minCharCount: 50,
     // Every 10th chunk of 100k tokens goes to validation (~10%).

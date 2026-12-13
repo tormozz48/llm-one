@@ -9,7 +9,8 @@ export class RusLitDocumentSource implements DocumentSource {
   private static readonly REPO = 'd0rj/RusLit';
   private static readonly BRANCH = 'main';
 
-  constructor(private readonly authors: readonly string[]) {}
+  /** @param folders path prefixes to include, e.g. "prose/" or "prose/Chekhov/" */
+  constructor(private readonly folders: readonly string[]) {}
 
   async listIds(): Promise<string[]> {
     const { REPO, BRANCH } = RusLitDocumentSource;
@@ -20,7 +21,7 @@ export class RusLitDocumentSource implements DocumentSource {
     return tree
       .filter((e) => e.type === 'blob' && e.path.endsWith('.txt'))
       .map((e) => e.path)
-      .filter((p) => this.authors.some((a) => p.startsWith(`prose/${a}/`)))
+      .filter((p) => this.folders.some((f) => p.startsWith(f)))
       .toSorted();
   }
 

@@ -20,8 +20,8 @@ npm run check          # tsc + oxlint (warnings fail) + oxfmt --check + tests; m
 npm test               # node:test + node:assert, files src/**/*.test.ts
 npm run test:coverage  # same with built-in coverage report
 npm run format         # apply oxfmt
-npm run data           # download corpus to data/ (gitignored)
-npm run prepare-dataset  # char and BPE tokenizers, train/val split, sample rows (~20 s)
+npm run data           # RusLit + Russian Wikipedia shard (560 MB once) -> data/corpus.txt (~30 s)
+npm run prepare-dataset  # char and BPE tokenizers, train/val split, sample rows (~2 min)
 npm run train-bigram   # counting vs gradient-descent bigram, samples (~50 s)
 npm run autograd-demo  # own scalar autograd vs numeric vs tfjs, tiny MLP training (~30 s)
 npm run train-attention  # single-head self-attention model, attention map (~5 min)
