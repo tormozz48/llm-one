@@ -1,9 +1,18 @@
 import type { tf } from '../../tensor/TensorBackend.js';
-import { FeedForward } from './FeedForward.js';
-import { LayerNorm } from './LayerNorm.js';
+import { createFeedForward, type FeedForwardKind } from './FeedForward.js';
 import type { Initializer, Module } from './Module.js';
 import { type KvCache, MultiHeadAttention } from './MultiHeadAttention.js';
+import { createNorm, type Norm, type NormKind } from './Norm.js';
 import type { RotaryEmbedding } from './RotaryEmbedding.js';
+
+export interface BlockOptions {
+  /** Rotate q and k by position (RoPE). */
+  rope?: RotaryEmbedding;
+  /** 'layer' (GPT-2) or 'rms' (Llama). Default 'layer'. */
+  norm?: NormKind;
+  /** 'gelu' (GPT-2) or 'swiglu' (Llama). Default 'gelu'. */
+  feedForward?: FeedForwardKind;
+}
 
 /**
  * One transformer block, pre-norm variant (GPT-2 and later):
@@ -16,21 +25,21 @@ import type { RotaryEmbedding } from './RotaryEmbedding.js';
  */
 export class TransformerBlock implements Module {
   readonly attention: MultiHeadAttention;
-  private readonly norm1: LayerNorm;
-  private readonly norm2: LayerNorm;
-  private readonly feedForward: FeedForward;
+  private readonly norm1: Norm;
+  private readonly norm2: Norm;
+  private readonly feedForward: Module & { apply(x: tf.Tensor3D): tf.Tensor3D };
 
   constructor(
     embedSize: number,
     heads: number,
     init: Initializer,
     residualStd: number,
-    rope?: RotaryEmbedding,
+    { rope, norm = 'layer', feedForward = 'gelu' }: BlockOptions = {},
   ) {
-    this.norm1 = new LayerNorm(embedSize, init);
+    this.norm1 = createNorm(norm, embedSize, init);
     this.attention = new MultiHeadAttention(embedSize, heads, init, residualStd, rope);
-    this.norm2 = new LayerNorm(embedSize, init);
-    this.feedForward = new FeedForward(embedSize, init, residualStd);
+    this.norm2 = createNorm(norm, embedSize, init);
+    this.feedForward = createFeedForward(feedForward, embedSize, init, residualStd);
   }
 
   get variables(): tf.Variable[] {

@@ -2,6 +2,18 @@
 
 Новые записи сверху.
 
+## 2026-12-13. Шаг 10: детали как в Llama
+
+- Слои: `RmsNorm`, `SwiGluFeedForward` (8C/3, кратно 64, без bias), `Linear` без bias,
+  интерфейс `Norm` и фабрики `createNorm` / `createFeedForward`; `TransformerBlock`
+  принимает `BlockOptions`.
+- `GptModel`: настройки `norm`, `feedForward`, `tieEmbeddings` (выход `h · Eᵀ` без своей
+  матрицы); по умолчанию GPT-2, поэтому старые чекпоинты читаются как раньше.
+- `train-gpt` по умолчанию в Llama-стиле, `-- gpt2` и `-- untied` для сравнения.
+- Результат на символ: RMSNorm + SwiGLU 1.254 против 1.266 (GPT-2 стиль); с tying
+  1.270 при 2.54 млн параметров вместо 3.32 млн и ~300 мс на шаг вместо ~390.
+- 6 новых тестов (всего 150).
+
 ## 2026-12-13. Шаг 9: инференс, KV-cache и top-p
 
 - `domain/model`: `InferenceSession` и `CachingLanguageModel`. `GenerateText` читает

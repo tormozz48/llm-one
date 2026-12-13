@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import { before, describe, it } from 'node:test';
 import { TensorBackend, tf } from '../../tensor/TensorBackend.js';
-import { FeedForward } from './FeedForward.js';
+import { FeedForward, SwiGluFeedForward } from './FeedForward.js';
 import { LayerNorm } from './LayerNorm.js';
 import { Linear } from './Linear.js';
+import { RmsNorm } from './RmsNorm.js';
 import { Initializer } from './Module.js';
 import { MultiHeadAttention } from './MultiHeadAttention.js';
 import { TransformerBlock } from './TransformerBlock.js';
 
 const close = (a: number, b: number, eps = 1e-4) =>
   assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
+
+const count = (vs: tf.Variable[]) => vs.reduce((n, v) => n + v.size, 0);
 
 describe('transformer layers', () => {
   before(async () => {
@@ -25,13 +28,60 @@ describe('transformer layers', () => {
   it('Linear applies x·W + b on the last axis of any rank', () => {
     const linear = new Linear(2, 3, new Initializer(1));
     linear.weight.assign(tf.tensor2d([1, 0, 1, 0, 1, 1], [2, 3]));
-    linear.bias.assign(tf.tensor1d([0, 0, 10]));
+    linear.bias!.assign(tf.tensor1d([0, 0, 10]));
     tf.tidy(() => {
       const y = linear.apply(tf.tensor3d([[[1, 2]], [[3, 4]]]));
       assert.deepEqual(y.shape, [2, 1, 3]);
       assert.deepEqual([...y.dataSync()], [1, 2, 13, 3, 4, 17]);
     });
     assert.equal(linear.variables.length, 2);
+    const noBias = new Linear(2, 3, new Initializer(1), 0.02, false);
+    assert.equal(noBias.bias, undefined);
+    assert.equal(noBias.variables.length, 1);
+  });
+
+  it('RMSNorm gives root mean square 1 per position, keeps the mean, scales by gain', () => {
+    const norm = new RmsNorm(4, new Initializer(1));
+    assert.equal(norm.variables.length, 1); // gain only, no shift
+    tf.tidy(() => {
+      const x = tf.tensor2d([
+        [1, 2, 3, 4],
+        [10, 0, -10, 5],
+      ]);
+      const y = norm.apply(x);
+      y.square()
+        .mean(-1)
+        .dataSync()
+        .forEach((ms) => close(ms, 1, 1e-3));
+      // same direction as x: y = x / rms(x)
+      close(y.dataSync()[0] / y.dataSync()[3], 1 / 4);
+      norm.gain.assign(tf.tensor1d([2, 2, 2, 2]));
+      norm
+        .apply(x)
+        .square()
+        .mean(-1)
+        .dataSync()
+        .forEach((ms) => close(ms, 4, 1e-2));
+    });
+  });
+
+  it('SwiGLU: SiLU values, hidden size 8C/3 rounded to 64, about as many parameters as GELU', () => {
+    tf.tidy(() => {
+      const y = SwiGluFeedForward.silu(tf.tensor1d([-10, 0, 1, 10])).dataSync();
+      close(y[0], 0, 1e-3);
+      close(y[1], 0);
+      close(y[2], 1 / (1 + Math.exp(-1)));
+      close(y[3], 10, 1e-3);
+    });
+    const swiglu = new SwiGluFeedForward(192, new Initializer(1), 0.02);
+    assert.equal(swiglu.hiddenSize, 512);
+    const gelu = count(new FeedForward(192, new Initializer(1), 0.02).variables);
+    assert.equal(count(swiglu.variables), 3 * 192 * 512);
+    assert.ok(Math.abs(count(swiglu.variables) - gelu) / gelu < 0.01);
+    tf.tidy(() => {
+      const out = swiglu.apply(tf.randomNormal([2, 3, 192]) as tf.Tensor3D);
+      assert.deepEqual(out.shape, [2, 3, 192]);
+    });
   });
 
   it('LayerNorm gives mean 0 and variance 1 per position', () => {

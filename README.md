@@ -19,3 +19,4 @@
 7. [Обучение всерьёз: AdamW, расписание LR, clipping, чекпоинты](docs/07-training.md)
 8. [Свой BPE-токенизатор](docs/08-bpe.md)
 9. [Инференс: KV-cache и top-p](docs/09-inference.md)
+10. [Детали как в Llama: RMSNorm, SwiGLU, weight tying](docs/10-llama.md)

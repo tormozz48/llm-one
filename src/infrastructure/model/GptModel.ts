@@ -1,9 +1,10 @@
 import type { CachingLanguageModel, InferenceSession } from '../../domain/model/LanguageModel.js';
 import { tf } from '../tensor/TensorBackend.js';
-import { LayerNorm } from './layers/LayerNorm.js';
+import type { FeedForwardKind } from './layers/FeedForward.js';
 import { Linear } from './layers/Linear.js';
 import { Initializer } from './layers/Module.js';
 import type { KvCache } from './layers/MultiHeadAttention.js';
+import { createNorm, type Norm, type NormKind } from './layers/Norm.js';
 import { RotaryEmbedding } from './layers/RotaryEmbedding.js';
 import { TransformerBlock } from './layers/TransformerBlock.js';
 import { TfjsLanguageModel } from './TfjsLanguageModel.js';
@@ -20,6 +21,15 @@ export interface GptSettings {
    * (GPT-2), 'rope' rotates q and k by position inside attention (Llama). Default 'learned'.
    */
   positional?: 'learned' | 'rope';
+  /** 'layer' (GPT-2) or 'rms' (Llama). Default 'layer'. */
+  norm?: NormKind;
+  /** 'gelu' (GPT-2) or 'swiglu' (Llama). Default 'gelu'. */
+  feedForward?: FeedForwardKind;
+  /**
+   * Weight tying: the output layer reuses the token embedding matrix (logits = x·Eᵀ)
+   * instead of having its own V × C matrix. Default false.
+   */
+  tieEmbeddings?: boolean;
 }
 
 /**
@@ -35,8 +45,9 @@ export class GptModel extends TfjsLanguageModel implements CachingLanguageModel 
   readonly blocks: TransformerBlock[];
   private readonly tokenEmbedding: tf.Variable;
   private readonly positionEmbedding?: tf.Variable;
-  private readonly finalNorm: LayerNorm;
-  private readonly head: Linear;
+  private readonly finalNorm: Norm;
+  /** Absent with weight tying: the token embedding is used instead. */
+  private readonly head?: Linear;
 
   constructor(readonly settings: GptSettings) {
     super(settings.vocabSize);
@@ -50,10 +61,15 @@ export class GptModel extends TfjsLanguageModel implements CachingLanguageModel 
     if (!rope) this.positionEmbedding = init.normal([T, C], 0.02);
     this.blocks = Array.from(
       { length: layers },
-      () => new TransformerBlock(C, heads, init, residualStd, rope),
+      () =>
+        new TransformerBlock(C, heads, init, residualStd, {
+          rope,
+          norm: settings.norm,
+          feedForward: settings.feedForward,
+        }),
     );
-    this.finalNorm = new LayerNorm(C, init);
-    this.head = new Linear(C, V, init);
+    this.finalNorm = createNorm(settings.norm ?? 'layer', C, init);
+    if (!settings.tieEmbeddings) this.head = new Linear(C, V, init);
   }
 
   get variables(): tf.Variable[] {
@@ -62,13 +78,13 @@ export class GptModel extends TfjsLanguageModel implements CachingLanguageModel 
       ...(this.positionEmbedding ? [this.positionEmbedding] : []),
       ...this.blocks.flatMap((b) => b.variables),
       ...this.finalNorm.variables,
-      ...this.head.variables,
+      ...(this.head?.variables ?? []),
     ];
   }
 
   forward(inputs: tf.Tensor2D): tf.Tensor3D {
     const x = this.blocks.reduce((h, block) => block.apply(h), this.embedInputs(inputs));
-    return this.head.apply(this.finalNorm.apply(x));
+    return this.logits(this.finalNorm.apply(x));
   }
 
   startSession(): InferenceSession {
@@ -97,7 +113,7 @@ export class GptModel extends TfjsLanguageModel implements CachingLanguageModel 
       });
       // Only the last position is needed to pick the next token.
       const last = x.slice([0, n - 1, 0], [1, 1, this.settings.embedSize]) as tf.Tensor3D;
-      return [this.head.apply(this.finalNorm.apply(last)), ...kept];
+      return [this.logits(this.finalNorm.apply(last)), ...kept];
     });
     const logits = logitsTensor.dataSync() as Float32Array;
     logitsTensor.dispose();
@@ -120,6 +136,14 @@ export class GptModel extends TfjsLanguageModel implements CachingLanguageModel 
       }
       return maps;
     });
+  }
+
+  /** [B, T, C] -> [B, T, V]: own head, or the transposed token embedding when tied. */
+  private logits(x: tf.Tensor3D): tf.Tensor3D {
+    if (this.head) return this.head.apply(x);
+    const [B, T, C] = x.shape;
+    const flat = x.reshape([B * T, C]) as tf.Tensor2D;
+    return tf.matMul(flat, this.tokenEmbedding, false, true).reshape([B, T, this.vocabSize]);
   }
 
   private embedInputs(inputs: tf.Tensor2D, offset = 0): tf.Tensor3D {
