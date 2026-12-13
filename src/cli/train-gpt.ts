@@ -15,13 +15,15 @@ import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 
-// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- --resume]
+// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- kv=N] [-- --resume]
 const args = process.argv.slice(2);
 const resume = args.includes('--resume');
 const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
 const tokenizerKind = pickArg(args, ['bpe', 'char'], settings.tokenizer);
 const positional = pickArg(args, ['rope', 'learned'], settings.positional);
 const style = pickArg(args, ['gpt2', 'untied', 'llama'], 'llama');
+const kvArg = args.find((a) => a.startsWith('kv='));
+const kvHeads = kvArg ? Number(kvArg.slice(3)) : settings.kvHeads;
 const { seed } = config.dataset;
 const { tokenizerFile, checkpointDir } = gptFiles(tokenizerKind);
 
@@ -50,6 +52,7 @@ const spec: ModelSpec = (checkpoint?.model as ModelSpec | undefined) ?? {
     norm: style === 'gpt2' ? 'layer' : settings.norm,
     feedForward: style === 'gpt2' ? 'gelu' : settings.feedForward,
     tieEmbeddings: style === 'llama' && settings.tieEmbeddings,
+    kvHeads,
   },
 };
 const modelSettings = spec.settings as GptSettings;
@@ -74,7 +77,8 @@ console.log(
     `${charsPerToken.toFixed(2)} characters per token, ${train.length.toLocaleString('ru-RU')} train tokens`,
 );
 console.log(
-  `[${model.name}] ${modelSettings.layers} blocks × ${modelSettings.heads} heads, ` +
+  `[${model.name}] ${modelSettings.layers} blocks × ${modelSettings.heads} heads ` +
+    `(${modelSettings.kvHeads ?? modelSettings.heads} with own keys and values), ` +
     `C = ${modelSettings.embedSize}, context ${modelSettings.contextSize}, ` +
     `positions: ${modelSettings.positional}, norm: ${modelSettings.norm ?? 'layer'}, ` +
     `feed-forward: ${modelSettings.feedForward ?? 'gelu'}, ` +

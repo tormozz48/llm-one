@@ -69,6 +69,11 @@ export const config = {
     feedForward: 'swiglu' as 'swiglu' | 'gelu',
     tieEmbeddings: true,
     /**
+     * Grouped-query attention (step 11): heads with own keys and values. 6 = ordinary
+     * multi-head attention, 1 = multi-query. `npm run train-gpt -- kv=2` overrides it.
+     */
+    kvHeads: 6,
+    /**
      * Where gradients are computed: 'webgpu' (GPU), 'wasm' (CPU) or 'auto' (GPU if
      * available). Worker threads per backend; 1 GPU worker is fastest, 4 on CPU.
      */

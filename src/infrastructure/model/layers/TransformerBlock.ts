@@ -12,6 +12,8 @@ export interface BlockOptions {
   norm?: NormKind;
   /** 'gelu' (GPT-2) or 'swiglu' (Llama). Default 'gelu'. */
   feedForward?: FeedForwardKind;
+  /** Key/value heads for grouped-query attention. Default: one per head. */
+  kvHeads?: number;
 }
 
 /**
@@ -34,10 +36,10 @@ export class TransformerBlock implements Module {
     heads: number,
     init: Initializer,
     residualStd: number,
-    { rope, norm = 'layer', feedForward = 'gelu' }: BlockOptions = {},
+    { rope, norm = 'layer', feedForward = 'gelu', kvHeads }: BlockOptions = {},
   ) {
     this.norm1 = createNorm(norm, embedSize, init);
-    this.attention = new MultiHeadAttention(embedSize, heads, init, residualStd, rope);
+    this.attention = new MultiHeadAttention(embedSize, heads, init, residualStd, rope, kvHeads);
     this.norm2 = createNorm(norm, embedSize, init);
     this.feedForward = createFeedForward(feedForward, embedSize, init, residualStd);
   }

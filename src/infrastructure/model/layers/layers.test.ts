@@ -122,6 +122,43 @@ describe('transformer layers', () => {
     });
   });
 
+  it('grouped-query attention has fewer k/v weights and a smaller cache', () => {
+    const init = new Initializer(1);
+    const gqa = new MultiHeadAttention(8, 4, init, 0.02, undefined, 2);
+    const mha = new MultiHeadAttention(8, 4, init, 0.02);
+    // q: 8 → 8, k and v: 8 → 2 heads × 2 each, plus biases
+    assert.equal(count(mha.variables) - count(gqa.variables), 2 * (8 * 4 + 4));
+    assert.throws(() => new MultiHeadAttention(8, 4, init, 0.02, undefined, 3), /% kvHeads/);
+    tf.tidy(() => {
+      const x = tf.randomNormal([1, 3, 8], 0, 1, 'float32', 3) as tf.Tensor3D;
+      const { out, cache } = gqa.attendCached(x);
+      assert.deepEqual(out.shape, [1, 3, 8]);
+      assert.deepEqual(cache.keys.shape, [1, 2, 3, 2]);
+      assert.deepEqual(gqa.attend(x).weights.shape, [1, 4, 3, 3]);
+    });
+  });
+
+  it('grouped-query attention equals multi-head attention with copied k/v heads', () => {
+    const C = 8;
+    const hs = 4;
+    const gqa = new MultiHeadAttention(C, 2, new Initializer(1), 0.02, undefined, 1);
+    const mha = new MultiHeadAttention(C, 2, new Initializer(2), 0.02);
+    tf.tidy(() => {
+      const [w, b, pw, pb] = gqa.variables;
+      // [q | k | v] -> [q | k k | v v]: both query heads see the one shared k/v head.
+      const [wq, wk, wv] = tf.split(w, [C, hs, hs], -1);
+      const [bq, bk, bv] = tf.split(b, [C, hs, hs], -1);
+      const [mw, mb, mpw, mpb] = mha.variables;
+      mw.assign(tf.concat([wq, wk, wk, wv, wv], -1));
+      mb.assign(tf.concat([bq, bk, bk, bv, bv], -1));
+      mpw.assign(pw);
+      mpb.assign(pb);
+      const x = tf.randomNormal([2, 5, C], 0, 1, 'float32', 3) as tf.Tensor3D;
+      const diff = gqa.apply(x).sub(mha.apply(x)).abs().max().dataSync()[0];
+      assert.ok(diff < 1e-5, `${diff}`);
+    });
+  });
+
   it('MultiHeadAttention keeps the shape, splits C into heads and stays causal', () => {
     const attention = new MultiHeadAttention(8, 2, new Initializer(1), 0.02);
     assert.throws(() => new MultiHeadAttention(8, 3, new Initializer(1), 0.02), /% heads/);

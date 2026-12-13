@@ -168,6 +168,22 @@ describe('GptModel, Llama-style', () => {
     assert.ok(last < first / 2, `loss ${first} -> ${last}`);
   });
 
+  it('grouped-query attention: fewer parameters, the cache still matches the full pass', () => {
+    const model = new GptModel({ ...llama, heads: 4, kvHeads: 1 });
+    const C = 16;
+    const saved = 2 * (2 * (C * 3 * 4 + 3 * 4)); // 2 layers × (k and v) × 3 heads of size 4
+    assert.equal(
+      new GptModel({ ...llama, heads: 4 }).parameterCount() - model.parameterCount(),
+      saved,
+    );
+    const ids = [3, 1, 4, 1, 5, 2];
+    const session = model.startSession();
+    session.feed(ids.slice(0, 4));
+    const cached = session.feed(ids.slice(4));
+    session.dispose();
+    assert.ok(maxDiff(cached, model.nextTokenLogits(ids)) < 1e-5);
+  });
+
   it('the KV cache gives the same logits as the full pass', () => {
     const model = new GptModel(llama);
     const ids = [3, 1, 4, 1, 5, 2];
