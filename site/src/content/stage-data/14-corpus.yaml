@@ -1,0 +1,30 @@
+step: '14'
+order: 14
+docs: docs/14-corpus.md
+metrics:
+  - {
+      label: { ru: Символов в корпусе, en: Characters in the corpus },
+      baseline: '17M',
+      value: '249M',
+    }
+  - { label: { ru: BPE-токенов в train, en: BPE tokens in train }, baseline: '5M', value: '76.3M' }
+  - {
+      label: { ru: Разрыв train/val (токен), en: Train/val gap (per token) },
+      baseline: '0.27',
+      value: '0.06',
+    }
+  - {
+      label: { ru: 'Val на символ, литература', en: 'Val per character, literature' },
+      baseline: '1.270',
+      value: '1.452',
+      note: { ru: 'хуже: литературе достаётся лишь 16%', en: 'worse: literature is only 16% now' },
+    }
+  - {
+      label: { ru: 'Val на символ, Википедия', en: 'Val per character, Wikipedia' },
+      value: '1.292',
+    }
+samples:
+  - prompt: 'Князь'
+    temperature: 0.8
+    caption: { ru: 'Корпус с Википедией, затравка', en: 'Corpus with Wikipedia, prompt' }
+    text: " (однозначно на реке Москва) считается закатом «водной обозной» и по заслуге, и картины и везли на земле.\nНаиболее крупные из них, как черты имеет нечто к нему, и, а болоты, видно, все, что книжностью не разрешается."

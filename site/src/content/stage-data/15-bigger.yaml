@@ -1,0 +1,44 @@
+step: '15'
+order: 15
+docs: docs/15-bigger.md
+metrics:
+  - { label: { ru: Параметров, en: Parameters }, baseline: '2.54M', value: '12.2M' }
+  - {
+      label: { ru: 'Loss на литературе (на символ)', en: 'Loss on literature (per character)' },
+      baseline: '1.2369',
+      value: '1.1472',
+    }
+  - {
+      label:
+        {
+          ru: 'Общий loss до дообучения (на символ)',
+          en: 'Overall loss before fine-tuning (per character)',
+        },
+      baseline: '1.1260',
+      value: '1.0194',
+    }
+  - {
+      label: { ru: Доля настоящих слов, en: Share of real words },
+      baseline: '96.7%',
+      value: '97.6%',
+    }
+  - { label: { ru: Время шага, en: Step time }, baseline: '0.25 s', value: '~0.9 s' }
+samples:
+  - prompt: 'Князь Андрей'
+    seed: 1
+    temperature: 0.8
+    caption: { ru: '2.5 млн после литературы, затравка', en: '2.5M after literature, prompt' }
+    text: "\n– Что и на эдак! – сказал он, осторожно подскочил к лесу, улыбаясь, озарил его разом, и глаза ее угрожали."
+  - prompt: 'Князь Андрей'
+    seed: 1
+    temperature: 0.8
+    caption:
+      {
+        ru: '12.2 млн без дообучения на литературе, затравка',
+        en: '12.2M without literature fine-tuning, prompt',
+      }
+    text: "\n– Так вот в одном часу, – сказала Анна Андреевна, с небольшим окном камердинера залитым и радостным лицом. – Или, князь, не верю, не зайду, – сказал он, не соглашавшись со Станиславом и искажая на свою сторону. – Да, вот какое дело? – сказал он, нахмурясь."
+  - prompt: 'Москва — столица'
+    temperature: 0.8
+    caption: { ru: '12.2 млн без литературы, затравка', en: '12.2M without literature, prompt' }
+    text: ' республики. Это связано с тем, что по количеству населения в Казахстане экономика КНР была единственной в мире…'

@@ -1,0 +1,9 @@
+term: { ru: 'Ориентир Chinchilla', en: 'Chinchilla rule' }
+short:
+  ru: 'Около 20 обучающих токенов на каждый параметр модели.'
+  en: 'About 20 training tokens per model parameter.'
+long:
+  ru: 'Модели на 20 млн параметров нужно ~400 млн токенов. Если данных меньше, модель недообучена (или запоминает текст при нескольких проходах).'
+  en: 'A 20M-parameter model needs ~400M tokens. With less data the model is undertrained (or memorises the text over several passes).'
+related: ['overfitting']
+stages: ['14-corpus', '15-bigger', '23-long-run']

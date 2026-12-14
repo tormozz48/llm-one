@@ -1,0 +1,26 @@
+step: '13'
+order: 13
+docs: docs/13-fast-training.md
+metrics:
+  - {
+      label: { ru: Шаг обучения (профиль), en: Training step (profile) },
+      baseline: '338 ms',
+      value: '234 ms',
+    }
+  - {
+      label: { ru: Оценка loss в пересчёте на шаг, en: Loss evaluation per step },
+      baseline: '111 ms',
+      value: '1.4 ms',
+    }
+  - {
+      label: { ru: Полное обучение 3000 шагов, en: Full 3000-step training },
+      baseline: '19.6 min',
+      value: '13.7 min',
+    }
+  - { label: { ru: Использование GPU (от пика), en: GPU utilisation (of peak) }, value: '~12%' }
+  - {
+      label: { ru: Val loss на символ (не изменился), en: Val loss per character (unchanged) },
+      baseline: '1.270',
+      value: '1.270',
+    }
+samples: []

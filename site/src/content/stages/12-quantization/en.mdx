@@ -1,0 +1,35 @@
+---
+lang: en
+title: 'int8 and int4 quantization'
+summary: 'Weights 6× smaller at a cost of 0.012 per character, with no retraining.'
+status: needs-review
+---
+
+## Why
+
+Weights are stored as float32, 4 bytes per number. Llama 3 8B weighs 32 GB, and on a laptop it runs 4-bit, about 5 GB. Quantization shrinks the file and memory, and with real kernels also speeds things up (when generating token by token the time goes to reading weights). It works **after training**.
+
+## The idea
+
+Symmetric absmax quantization (like Q8_0 and Q4_0 in llama.cpp):
+
+```
+scale = max|w| / 127        (for int4: / 7, two numbers per byte)
+q     = round(w / scale)
+w'    = q · scale
+```
+
+The key decision is how many numbers share one scale. One per matrix is tuned to the largest weight and small ones are rounded coarsely. One per group of 32 neighbours gives every group its own range for +1 bit per weight.
+
+## How it is built
+
+Only matrices (1024 numbers and up) are quantized, norm coefficients stay float32. `npm run quantize` takes the best checkpoint and compares loss on the same 40 batches.
+
+| variant                    | size    | val per character | change  |
+| -------------------------- | ------- | ----------------- | ------- |
+| float32                    | 9931 KB | 1.3187            | —       |
+| int8, groups of 32         | 2807 KB | 1.3187            | 0.0000  |
+| int4, one scale per tensor | 1258 KB | 1.4830            | +0.1643 |
+| int4, groups of 32         | 1568 KB | 1.3303            | +0.0117 |
+
+int8 is free, int4 without groups wrecks the model, and with groups it is 6.3× smaller for 0.012. We gained no speed: tfjs multiplies only float32, so weights are unpacked on load. The speed gain shows on gigabyte models where generation is bound by memory reads.
