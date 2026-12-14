@@ -1,0 +1,9 @@
+term: { ru: 'Gradient clipping', en: 'Gradient clipping' }
+short:
+  ru: 'Ограничивает длину градиента, сохраняя направление.'
+  en: 'Limits the length of the gradient while keeping its direction.'
+long:
+  ru: 'Считается глобальная норма всех градиентов; если она больше порога (1.0), все градиенты уменьшаются пропорционально. Страховка от редкого необычного батча.'
+  en: 'The global norm of all gradients is computed; if it exceeds the threshold (1.0) all gradients are scaled down. Insurance against a rare unusual batch.'
+related: ['gradient-descent']
+stages: ['07-training']

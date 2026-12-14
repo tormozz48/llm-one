@@ -1,0 +1,9 @@
+term: { ru: 'RMSNorm', en: 'RMSNorm' }
+short:
+  ru: 'LayerNorm без центрирования и сдвига: только деление на среднюю длину.'
+  en: 'LayerNorm without centring and shift: only division by the root mean square.'
+long:
+  ru: 'Операций меньше, параметров вдвое меньше, качество то же.'
+  en: 'Fewer operations, half the parameters, the same quality.'
+related: ['layernorm']
+stages: ['10-llama']

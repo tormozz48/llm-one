@@ -1,0 +1,9 @@
+term: { ru: 'Закон Амдала', en: "Amdahl's law" }
+short:
+  ru: 'Последовательная доля работы ограничивает ускорение от параллелизма.'
+  en: 'The sequential share of work caps the speedup from parallelism.'
+long:
+  ru: 'Если доля s работы последовательна, ускорение не превысит 1/s, сколько ядер ни добавляй. У нас копирование весов, усреднение и шаг Adam остаются в главном потоке, поэтому больше 4 воркеров не помогает.'
+  en: 'If a share s of the work is sequential, the speedup cannot exceed 1/s however many cores you add. Copying weights, averaging and the Adam step stay in the main thread, so more than 4 workers do not help.'
+related: ['data-parallel']
+stages: ['05-1-parallel']

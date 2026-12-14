@@ -1,0 +1,9 @@
+term: { ru: 'Weight decay', en: 'Weight decay' }
+short:
+  ru: 'Тянет веса к нулю, чтобы модель не опиралась на отдельные признаки.'
+  en: 'Pulls weights toward zero so the model does not rely on single features.'
+long:
+  ru: 'w ← w − lr·λ·w. Форма регуляризации: большие веса означают запоминание обучающих текстов.'
+  en: 'w ← w − lr·λ·w. A form of regularisation: large weights mean memorising the training texts.'
+related: ['adamw', 'overfitting']
+stages: ['07-training']

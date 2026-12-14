@@ -1,0 +1,27 @@
+---
+lang: en
+title: 'Training seriously: AdamW, LR schedule, clipping'
+summary: 'The same model and data, trained like a modern LLM: val loss 1.534 → 1.453.'
+status: needs-review
+---
+
+## Why
+
+The training loop was minimal: Adam with a constant step. Large models are not trained that way. We write four techniques from the training of any modern LLM ourselves, on `Float32Array`.
+
+## The idea
+
+1. **AdamW**: Adam plus weight decay applied directly to the weights (matrices only). β1 = 0.9, β2 = 0.95, λ = 0.1, as in GPT-3 and Llama.
+2. **Warmup + cosine decay**: the LR grows from 0 over 200 steps (weights are random, Adam estimates are noisy), then falls smoothly along a cosine from 2e-3 to 2e-4 so the weights settle into a minimum.
+3. **Gradient clipping**: if the norm of all gradients exceeds 1.0 they are scaled down proportionally. Insurance against an unusual batch.
+4. **Checkpoints**: weights, AdamW state and the model description; the best by val loss is saved separately.
+
+## How it is built
+
+```
+clip gradients → scheduled LR → AdamW → new weights → checkpoint
+```
+
+Saving goes to a temporary folder followed by a rename, so an interrupted save never leaves a corrupted checkpoint. `--resume` continues training with the same Adam state as if there had been no stop (a test checks this). `generate` takes the best checkpoint and writes text in seconds.
+
+Result: val loss **1.453** against 1.534 with the same model. When the LR falls, steps become small: over the last 500 steps the loss dropped from 1.522 to 1.453, while with a constant LR it stood still. The train/val gap grew to 0.045, which is why we keep a checkpoint of the _best_ model, not just the last one.

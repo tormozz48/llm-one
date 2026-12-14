@@ -1,0 +1,16 @@
+step: '7'
+order: 7
+docs: docs/07-training.md
+metrics:
+  - { label: { ru: 'Лучший val loss', en: 'Best val loss' }, baseline: '1.534', value: '1.453' }
+  - {
+      label: { ru: 'Val loss на шаге 500', en: 'Val loss at step 500' },
+      baseline: '1.974',
+      value: '1.907',
+    }
+  - { label: { ru: Норма градиента после старта, en: Gradient norm after start }, value: '~0.5' }
+samples:
+  - prompt: 'Князь Андрей'
+    temperature: 0.5
+    caption: { ru: 'AdamW + расписание LR, затравка', en: 'AdamW + LR schedule, prompt' }
+    text: " выходил из Петербурга Наташа большая привез комнаты.\n      XXII\nВ поле и с ними от него не подошел к ней в своей четверть и начал оправдывать за ней."

@@ -1,0 +1,24 @@
+step: '5.2'
+order: 5.2
+docs: docs/05.2-webgpu.md
+metrics:
+  - {
+      label:
+        {
+          ru: 'Шаг, GPT 125 тыс. (4 воркера CPU → 1 воркер GPU)',
+          en: 'Step, 125K GPT (4 CPU workers → 1 GPU worker)',
+        },
+      baseline: '186 ms',
+      value: '37 ms',
+    }
+  - {
+      label: { ru: Параметров в обученной модели, en: Parameters of the trained model },
+      baseline: '124 961',
+      value: '1 866 401',
+    }
+  - { label: { ru: Val loss, en: Val loss }, baseline: '2.01', value: '1.57' }
+samples:
+  - prompt: 'Князь'
+    temperature: 0.5
+    caption: { ru: 'GPT 1.9 млн на GPU, затравка', en: '1.9M GPT on GPU, prompt' }
+    text: ' Андрей придумал на него заворном показании и собирались с тем же своим голосом и последние одного время под долгой ребенком. Вот был до моей день мой совсем мне записал его стены, с досой улыбкой надо'
