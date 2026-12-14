@@ -14,10 +14,12 @@ import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokeniz
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 import { gptFiles } from './gptFiles.js';
 
-// Usage: npm run finetune [-- steps=N] [-- lr=X] [-- from=checkpoint-dir] [-- source=all]
+// Usage: npm run finetune [-- steps=N] [-- lr=X] [-- from=checkpoint-dir] [-- source=all] [-- ctx=N]
 // Step 19: continues training a GPT trained on the whole corpus on one source only
 // (literature by default), with a small learning rate and a fresh optimizer.
 // `source=all` continues on the whole corpus instead: the control experiment.
+// `ctx=N` (step 20) extends the context to N tokens: RoPE has no weights per position, so
+// the same weights work with a longer context and only need to get used to it.
 const args = process.argv.slice(2);
 const arg = (name: string) => args.find((a) => a.startsWith(`${name}=`))?.slice(name.length + 1);
 const settings = config.finetune;
@@ -44,12 +46,19 @@ if (!source) throw new Error(`no source ${sourceName}: rebuild the corpus with n
 
 const checkpoint = await new FileCheckpointRepository(from).load();
 if (!checkpoint) throw new Error(`no checkpoint in ${from}: run npm run train-gpt first`);
-const spec = checkpoint.model as ModelSpec;
+const saved = checkpoint.model as ModelSpec;
+const ctx = arg('ctx');
+const spec = (
+  ctx ? { ...saved, settings: { ...saved.settings, contextSize: Number(ctx) } } : saved
+) as ModelSpec;
 const model = createModel(spec);
 model.setWeights(checkpoint.weights);
 
 const backend = (await TensorBackend.webgpuAvailable()) ? 'webgpu' : 'wasm';
-const { workers, batchSize, blockSize, adamW, clipNorm, emaDecay } = config.gpt;
+const { workers, adamW, clipNorm, emaDecay } = config.gpt;
+// The same number of tokens per step whatever the context.
+const blockSize = ctx ? Number(ctx) : config.gpt.blockSize;
+const batchSize = Math.round((config.gpt.batchSize * config.gpt.blockSize) / blockSize);
 const trainer = await ParallelTrainer.create(model, spec, {
   workers: workers[backend],
   backend,
