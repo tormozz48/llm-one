@@ -38,21 +38,20 @@ describe('BuildCorpus', () => {
     assert.deepEqual(progress, [1, 2]);
   });
 
-  it('counts characters per group when a grouping is given', async () => {
+  it('records the character range of each source', async () => {
     const source = new InMemoryDocumentSource([
-      new Document('a', 'Wikipedia', 'статья'),
-      new Document('b', 'Chekhov', 'рассказ'),
+      new Document('a', 'Chekhov', 'рассказ'),
+      new Document('b', 'Wikipedia', 'статья'),
       new Document('c', 'Wikipedia', 'ещё'),
     ]);
     const useCase = new BuildCorpus(source, new TextNormalizer(), new InMemoryCorpusRepository());
-    await useCase.execute(undefined, (d) => d.author);
-    assert.deepEqual(
-      [...useCase.lastGroups],
-      [
-        ['Wikipedia', 9],
-        ['Chekhov', 7],
-      ],
-    );
+    const corpus = await useCase.execute(undefined, (d) => d.author);
+    // The separator before a source's first document belongs to that source.
+    assert.deepEqual(corpus.sources, [
+      { name: 'Chekhov', start: 0, end: 7 },
+      { name: 'Wikipedia', start: 7, end: corpus.length },
+    ]);
+    assert.equal(corpus.text.slice(7, 13), `${Corpus.DOCUMENT_SEPARATOR}ста`);
   });
 });
 
@@ -85,6 +84,27 @@ describe('PrepareDataset and LoadDataset', () => {
     ).execute();
     assert.equal(result.tokenizer, saved);
     assert.equal(result.train.length + result.val.length, text.length);
+  });
+
+  it('LoadDataset gives the validation part of every source of the corpus', async () => {
+    const sources = [
+      { name: 'A', start: 0, end: 200 },
+      { name: 'B', start: 200, end: text.length },
+    ];
+    const result = await new LoadDataset(
+      new InMemoryCorpusRepository(new Corpus(text, sources)),
+      new InMemoryTokenizerRepository(new CharTokenizer(['а', 'б', 'в'])),
+      settings,
+    ).execute();
+    // Validation chunks are tokens [120, 150) and [270, 300): one in each source.
+    assert.deepEqual(
+      result.sources.map((s) => [s.name, s.val.length, s.charsPerToken]),
+      [
+        ['A', 30, 1],
+        ['B', 30, 1],
+      ],
+    );
+    assert.deepEqual([...result.sources[1].val.tokens], [...result.val.tokens.subarray(30)]);
   });
 });
 

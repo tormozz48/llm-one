@@ -35,9 +35,9 @@ const stats = corpus.stats();
 const show = ([ch, n]: readonly [string, number]) => `${JSON.stringify(ch)}×${n}`;
 console.log(`\nSaved ${file}`);
 console.log(`Characters: ${corpus.length.toLocaleString('ru-RU')}`);
-for (const [group, chars] of useCase.lastGroups) {
-  const share = ((100 * chars) / corpus.length).toFixed(0);
-  console.log(`  ${group}: ${chars.toLocaleString('ru-RU')} (${share}%)`);
+for (const { name, start, end } of corpus.sources) {
+  const share = ((100 * (end - start)) / corpus.length).toFixed(0);
+  console.log(`  ${name}: ${(end - start).toLocaleString('ru-RU')} (${share}%)`);
 }
 console.log(`Unique characters: ${stats.uniqueChars}`);
 console.log(`Most frequent: ${stats.mostFrequent(15).map(show).join(' ')}`);

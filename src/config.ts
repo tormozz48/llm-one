@@ -86,6 +86,8 @@ export const config = {
     learningRate: { max: 2e-3, min: 2e-4, warmupSteps: 200 },
     adamW: { beta1: 0.9, beta2: 0.95, epsilon: 1e-8, weightDecay: 0.1 },
     clipNorm: 1,
+    /** Step 18: average of the weights saved to `<dir>-ema`; undefined turns it off. */
+    emaDecay: 0.999 as number | undefined,
     evalInterval: 500,
     evalBatches: 5,
     /** Saved at every evaluation; the best one by val loss also goes to `<dir>-best`. */
@@ -103,6 +105,8 @@ export const config = {
     evalInterval: 200,
     evalBatches: 30,
   },
+  /** Steps 18–23: npm run evaluate, val loss per source on fixed batches. */
+  evaluation: { batches: 40, batchSize: 16, seed: 7 },
   /** Step 12: post-training quantization (npm run quantize). */
   quantization: {
     /** Values per scale, as in llama.cpp's Q8_0 and Q4_0. */

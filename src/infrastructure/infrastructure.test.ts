@@ -24,8 +24,14 @@ describe('file-based infrastructure', () => {
 
   it('FileCorpusRepository round-trips the corpus', async () => {
     const repo = new FileCorpusRepository(path.join(dir, 'nested', 'corpus.txt'));
-    await repo.save(new Corpus('Мой дядя\nсамых честных'));
-    assert.equal((await repo.load()).text, 'Мой дядя\nсамых честных');
+    const sources = [
+      { name: 'A', start: 0, end: 8 },
+      { name: 'B', start: 8, end: 22 },
+    ];
+    await repo.save(new Corpus('Мой дядя\nсамых честных', sources));
+    const loaded = await repo.load();
+    assert.equal(loaded.text, 'Мой дядя\nсамых честных');
+    assert.deepEqual(loaded.sources, sources);
   });
 
   it('FileTokenizerRepository round-trips the vocabulary', async () => {
