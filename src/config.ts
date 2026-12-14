@@ -82,8 +82,8 @@ export const config = {
     steps: 3000,
     batchSize: 32,
     blockSize: 128,
-    /** Linear warmup to `max`, cosine decay to `min` at the last step. */
-    learningRate: { max: 2e-3, min: 2e-4, warmupSteps: 200 },
+    /** Linear warmup to `max`, cosine decay to `min` at the last step (tuned in step 21). */
+    learningRate: { max: 4e-3, min: 4e-4, warmupSteps: 200 },
     adamW: { beta1: 0.9, beta2: 0.95, epsilon: 1e-8, weightDecay: 0.1 },
     clipNorm: 1,
     /** Step 18: average of the weights saved to `<dir>-ema`; undefined turns it off. */
