@@ -1,0 +1,9 @@
+term: { ru: 'Авторегрессионная генерация', en: 'Autoregressive generation' }
+short:
+  ru: 'Модель выбирает токен, дописывает его в контекст и повторяет.'
+  en: 'The model picks a token, appends it to the context and repeats.'
+long:
+  ru: 'Так генерируют все современные языковые модели. Каждый следующий токен зависит от всех предыдущих.'
+  en: 'This is how all modern language models generate. Every next token depends on all previous ones.'
+related: ['temperature', 'logits']
+stages: ['02-bigram']

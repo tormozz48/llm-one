@@ -1,0 +1,9 @@
+term: { ru: 'Длина контекста', en: 'Context length' }
+short:
+  ru: 'Максимум токенов, которые модель видит за один раз.'
+  en: 'The maximum number of tokens the model sees at once.'
+long:
+  ru: 'У GPT-2 это 1024, у современных моделей сотни тысяч. У нас сначала 64, потом 128 и 256 символов. Стоимость внимания растёт квадратично от этой длины.'
+  en: 'GPT-2 has 1024, modern models have hundreds of thousands. We start with 64, later 128 and 256. The cost of attention grows quadratically with this length.'
+related: ['batch', 'self-attention']
+stages: ['01-tokenizer', '04-attention']

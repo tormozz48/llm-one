@@ -1,0 +1,9 @@
+term: { ru: 'Токен', en: 'Token' }
+short:
+  ru: 'Единица, с которой работает модель: символ, часть слова или слово.'
+  en: 'The unit the model works with: a character, a subword or a word.'
+long:
+  ru: 'Нейросеть понимает только числа, поэтому текст режется на токены, и каждому токену соответствует целый id. Модель читает и выдаёт последовательности токенов. На первых этапах токен это один символ.'
+  en: 'A neural network only understands numbers, so text is cut into tokens and every token gets an integer id. The model reads and produces sequences of tokens. In the first stages a token is a single character.'
+related: ['tokenizer', 'vocabulary']
+stages: ['01-tokenizer']

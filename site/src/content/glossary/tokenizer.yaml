@@ -1,0 +1,9 @@
+term: { ru: 'Токенизатор', en: 'Tokenizer' }
+short:
+  ru: 'Превращает текст в последовательность id токенов и обратно.'
+  en: 'Turns text into a sequence of token ids and back.'
+long:
+  ru: 'Функции encode (текст → id) и decode (id → текст). Символьный токенизатор самый простой и не теряет слов, но даёт длинные последовательности; позже мы заменим его своим BPE.'
+  en: 'The functions encode (text → ids) and decode (ids → text). A character tokenizer is the simplest and never loses a word, but produces long sequences; later we replace it with our own BPE.'
+related: ['token', 'vocabulary', 'unk']
+stages: ['01-tokenizer']

@@ -1,0 +1,36 @@
+---
+lang: en
+title: Character tokenizer
+summary: 'How to turn text into numbers and cut training examples out of it.'
+status: needs-review
+---
+
+## Why
+
+A neural network only works with numbers. A tokenizer turns text into a sequence of integer ids and back, and the set of all tokens is called the **vocabulary**. Its size sets the size of the model's input and output.
+
+## The idea
+
+We start with the simplest thing: one character, one token. It never loses a word, although texts become long. Later we replace it with BPE.
+
+| tokenization   | vocabulary            | text length  | what the model sees                 |
+| -------------- | --------------------- | ------------ | ----------------------------------- |
+| characters     | ~160                  | = characters | everything, but very fine-grained   |
+| words          | hundreds of thousands | ~6× shorter  | no new words, huge vocabulary       |
+| BPE (subwords) | 1–100 thousand        | 3–4× shorter | a compromise, used by GPT and Llama |
+
+Rare characters (fewer than 50 occurrences) are replaced with `<unk>`. The corpus is split into train and validation in chunks of 100,000 tokens (every 10th goes to validation), so validation contains every author and neighbouring windows do not leak.
+
+## How it is built
+
+The model learns one task: predict the next token from the beginning of the text. We take a window and shift it by one:
+
+```
+text:    p o m e s h c h e n i ...
+x:       p o m e s h c h e n     (blockSize tokens)
+y:         o m e s h c h e n i   (the same, shifted by 1)
+```
+
+One window yields `blockSize` examples at once: "p" → "o", "po" → "m", "pom" → "e", and so on. Windows are stacked into a batch, and randomness comes from a seeded generator, so experiments are reproducible.
+
+Code layers: the `Tokenizer` interface, `CharTokenizer`, `TokenDataset` (split and batches), the `PrepareDataset` use case and a JSON vocabulary repository.

@@ -1,0 +1,9 @@
+term: { ru: 'Логиты', en: 'Logits' }
+short:
+  ru: 'Сырые оценки модели для каждого возможного следующего токена.'
+  en: 'The raw scores the model gives to every possible next token.'
+long:
+  ru: 'Произвольные вещественные числа: чем больше, тем вероятнее токен. Из них softmax делает вероятности.'
+  en: 'Arbitrary real numbers: the larger, the likelier the token. Softmax turns them into probabilities.'
+related: ['softmax', 'cross-entropy']
+stages: ['02-bigram']

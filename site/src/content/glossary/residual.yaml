@@ -1,0 +1,9 @@
+term: { ru: 'Residual-связь', en: 'Residual connection' }
+short:
+  ru: 'x = x + f(x): слой только прибавляет поправку к потоку.'
+  en: 'x = x + f(x): a layer only adds a correction to the stream.'
+long:
+  ru: 'Текущий символ идёт к выходу в обход внимания, а градиент не затухает (производная 1 + f′). Без residual глубокие сети почти не обучаются.'
+  en: 'The current character reaches the output bypassing attention, and the gradient does not fade (derivative 1 + f′). Without residuals deep networks barely train.'
+related: ['layernorm', 'multi-head']
+stages: ['05-gpt']

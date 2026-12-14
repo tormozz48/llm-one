@@ -1,0 +1,24 @@
+step: '3'
+order: 3
+docs: docs/03-autograd.md
+metrics:
+  - {
+      label:
+        {
+          ru: 'Градиент по x1: свой autograd = численный = tfjs',
+          en: 'Gradient w.r.t. x1: own autograd = numeric = tfjs',
+        },
+      value: '−1.502915',
+    }
+  - { label: { ru: Параметров в мини-MLP, en: Parameters in the mini MLP }, value: '412' }
+  - {
+      label:
+        {
+          ru: Val loss мини-MLP (потолок биграммы 1.948),
+          en: Mini MLP val loss (bigram ceiling 1.948),
+        },
+      baseline: '2.487',
+      value: '1.94',
+    }
+  - { label: { ru: Время шага, en: Step time }, value: '~35 ms' }
+samples: []

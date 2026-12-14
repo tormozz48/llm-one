@@ -1,0 +1,30 @@
+---
+lang: en
+title: Bigram model
+summary: 'The first model: logits, softmax, cross-entropy, a training loop and generation.'
+status: needs-review
+---
+
+## Why
+
+A bigram looks only at the current character and predicts the next one. The text will be incoherent, but it shows every mechanism that carries over to GPT unchanged.
+
+## The idea
+
+For each of the 161 tokens the model outputs one number, a **logit**. Softmax turns logits into probabilities. Quality is measured with **cross-entropy**: minus the log of the probability the model gave the correct token. Random guessing gives ln 161 = 5.081, which is our reference point.
+
+First we compute the best possible bigram by counting: val loss 2.602. Then we train the same V×V table with gradient descent and Adam. In ~200 steps it reaches the same ceiling, 2.61.
+
+## How it is built
+
+```
+repeat:
+  1. take a random batch (x, y)
+  2. forward:  logits = model(x), loss = CE(logits, y)
+  3. backward: ∂loss/∂W for every parameter
+  4. update:   W ← W − optimiser step
+```
+
+Generation is autoregressive: pick a token, append it to the context, repeat. Temperature (sharpness of the distribution) and top-k (cutting the tail) control the choice.
+
+The model implements the `LanguageModel` interface, so the training loop and generation keep working with any model afterwards.

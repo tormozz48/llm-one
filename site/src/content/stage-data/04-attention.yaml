@@ -1,0 +1,17 @@
+step: '4'
+order: 4
+docs: docs/04-attention.md
+metrics:
+  - { label: { ru: Параметров, en: Parameters }, value: '36 992' }
+  - {
+      label: { ru: Val loss, en: Val loss },
+      baseline: '2.60',
+      value: '2.50',
+      note: { ru: база — биграмма, en: baseline is the bigram },
+    }
+  - { label: { ru: Время шага, en: Step time }, baseline: '~45 ms', value: '~140 ms' }
+samples:
+  - prompt: 'Князь '
+    temperature: 0.5
+    caption: { ru: 'Одна голова внимания, затравка', en: 'Single attention head, prompt' }
+    text: 'окой овост сто ома но перазал дожи на ом полоне и восто сто в ми сену поло это...'

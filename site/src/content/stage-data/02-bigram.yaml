@@ -1,0 +1,23 @@
+step: '2'
+order: 2
+docs: docs/02-bigram.md
+metrics:
+  - {
+      label: { ru: Loss угадывания наугад (ln 161), en: Loss of random guessing (ln 161) },
+      value: '5.081',
+    }
+  - {
+      label: { ru: Val loss биграммы, en: Bigram val loss },
+      baseline: '5.081',
+      value: '2.61',
+      note: { ru: потолок модели без контекста, en: the ceiling of a model without context },
+    }
+samples:
+  - prompt: 'Князь '
+    temperature: 0.5
+    caption: { ru: 'Биграмма, T=0.5, затравка', en: 'Bigram, T=0.5, prompt' }
+    text: 'о стегого дом вни  но на боне во, и Дали о и. на зали свсть в каль пралало – сто о...'
+  - prompt: 'Князь '
+    temperature: 1
+    caption: { ru: 'Биграмма, T=1, затравка', en: 'Bigram, T=1, prompt' }
+    text: "нито м, тобым.\n-бу ко н в бык быйдей Ane, верце, гамлот, ича  елих пу. бру — фикаланеймнятки..."
