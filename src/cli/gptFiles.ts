@@ -30,9 +30,9 @@ export function quantizedDir(kind: TokenizerKind, bits: QuantBits): string {
  * The best checkpoint of a GPT trained on `kind` tokens, with its tokenizer; with
  * `bits`, its quantized copy, dequantized back to float32 weights.
  */
-export async function loadBestGpt(kind: TokenizerKind, bits?: QuantBits) {
+export async function loadBestGpt(kind: TokenizerKind, bits?: QuantBits, from?: string) {
   const { tokenizerFile, checkpointDir } = gptFiles(kind);
-  const dir = bits ? quantizedDir(kind, bits) : `${checkpointDir}-best`;
+  const dir = from ?? (bits ? quantizedDir(kind, bits) : `${checkpointDir}-best`);
   const checkpoint = bits
     ? await loadQuantized(dir)
     : await new FileCheckpointRepository(dir).load();
