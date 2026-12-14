@@ -1,0 +1,18 @@
+step: '8'
+order: 8
+docs: docs/08-bpe.md
+metrics:
+  - { label: { ru: Словарь (токенов), en: Vocabulary (tokens) }, baseline: '161', value: '4000' }
+  - { label: { ru: Символов на токен, en: Characters per token }, baseline: '1.00', value: '3.13' }
+  - {
+      label: { ru: Val loss на символ, en: Val loss per character },
+      baseline: '1.453',
+      value: '1.266',
+    }
+  - { label: { ru: Параметров, en: Parameters }, baseline: '1.8M', value: '3.3M' }
+  - { label: { ru: Время шага, en: Step time }, baseline: '~270 ms', value: '~390 ms' }
+samples:
+  - prompt: 'Князь'
+    temperature: 0.8
+    caption: { ru: 'BPE-модель, затравка', en: 'BPE model, prompt' }
+    text: ", с тем же сам, как на все тот же вечер, — говорил граф с Катавасовым и блестящими глазами на правах.\n     «Что же он, — сказал Ростов, — как вы в хорошем дело слуги!» — сказал купец…"

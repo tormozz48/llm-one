@@ -1,0 +1,33 @@
+step: '5.1'
+order: 5.1
+docs: docs/05.1-parallel.md
+metrics:
+  - {
+      label:
+        {
+          ru: 'Шаг обучения, GPT 125 тыс. (1 поток → 4 воркера)',
+          en: 'Training step, 125K GPT (1 thread → 4 workers)',
+        },
+      baseline: '554 ms',
+      value: '208 ms',
+    }
+  - {
+      label:
+        {
+          ru: 'Шаг обучения, GPT 0.84 млн (1 поток → 4 воркера)',
+          en: 'Training step, 0.84M GPT (1 thread → 4 workers)',
+        },
+      baseline: '3500 ms',
+      value: '1289 ms',
+    }
+  - {
+      label: { ru: Полный прогон 1500 шагов, en: Full run of 1500 steps },
+      baseline: '~16 min',
+      value: '~6 min',
+    }
+  - {
+      label: { ru: Val loss (не изменился), en: Val loss (unchanged) },
+      baseline: '2.008',
+      value: '2.008',
+    }
+samples: []

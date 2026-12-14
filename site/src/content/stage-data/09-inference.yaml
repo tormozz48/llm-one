@@ -1,0 +1,32 @@
+step: '9'
+order: 9
+docs: docs/09-inference.md
+metrics:
+  - {
+      label:
+        {
+          ru: 'Время на токен, 256 токенов (без кэша → с кэшем)',
+          en: 'Time per token, 256 tokens (no cache → cache)',
+        },
+      baseline: '44.4 ms',
+      value: '2.9 ms',
+      note: { ru: ускорение 15×, en: 15× speedup },
+    }
+  - {
+      label: { ru: 'Время на токен, 32 токена', en: 'Time per token, 32 tokens' },
+      baseline: '9.8 ms',
+      value: '2.9 ms',
+    }
+  - {
+      label:
+        {
+          ru: 'Размер ядра top-p 0.95 (медиана токенов)',
+          en: 'top-p 0.95 nucleus size (median tokens)',
+        },
+      value: '48',
+    }
+samples:
+  - prompt: 'Князь'
+    temperature: 0
+    caption: { ru: 'Жадный выбор зацикливается, затравка', en: 'Greedy choice loops, prompt' }
+    text: ', и я не могу понять, что я не могу сказать, что я не могу сказать, что я не могу…'

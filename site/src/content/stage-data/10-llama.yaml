@@ -1,0 +1,26 @@
+step: '10'
+order: 10
+docs: docs/10-llama.md
+metrics:
+  - {
+      label:
+        {
+          ru: 'Val loss на символ: RMSNorm + SwiGLU',
+          en: 'Val loss per character: RMSNorm + SwiGLU',
+        },
+      baseline: '1.266',
+      value: '1.254',
+    }
+  - {
+      label:
+        { ru: 'Val loss на символ: + weight tying', en: 'Val loss per character: + weight tying' },
+      baseline: '1.266',
+      value: '1.270',
+    }
+  - {
+      label: { ru: Параметров (weight tying), en: Parameters (weight tying) },
+      baseline: '3.32M',
+      value: '2.54M',
+    }
+  - { label: { ru: Время шага, en: Step time }, baseline: '~390 ms', value: '~300 ms' }
+samples: []

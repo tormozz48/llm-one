@@ -1,0 +1,9 @@
+term: { ru: 'Warmup и cosine decay', en: 'Warmup and cosine decay' }
+short:
+  ru: 'LR сначала растёт от 0, затем плавно падает по косинусу.'
+  en: 'The learning rate first grows from 0, then falls smoothly along a cosine.'
+long:
+  ru: 'В начале веса случайные и оценки Adam шумные, поэтому большой шаг опасен (warmup 200 шагов). В конце малые шаги дают весам осесть в минимум.'
+  en: 'At the start weights are random and Adam estimates are noisy, so a large step is dangerous (200 warmup steps). At the end small steps let the weights settle into a minimum.'
+related: ['adamw']
+stages: ['07-training']
