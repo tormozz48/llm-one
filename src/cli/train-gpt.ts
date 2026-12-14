@@ -15,10 +15,22 @@ import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 
-// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- kv=N] [-- --resume]
+// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- kv=N] [-- ctx=N batch=N] [-- --resume]
 const args = process.argv.slice(2);
 const resume = args.includes('--resume');
-const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
+const { backend: wanted, workers: workersPerBackend, ...defaults } = config.gpt;
+const numberArg = (name: string) => {
+  const found = args.find((a) => a.startsWith(`${name}=`));
+  return found ? Number(found.slice(name.length + 1)) : undefined;
+};
+// Step 20: ctx=N trains on windows of N tokens with a context of N.
+const context = numberArg('ctx') ?? defaults.contextSize;
+const settings = {
+  ...defaults,
+  contextSize: context,
+  blockSize: context,
+  batchSize: numberArg('batch') ?? defaults.batchSize,
+};
 const tokenizerKind = pickArg(args, ['bpe', 'char'], settings.tokenizer);
 const positional = pickArg(args, ['rope', 'learned'], settings.positional);
 const style = pickArg(args, ['gpt2', 'untied', 'llama'], 'llama');
