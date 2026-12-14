@@ -9,6 +9,7 @@ so code stays simple and every step is explained.
 - `docs/PLAN.md`: step plan, status of each step, agreed decisions. Read first.
 - `docs/CHANGELOG.md`: what was done, newest first. Read to resume work.
 - `docs/NN-*.md`: per-step explanations (in Russian).
+- `site/`: bilingual Astro site for GitHub Pages; content rules in `site/README.md`.
 - `.claude/skills/`: detailed how-tos. `implement-step` (workflow for a plan step),
   `tfjs-wasm` (tensor library gotchas).
 

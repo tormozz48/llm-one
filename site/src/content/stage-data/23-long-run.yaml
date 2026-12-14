@@ -1,0 +1,20 @@
+step: '23'
+order: 23
+docs: docs/23-long-run.md
+metrics:
+  - label: { ru: Loss на литературе (на символ), en: Loss on literature (per character) }
+    baseline: '1.4478'
+    value: '1.2369'
+  - label:
+      { ru: Loss на всём корпусе до дообучения, en: Loss on the whole corpus before fine-tuning }
+    baseline: '1.3184'
+    value: '1.1260'
+  - label: { ru: Доля настоящих слов в генерации, en: Share of real words in generated text }
+    baseline: '84.6%'
+    value: '96.7%'
+samples:
+  - prompt: 'Князь Андрей'
+    seed: 1
+    temperature: 0.8
+    caption: { ru: 'База шага 18, затравка', en: 'Step 18 baseline, prompt' }
+    text: ' Моакинович Станислав (1928—2001) Однако было достоверно не менее в Калуге и в августе 2008 года, имея монета в апреле 2019 года. Непосредственно, в котором определяются два видного значения, в основном, картины и астерифтах…'

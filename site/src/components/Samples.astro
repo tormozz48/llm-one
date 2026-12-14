@@ -1,0 +1,12 @@
+---
+import { t, type Lang, type Localized } from '../i18n';
+interface Props { lang: Lang; samples: { prompt: string; seed?: number; temperature?: number; text: string; caption?: Localized }[] }
+const { lang, samples } = Astro.props;
+---
+<h2>{t(lang, 'samples')}</h2>
+{samples.map((s) => (
+  <figure>
+    <figcaption class="muted">{s.caption?.[lang]} «{s.prompt}»{s.seed !== undefined && ` · seed ${s.seed}`}{s.temperature !== undefined && ` · T=${s.temperature}`}</figcaption>
+    <blockquote lang="ru">{s.prompt}{s.text}</blockquote>
+  </figure>
+))}

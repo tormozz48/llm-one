@@ -1,0 +1,9 @@
+term: { ru: EMA весов, en: Weight EMA }
+short:
+  ru: Скользящее среднее весов модели во время обучения.
+  en: A moving average of the model weights during training.
+long:
+  ru: Вместо последних весов берём экспоненциальное скользящее среднее по ходу обучения. Оно сглаживает шум отдельных шагов и обычно даёт чуть меньший loss.
+  en: Instead of the latest weights we use an exponential moving average taken along the training run. It smooths out the noise of single steps and usually gives a slightly lower loss.
+related: [kv-cache]
+stages: [23-long-run]

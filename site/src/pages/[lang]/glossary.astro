@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import { LANGS, t, type Lang } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const terms = (await getCollection('glossary')).toSorted((a, b) => a.data.term[lang].localeCompare(b.data.term[lang], lang));
+const byId = new Map(terms.map((x) => [x.id, x]));
+---
+<Base lang={lang} title={t(lang, 'glossary')} altPath="glossary/">
+  <h1>{t(lang, 'glossary')}</h1>
+  {terms.map((x) => (
+    <section id={x.id}>
+      <h2>{x.data.term[lang]}</h2>
+      <p><strong>{x.data.short[lang]}</strong></p>
+      <p>{x.data.long[lang]}</p>
+      {x.data.related.length > 0 && <p class="muted">{t(lang, 'related')}: {x.data.related.map((r, i) => (<>{i > 0 && ', '}<a href={`#${r}`}>{byId.get(r)?.data.term[lang] ?? r}</a></>))}</p>}
+      {x.data.stages.length > 0 && <p class="muted">{t(lang, 'usedIn')}: {x.data.stages.map((s, i) => (<>{i > 0 && ', '}<a href={`${base}/${lang}/stages/${s}/`}>{s}</a></>))}</p>}
+    </section>
+  ))}
+</Base>

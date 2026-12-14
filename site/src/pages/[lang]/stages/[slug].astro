@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import { LANGS, t, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import Metrics from '../../../components/Metrics.astro';
+import Samples from '../../../components/Samples.astro';
+export async function getStaticPaths() {
+  const data = await getCollection('stageData');
+  const prose = await getCollection('stages');
+  return LANGS.flatMap((lang) =>
+    data.flatMap((d) => {
+      const p = prose.find((s) => s.id === `${d.id}/${lang}`);
+      return p ? [{ params: { lang, slug: d.id }, props: { d, p } }] : [];
+    }),
+  );
+}
+const lang = Astro.params.lang as Lang;
+const { d, p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base lang={lang} title={p.data.title} altPath={`stages/${d.id}/`}>
+  <p class="muted">{t(lang, 'step')} {d.data.step}</p>
+  <h1>{p.data.title}</h1>
+  <Content />
+  {d.data.metrics.length > 0 && <Metrics lang={lang} metrics={d.data.metrics} />}
+  {d.data.samples.length > 0 && <Samples lang={lang} samples={d.data.samples} />}
+</Base>
