@@ -1,0 +1,13 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${base}/ru/`} />
+    <link rel="canonical" href={`${base}/ru/`} />
+    <title>LLM-one</title>
+  </head>
+  <body><a href={`${base}/ru/`}>RU</a> · <a href={`${base}/en/`}>EN</a></body>
+</html>

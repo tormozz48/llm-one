@@ -1,0 +1,15 @@
+---
+import { t, type Lang, type Localized } from '../i18n';
+interface Props { lang: Lang; metrics: { label: Localized; value: string; baseline?: string; note?: Localized }[] }
+const { lang, metrics } = Astro.props;
+const hasBase = metrics.some((m) => m.baseline);
+---
+<h2>{t(lang, 'metrics')}</h2>
+<table>
+  <thead><tr><th></th>{hasBase && <th>до</th>}<th>после</th></tr></thead>
+  <tbody>
+    {metrics.map((m) => (
+      <tr><td>{m.label[lang]}{m.note && <span class="muted"> — {m.note[lang]}</span>}</td>{hasBase && <td>{m.baseline ?? ''}</td>}<td><strong>{m.value}</strong></td></tr>
+    ))}
+  </tbody>
+</table>
