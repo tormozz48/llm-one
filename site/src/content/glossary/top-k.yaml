@@ -1,0 +1,9 @@
+term: { ru: 'top-k', en: 'top-k' }
+short:
+  ru: 'Оставляет k самых вероятных токенов при выборе.'
+  en: 'Keeps only the k most likely tokens when sampling.'
+long:
+  ru: 'Остальным вероятность обнуляется. Отсекает длинный хвост маловероятного мусора.'
+  en: 'All others get probability 0. Cuts off the long tail of unlikely junk.'
+related: ['temperature']
+stages: ['02-bigram']

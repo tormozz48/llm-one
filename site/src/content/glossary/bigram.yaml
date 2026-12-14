@@ -1,0 +1,9 @@
+term: { ru: 'Биграммная модель', en: 'Bigram model' }
+short:
+  ru: 'Предсказывает следующий символ только по текущему.'
+  en: 'Predicts the next character from the current one only.'
+long:
+  ru: 'Таблица V×V логитов. Контекста нет, поэтому текст бессвязен, зато видны все механизмы, которые перейдут в GPT. Лучшая возможная биграмма на нашем тексте даёт val loss 2.602.'
+  en: 'A V×V table of logits. There is no context so the text is incoherent, but it shows every mechanism that carries over to GPT. The best possible bigram on our text reaches val loss 2.602.'
+related: ['logits', 'adam']
+stages: ['02-bigram']

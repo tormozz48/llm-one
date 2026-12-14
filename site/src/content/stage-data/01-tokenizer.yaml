@@ -1,0 +1,15 @@
+step: '1'
+order: 1
+docs: docs/01-tokenizer.md
+metrics:
+  - { label: { ru: Размер словаря (токенов), en: Vocabulary size (tokens) }, value: '161' }
+  - {
+      label:
+        {
+          ru: Заменено на <unk> (из 17 млн символов),
+          en: Replaced by <unk> (out of 17M characters),
+        },
+      value: '417',
+    }
+  - { label: { ru: Train / val (токенов), en: Train / val (tokens) }, value: '15.4M / 1.7M' }
+samples: []

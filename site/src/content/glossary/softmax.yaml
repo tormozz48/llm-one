@@ -1,0 +1,9 @@
+term: { ru: 'Softmax', en: 'Softmax' }
+short:
+  ru: 'Превращает логиты в вероятности, сумма которых равна 1.'
+  en: 'Turns logits into probabilities that sum to 1.'
+long:
+  ru: 'p_i = exp(z_i) / Σ exp(z_j). На практике из логитов вычитают максимум, чтобы exp не переполнялся: результат не меняется.'
+  en: 'p_i = exp(z_i) / Σ exp(z_j). In practice the maximum is subtracted from the logits so that exp does not overflow; the result does not change.'
+related: ['logits', 'temperature']
+stages: ['02-bigram', '04-attention']

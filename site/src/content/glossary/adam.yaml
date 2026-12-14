@@ -1,0 +1,9 @@
+term: { ru: 'Adam', en: 'Adam' }
+short:
+  ru: 'Оптимизатор с отдельным размером шага для каждого параметра.'
+  en: 'An optimiser with a separate step size for every parameter.'
+long:
+  ru: 'Хранит скользящие средние градиента и его квадрата. Стандарт для трансформеров; позже мы заменим его на AdamW.'
+  en: 'Keeps moving averages of the gradient and its square. The standard for transformers; later we replace it with AdamW.'
+related: ['gradient-descent']
+stages: ['02-bigram']

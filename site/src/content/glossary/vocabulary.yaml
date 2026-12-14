@@ -1,0 +1,9 @@
+term: { ru: 'Словарь', en: 'Vocabulary' }
+short:
+  ru: 'Набор всех токенов, которые знает модель.'
+  en: 'The set of all tokens the model knows.'
+long:
+  ru: 'Размер словаря V задаёт размер входного и выходного слоя: на каждом шаге модель выдаёт V чисел, по одному на каждый возможный следующий токен. В нашем символьном словаре 161 токен.'
+  en: 'The vocabulary size V sets the size of the input and output layers: at every step the model emits V numbers, one for each possible next token. Our character vocabulary has 161 tokens.'
+related: ['token', 'tokenizer', 'unk']
+stages: ['01-tokenizer']

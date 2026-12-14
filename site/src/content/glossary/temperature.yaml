@@ -1,0 +1,9 @@
+term: { ru: 'Температура', en: 'Temperature' }
+short:
+  ru: 'Делает выбор следующего токена смелее или осторожнее.'
+  en: 'Makes next-token choice bolder or more careful.'
+long:
+  ru: 'softmax(logits / T). При T<1 распределение острее и модель консервативнее, при T>1 плоское и случайное, T→0 это argmax.'
+  en: 'softmax(logits / T). At T<1 the distribution is sharper and the model more conservative, at T>1 flatter and more random, T→0 is argmax.'
+related: ['softmax', 'top-k']
+stages: ['02-bigram']

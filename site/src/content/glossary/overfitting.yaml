@@ -1,0 +1,9 @@
+term: { ru: 'Переобучение', en: 'Overfitting' }
+short:
+  ru: 'Модель запоминает обучающий текст вместо языка.'
+  en: 'The model memorises the training text instead of the language.'
+long:
+  ru: 'Признак: train loss заметно ниже val loss. У маленьких моделей на большом корпусе его почти нет.'
+  en: 'Sign: train loss is noticeably lower than val loss. Small models on a large corpus hardly show it.'
+related: ['train-val-split']
+stages: ['02-bigram']

@@ -1,0 +1,17 @@
+step: '5'
+order: 5
+docs: docs/05-gpt.md
+metrics:
+  - { label: { ru: Параметров, en: Parameters }, baseline: '36 992', value: '124 961' }
+  - {
+      label: { ru: Val loss, en: Val loss },
+      baseline: '2.50',
+      value: '2.01',
+      note: { ru: база — одна голова, en: baseline is one head },
+    }
+  - { label: { ru: Время шага, en: Step time }, baseline: '~140 ms', value: '~580 ms' }
+samples:
+  - prompt: 'Князь '
+    temperature: 0.5
+    caption: { ru: 'GPT из 2 блоков, затравка', en: '2-block GPT, prompt' }
+    text: 'она возможение не брова и домаги седа не подоровал поможной в коровичал не хотела и едольство портеровской меребнного слайдительнеей ваматичение должатила она и голова...'
