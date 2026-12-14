@@ -30,6 +30,7 @@ npm run generate       # text from the best checkpoint: `-- "prompt" [temperatur
 npm run bench-inference  # generation with vs without KV cache (~1 min)
 npm run quantize       # int8/int4 copies of the best checkpoint, loss and size (~6 min)
 npm run evaluate       # val loss per corpus source on fixed batches: `-- checkpoint-dir ...` (~1 min each)
+npm run finetune       # continue the best GPT on literature: `-- steps=N lr=X from=dir source=all` (~6 min)
 npm run profile-training # where a training step's time goes (~1 min)
 npm run check-backend  # tfjs WASM sanity check
 ```
