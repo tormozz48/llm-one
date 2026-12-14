@@ -15,7 +15,8 @@ import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 
-// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- kv=N] [-- ctx=N batch=N] [-- --resume]
+// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- kv=N] [-- ctx=N batch=N]
+//   [-- steps=N lr=X minlr=X warmup=N] [-- --resume]
 const args = process.argv.slice(2);
 const resume = args.includes('--resume');
 const { backend: wanted, workers: workersPerBackend, ...defaults } = config.gpt;
@@ -30,6 +31,13 @@ const settings = {
   contextSize: context,
   blockSize: context,
   batchSize: numberArg('batch') ?? defaults.batchSize,
+  // Step 21: the schedule for tuning runs.
+  steps: numberArg('steps') ?? defaults.steps,
+  learningRate: {
+    max: numberArg('lr') ?? defaults.learningRate.max,
+    min: numberArg('minlr') ?? defaults.learningRate.min,
+    warmupSteps: numberArg('warmup') ?? defaults.learningRate.warmupSteps,
+  },
 };
 const tokenizerKind = pickArg(args, ['bpe', 'char'], settings.tokenizer);
 const positional = pickArg(args, ['rope', 'learned'], settings.positional);
