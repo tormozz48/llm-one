@@ -1,0 +1,9 @@
+term: { ru: 'Grouped-query attention', en: 'Grouped-query attention' }
+short:
+  ru: 'Головы запросов делятся на группы, у каждой группы одна пара k/v.'
+  en: 'Query heads are split into groups and each group shares one k/v pair.'
+long:
+  ru: 'Уменьшает KV cache в число голов на группу раз. У Llama 2 70B 8 k/v-голов вместо 64: кэш 1.3 ГБ вместо 10.7. Крайний случай, одна пара на все головы, называется multi-query attention (MQA).'
+  en: 'Shrinks the KV cache by the number of heads per group. Llama 2 70B uses 8 k/v heads instead of 64: a 1.3 GB cache instead of 10.7. The extreme case, one pair for all heads, is called multi-query attention (MQA).'
+related: ['kv-cache', 'multi-head']
+stages: ['11-gqa']

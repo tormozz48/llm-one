@@ -1,0 +1,26 @@
+step: '12'
+order: 12
+docs: docs/12-quantization.md
+metrics:
+  - {
+      label: { ru: 'int8, группы по 32: размер', en: 'int8, groups of 32: size' },
+      baseline: '9931 KB',
+      value: '2807 KB',
+      note: { ru: потеря loss 0.0000, en: loss change 0.0000 },
+    }
+  - {
+      label: { ru: 'int4, группы по 32: размер', en: 'int4, groups of 32: size' },
+      baseline: '9931 KB',
+      value: '1568 KB',
+      note: { ru: потеря loss +0.0117, en: loss change +0.0117 },
+    }
+  - {
+      label: { ru: 'int4 без групп: потеря loss', en: 'int4 without groups: loss change' },
+      value: '+0.1643',
+    }
+  - {
+      label: { ru: Скорость генерации, en: Generation speed },
+      baseline: '3.4 ms/token',
+      value: '3.4 ms/token',
+    }
+samples: []
