@@ -1,5 +1,7 @@
 step: '8'
 order: 8
+icon: puzzle
+phase: data
 docs: docs/08-bpe.md
 title: { ru: 'Свой BPE-токенизатор', en: 'Our own BPE tokenizer' }
 summary:

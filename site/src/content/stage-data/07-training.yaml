@@ -1,5 +1,7 @@
 step: '7'
 order: 7
+icon: chart
+phase: training
 docs: docs/07-training.md
 title:
   {

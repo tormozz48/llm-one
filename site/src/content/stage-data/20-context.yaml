@@ -1,5 +1,7 @@
 step: '20'
 order: 20
+icon: window
+phase: data
 docs: docs/20-context.md
 title: { ru: 'Контекст 256 вместо 128', en: 'Context 256 instead of 128' }
 summary:

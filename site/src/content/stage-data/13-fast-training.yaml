@@ -1,5 +1,7 @@
 step: '13'
 order: 13
+icon: rocket
+phase: training
 docs: docs/13-fast-training.md
 title: { ru: 'Быстрое обучение: профилирование', en: 'Fast training: profiling' }
 summary:

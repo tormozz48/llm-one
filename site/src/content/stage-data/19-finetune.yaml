@@ -1,5 +1,7 @@
 step: '19'
 order: 19
+icon: sliders
+phase: training
 docs: docs/19-finetune.md
 title: { ru: 'Дообучение на литературе', en: 'Fine-tuning on literature' }
 summary:

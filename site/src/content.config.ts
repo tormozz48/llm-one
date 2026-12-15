@@ -10,6 +10,8 @@ const stageData = defineCollection({
   schema: z.object({
     step: z.string(), // "23", "5.1"
     order: z.number(),
+    icon: z.string(), // key from components/StageIcon.astro
+    phase: z.enum(['foundations', 'architecture', 'data', 'training', 'inference']),
     docs: z.string(), // docs/NN-*.md in the repo: Russian text; English is docs/en/NN-*.md
     title: localized,
     summary: localized,

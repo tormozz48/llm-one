@@ -1,5 +1,7 @@
 step: '22'
 order: 22
+icon: cube
+phase: architecture
 docs: docs/22-shape.md
 title:
   { ru: 'Форма сети при том же числе параметров', en: 'Network shape at the same parameter count' }

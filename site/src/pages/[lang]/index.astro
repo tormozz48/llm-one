@@ -1,6 +1,7 @@
 ---
 import { LANGS, t, type Lang } from '../../i18n';
 import Base from '../../layouts/Base.astro';
+import StageMap from '../../components/StageMap.astro';
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
 }
@@ -11,4 +12,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <h1>{t(lang, 'siteTitle')}</h1>
   <p>{t(lang, 'tagline')}</p>
   <p><a href={`${base}/${lang}/stages/`}>{t(lang, 'stages')} →</a> · <a href={`${base}/${lang}/glossary/`}>{t(lang, 'glossary')} →</a></p>
+  <StageMap lang={lang} />
 </Base>
