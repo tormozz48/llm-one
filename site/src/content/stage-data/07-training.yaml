@@ -1,6 +1,7 @@
 step: '7'
 order: 7
 docs: docs/07-training.md
+chart: { series: classics, value: 1.453 }
 metrics:
   - { label: { ru: 'Лучший val loss', en: 'Best val loss' }, baseline: '1.534', value: '1.453' }
   - {

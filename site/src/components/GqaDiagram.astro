@@ -1,0 +1,45 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const heads = 6;
+const cap = {
+  ru: 'Слева обычное multi-head attention: у каждой из 6 голов запросов своя пара k/v. Справа GQA с двумя группами: три головы делят одну пару k/v, и кэш втрое меньше.',
+  en: 'Left: ordinary multi-head attention, each of the 6 query heads has its own k/v pair. Right: GQA with two groups, three heads share one k/v pair, so the cache is three times smaller.',
+}[lang];
+const qx = (i: number, off: number) => off + 20 + i * 44;
+const kvMha = Array.from({ length: heads }, (_, i) => ({ x: qx(i, 0), from: [i] }));
+const kvGqa = [0, 1].map((g) => ({ x: qx(g * 3 + 1, 330), from: [g * 3, g * 3 + 1, g * 3 + 2] }));
+const panels = [
+  { off: 0, kv: kvMha, title: 'MHA' },
+  { off: 330, kv: kvGqa, title: 'GQA' },
+];
+---
+<figure class="diagram">
+  <svg viewBox="0 0 600 190" role="img" aria-label={cap}>
+    {panels.map((p) => (
+      <g>
+        <text x={p.off + 20 + (heads * 44 - 44) / 2} y="16" text-anchor="middle" class="title">{p.title}</text>
+        {p.kv.map((kv) => kv.from.map((q) => (
+          <line x1={qx(q, p.off)} y1="62" x2={kv.x} y2="118" class="link" />
+        )))}
+        {Array.from({ length: heads }, (_, i) => (
+          <circle cx={qx(i, p.off)} cy="50" r="12" class="q" />
+        ))}
+        {p.kv.map((kv) => (
+          <rect x={kv.x - 13} y="118" width="26" height="26" rx="5" class="kv" />
+        ))}
+        <text x={p.off + 20 + (heads * 44 - 44) / 2} y="170" text-anchor="middle" class="note">q × {heads}, k/v × {p.kv.length}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption class="muted">{cap}</figcaption>
+</figure>
+<style>
+  .diagram svg { width: 100%; height: auto; color: var(--fg); }
+  .q { fill: #3b5bdb55; stroke: #3b5bdb; stroke-width: 1.5; }
+  .kv { fill: #e8590c55; stroke: #e8590c; stroke-width: 1.5; }
+  .link { stroke: currentColor; stroke-opacity: 0.35; stroke-width: 1.5; }
+  .title { font-size: 14px; font-weight: 700; fill: currentColor; }
+  .note { font-size: 12px; fill: var(--muted); }
+</style>

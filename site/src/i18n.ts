@@ -19,6 +19,7 @@ const ui = {
   related: { ru: 'См. также', en: 'See also' },
   usedIn: { ru: 'Этапы', en: 'Stages' },
   step: { ru: 'Этап', en: 'Stage' },
+  progress: { ru: 'Путь loss', en: 'Loss journey' },
 } satisfies Record<string, Localized>;
 
 export type UiKey = keyof typeof ui;

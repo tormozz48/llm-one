@@ -23,6 +23,7 @@ const stageData = defineCollection({
     step: z.string(), // "23", "5.1"
     order: z.number(),
     docs: z.string().optional(), // docs/NN-*.md in the repo
+    chart: z.object({ series: z.enum(['classics', 'mixed']), value: z.number() }).optional(), // point on the loss chart: val loss per character
     metrics: z
       .array(
         z.object({
@@ -53,6 +54,9 @@ const glossary = defineCollection({
     term: localized,
     short: localized,
     long: localized,
+    aliases: z
+      .object({ ru: z.array(z.string()).default([]), en: z.array(z.string()).default([]) })
+      .optional(),
     related: z.array(z.string()).default([]),
     stages: z.array(z.string()).default([]),
   }),

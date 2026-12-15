@@ -1,6 +1,7 @@
 step: '5'
 order: 5
 docs: docs/05-gpt.md
+chart: { series: classics, value: 2.01 }
 metrics:
   - { label: { ru: Параметров, en: Parameters }, baseline: '36 992', value: '124 961' }
   - {

@@ -5,6 +5,8 @@ summary: 'The first model: logits, softmax, cross-entropy, a training loop and g
 status: needs-review
 ---
 
+import SoftmaxDemo from '../../../components/SoftmaxDemo.astro';
+
 ## Why
 
 A bigram looks only at the current character and predicts the next one. The text will be incoherent, but it shows every mechanism that carries over to GPT unchanged.
@@ -28,3 +30,5 @@ repeat:
 Generation is autoregressive: pick a token, append it to the context, repeat. Temperature (sharpness of the distribution) and top-k (cutting the tail) control the choice.
 
 The model implements the `LanguageModel` interface, so the training loop and generation keep working with any model afterwards.
+
+<SoftmaxDemo lang="en" />

@@ -1,6 +1,7 @@
 step: '14'
 order: 14
 docs: docs/14-corpus.md
+chart: { series: mixed, value: 1.311 }
 metrics:
   - {
       label: { ru: Символов в корпусе, en: Characters in the corpus },

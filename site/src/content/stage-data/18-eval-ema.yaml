@@ -1,6 +1,7 @@
 step: '18'
 order: 18
 docs: docs/18-eval-ema.md
+chart: { series: mixed, value: 1.3184 }
 metrics:
   - {
       label:

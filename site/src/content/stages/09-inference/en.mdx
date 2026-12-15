@@ -5,6 +5,8 @@ summary: 'Generation up to 15× faster and token choice without junk from the lo
 status: needs-review
 ---
 
+import KvCacheCalc from '../../../components/KvCacheCalc.astro';
+
 ## Why
 
 To produce token number 100 the model reprocesses all 99 previous ones although everything was already computed. The work for the whole text grows quadratically. And greedy choice of the most likely token quickly loops: "что я не могу сказать, что я не могу сказать…".
@@ -20,3 +22,5 @@ To produce token number 100 the model reprocesses all 99 previous ones although 
 The new token sits at position `cache length`, so an `offset` appeared: RoPE rotates by `(offset + t)·θ` and the mask is shifted (query `i` sees keys `j ≤ offset + i`). A test compares logits with and without the cache (difference < 1e-5). When the cache is full (128 tokens) it is rebuilt from the last half of the text.
 
 Result on the M1: at 256 tokens the time per token goes **44.4 ms → 2.9 ms (15×)**, and with the cache it is nearly constant. The price is memory: ~800 KB for us, while Llama-2 70B needs gigabytes per request. This is why grouped-query attention and cache quantization appeared. For top-p 0.95 the nucleus holds from 1 to 446 tokens, median 48. Defaults are temperature 0.8 and p 0.95.
+
+<KvCacheCalc lang="en" />

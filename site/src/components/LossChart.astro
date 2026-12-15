@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = (await getCollection('stageData')).filter((d) => d.data.chart).toSorted((a, b) => a.data.order - b.data.order);
+const W = 760, H = 340, L = 52, R = 20, T = 20, B = 56;
+const yMin = 1.0, yMax = 2.8;
+const x = (i: number) => L + (i * (W - L - R)) / Math.max(1, all.length - 1);
+const y = (v: number) => T + ((yMax - v) / (yMax - yMin)) * (H - T - B);
+const pts = all.map((d, i) => ({ i, d, v: d.data.chart!.value, s: d.data.chart!.series }));
+const line = (s: string) => pts.filter((p) => p.s === s).map((p) => `${x(p.i)},${y(p.v)}`).join(' ');
+const ticks = [1.0, 1.4, 1.8, 2.2, 2.6];
+const names = {
+  classics: { ru: 'Val на классике (до шага 14)', en: 'Val on classics (until stage 14)' },
+  mixed: { ru: 'Val на литературе + Википедии (с шага 14)', en: 'Val on literature + Wikipedia (from stage 14)' },
+};
+---
+<figure class="chart">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t(lang, 'progress')}>
+    {ticks.map((v) => (
+      <g>
+        <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="grid" />
+        <text x={L - 8} y={y(v) + 4} text-anchor="end" class="axis">{v.toFixed(1)}</text>
+      </g>
+    ))}
+    <polyline points={line('classics')} class="line a" />
+    <polyline points={line('mixed')} class="line b" />
+    {pts.map((p) => (
+      <g>
+        <circle cx={x(p.i)} cy={y(p.v)} r="4.5" class={`dot ${p.s === 'classics' ? 'a' : 'b'}`} />
+        <text x={x(p.i)} y={y(p.v) - 10} text-anchor="middle" class="val">{p.v.toFixed(2)}</text>
+        <a href={`${base}/${lang}/stages/${p.d.id}/`}>
+          <text x={x(p.i)} y={H - B + 20} text-anchor="middle" class="axis link">{p.d.data.step}</text>
+        </a>
+      </g>
+    ))}
+  </svg>
+  <figcaption class="muted">
+    <span class="key a"></span>{names.classics[lang]} · <span class="key b"></span>{names.mixed[lang]}
+  </figcaption>
+</figure>
+<style>
+  .chart svg { width: 100%; height: auto; }
+  .grid { stroke: #8884; }
+  .axis { font-size: 12px; fill: var(--muted); }
+  .axis.link { fill: var(--accent); font-weight: 600; }
+  .val { font-size: 11px; fill: var(--fg); }
+  .line { fill: none; stroke-width: 2.5; }
+  .line.a, .dot.a, .key.a { stroke: #3b5bdb; fill: #3b5bdb; }
+  .line.b, .dot.b, .key.b { stroke: #e8590c; fill: #e8590c; }
+  .line { fill: none; }
+  .key { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 0.3em; }
+</style>

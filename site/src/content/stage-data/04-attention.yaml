@@ -1,6 +1,7 @@
 step: '4'
 order: 4
 docs: docs/04-attention.md
+chart: { series: classics, value: 2.5 }
 metrics:
   - { label: { ru: Параметров, en: Parameters }, value: '36 992' }
   - {

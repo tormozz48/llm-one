@@ -1,0 +1,61 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { title: 'Попробуйте: матрица внимания', hint: 'Строка — токен, который смотрит, столбец — на кого. Включите и выключите маску и деление на √H и посмотрите, что меняется.', mask: 'Каузальная маска (нельзя смотреть вперёд)', scale: 'Делить scores на √H' },
+  en: { title: 'Try it: the attention matrix', hint: 'A row is the looking token, a column is who it looks at. Toggle the mask and the division by √H and see what changes.', mask: 'Causal mask (no looking ahead)', scale: 'Divide scores by √H' },
+}[lang];
+const tokens = ['Мой', ' дя', 'дя', ' самых', ' че', 'ст', 'ных', ' правил'];
+const n = tokens.length;
+const raw = tokens.map((_, i) => tokens.map((__, j) => {
+  const near = Math.exp(-Math.abs(i - j) / 1.6);
+  const noise = Math.sin(i * 7.1 + j * 3.3) * 0.35;
+  return 1.8 * near + noise + (i === j ? 0.6 : 0);
+}));
+---
+<div class="demo attn" data-tokens={JSON.stringify(tokens)} data-raw={JSON.stringify(raw)}>
+  <h4>{L.title}</h4>
+  <p class="muted">{L.hint}</p>
+  <label class="chk"><input type="checkbox" checked data-in="mask" /> {L.mask}</label>
+  <label class="chk"><input type="checkbox" checked data-in="scale" /> {L.scale}</label>
+  <div class="matrix" data-matrix></div>
+</div>
+<style is:global>
+  .demo .chk { display: flex; gap: 0.5rem; grid-template-columns: none; }
+  .demo .matrix { margin-top: 0.6rem; overflow-x: auto; }
+  .demo .matrix table { width: auto; border-collapse: separate; border-spacing: 2px; }
+  .demo .matrix th { font-weight: 500; font-size: 0.8rem; border: none; padding: 0.1rem 0.3rem; white-space: pre; }
+  .demo .matrix td { border: none; width: 2.6rem; height: 1.9rem; text-align: center; font-size: 0.75rem; border-radius: 4px; padding: 0; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.demo.attn').forEach((root) => {
+    const tokens: string[] = JSON.parse(root.dataset.tokens!);
+    const raw: number[][] = JSON.parse(root.dataset.raw!);
+    const mask = root.querySelector<HTMLInputElement>('[data-in=mask]')!;
+    const scale = root.querySelector<HTMLInputElement>('[data-in=scale]')!;
+    const host = root.querySelector<HTMLElement>('[data-matrix]')!;
+    const H = 64;
+    const render = () => {
+      const factor = scale.checked ? 1 : Math.sqrt(H);
+      let html = '<table><thead><tr><th></th>' + tokens.map((t) => `<th>${t.replace(' ', '␣')}</th>`).join('') + '</tr></thead><tbody>';
+      raw.forEach((row, i) => {
+        const z = row.map((v, j) => (mask.checked && j > i ? -Infinity : v * factor));
+        const m = Math.max(...z);
+        const e = z.map((v) => Math.exp(v - m));
+        const s = e.reduce((a, b) => a + b, 0);
+        html += `<tr><th>${tokens[i]!.replace(' ', '␣')}</th>` + e
+          .map((v) => {
+            const w = v / s;
+            const dark = w > 0.45;
+            return `<td style="background: rgba(59,91,219,${(w * 0.9).toFixed(2)}); color: ${dark ? '#fff' : 'inherit'}">${w < 0.005 ? '' : w.toFixed(2)}</td>`;
+          })
+          .join('') + '</tr>';
+      });
+      host.innerHTML = html + '</tbody></table>';
+    };
+    mask.addEventListener('input', render);
+    scale.addEventListener('input', render);
+    render();
+  });
+</script>

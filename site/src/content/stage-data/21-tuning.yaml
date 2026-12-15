@@ -1,6 +1,7 @@
 step: '21'
 order: 21
 docs: docs/21-tuning.md
+chart: { series: mixed, value: 1.3104 }
 metrics:
   - {
       label: { ru: 'Общий loss, LR 2e-3 → 4e-3', en: 'Overall loss, LR 2e-3 → 4e-3' },

@@ -1,0 +1,51 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const cap = {
+  ru: 'Блок трансформера (pre-norm): каждая ветка берёт копию потока x, обрабатывает её и прибавляет результат обратно.',
+  en: 'A transformer block (pre-norm): each branch takes a copy of the stream x, processes it and adds the result back.',
+}[lang];
+---
+<figure class="diagram">
+  <svg viewBox="0 0 380 480" role="img" aria-label={cap}>
+    <defs>
+      <marker id="tb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" /></marker>
+    </defs>
+    <g stroke="currentColor" fill="none" stroke-width="2">
+      <path d="M60 456 V312" />
+      <path d="M60 286 V142" />
+      <path d="M60 116 V26" marker-end="url(#tb-arrow)" />
+      <path d="M60 440 H230 V422" marker-end="url(#tb-arrow)" />
+      <path d="M230 390 V374" marker-end="url(#tb-arrow)" />
+      <path d="M230 330 V300 H76" marker-end="url(#tb-arrow)" />
+      <path d="M60 270 H230 V252" marker-end="url(#tb-arrow)" />
+      <path d="M230 220 V204" marker-end="url(#tb-arrow)" />
+      <path d="M230 160 V130 H76" marker-end="url(#tb-arrow)" />
+    </g>
+    <g class="box">
+      <rect x="150" y="392" width="160" height="30" rx="8" /><text x="230" y="412" text-anchor="middle">LayerNorm</text>
+      <rect x="150" y="332" width="160" height="42" rx="8" class="attn" /><text x="230" y="358" text-anchor="middle">Multi-head attention</text>
+      <rect x="150" y="222" width="160" height="30" rx="8" /><text x="230" y="242" text-anchor="middle">LayerNorm</text>
+      <rect x="150" y="162" width="160" height="42" rx="8" class="ffn" /><text x="230" y="188" text-anchor="middle">Feed-forward (MLP)</text>
+    </g>
+    <g class="plus">
+      <circle cx="60" cy="299" r="13" /><text x="60" y="305" text-anchor="middle">+</text>
+      <circle cx="60" cy="129" r="13" /><text x="60" y="135" text-anchor="middle">+</text>
+    </g>
+    <text x="60" y="474" text-anchor="middle" class="io">x</text>
+    <text x="60" y="16" text-anchor="middle" class="io">x′</text>
+    <text x="330" y="360" class="io note">× N</text>
+  </svg>
+  <figcaption class="muted">{cap}</figcaption>
+</figure>
+<style>
+  .diagram svg { max-width: 380px; width: 100%; height: auto; color: var(--fg); }
+  .box rect { fill: #8881; stroke: currentColor; stroke-width: 1.5; }
+  .box text, .io { fill: currentColor; font-size: 14px; }
+  .box .attn { fill: #3b5bdb33; }
+  .box .ffn { fill: #e8590c33; }
+  .plus circle { fill: var(--bg); stroke: currentColor; stroke-width: 2; }
+  .plus text { fill: currentColor; font-size: 18px; }
+  .note { fill: var(--muted); }
+</style>
