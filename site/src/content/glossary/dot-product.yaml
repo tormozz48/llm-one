@@ -7,7 +7,7 @@ long:
   ru: 'В attention чем больше q·k, тем больше внимания получает позиция. Выходные логиты в weight tying тоже скалярные произведения скрытого состояния с эмбеддингами токенов.'
   en: 'In attention the larger q·k, the more attention a position receives. The output logits under weight tying are also dot products of the hidden state with token embeddings.'
 related: ['qkv', 'weight-tying']
-stages: [04-attention, 06-rope]
+stages: [04-attention, 06-rope, 10-llama]
 explain:
   ru: "Скалярное произведение — быстрый способ узнать, насколько два списка чисел «смотрят в одну сторону». Числа перемножают попарно и складывают. Если большие числа стоят на одних и тех же местах, результат большой, если нет — маленький или отрицательный.\n\nВ модели им меряют «насколько похоже»: насколько вопрос слова подходит к ответу другого слова. Чем выше результат, тем больше внимания одно слово уделит другому."
   en: "The dot product is a quick way to find out how much two lists of numbers \"point in the same direction\". The numbers are multiplied pair by pair and summed. If big numbers sit in the same places the result is large, otherwise it is small or negative.\n\nThe model uses it to measure \"how similar\": how well one word's question fits another word's answer. The higher the result, the more attention one word pays to the other."

@@ -7,7 +7,7 @@ long:
   ru: 'Произвольные вещественные числа: чем больше, тем вероятнее токен. Из них softmax делает вероятности.'
   en: 'Arbitrary real numbers: the larger, the likelier the token. Softmax turns them into probabilities.'
 related: ['softmax', 'cross-entropy']
-stages: [02-bigram, 03-autograd, 09-inference, 10-llama, 21-tuning]
+stages: [02-bigram, 03-autograd, 04-attention, 09-inference, 10-llama, 12-quantization, 21-tuning]
 diagram: softmax-demo
 explain:
   ru: "Когда модель решает, какой токен поставить следующим, она сначала выдаёт оценку для каждого возможного токена: чем выше число, тем больше он подходит. Эти «сырые оценки» и называют логитами. Они могут быть любыми числами, в том числе отрицательными, и пока это ещё не вероятности.\n\nЧтобы выбрать токен, оценки нужно превратить в проценты, и этим занимается функция softmax."

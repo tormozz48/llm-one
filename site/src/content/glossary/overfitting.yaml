@@ -7,5 +7,5 @@ long:
   ru: 'Признак: train loss заметно ниже val loss. У маленьких моделей на большом корпусе его почти нет.'
   en: 'Sign: train loss is noticeably lower than val loss. Small models on a large corpus hardly show it.'
 related: ['train-val-split']
-stages: [01-tokenizer, 02-bigram, 08-bpe]
+stages: [01-tokenizer, 02-bigram, 05-gpt, 07-training, 08-bpe]
 diagram: overfitting

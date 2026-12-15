@@ -8,7 +8,7 @@ so code stays simple and every step is explained.
 
 - `docs/PLAN.md`: step plan, status of each step, agreed decisions. Read first.
 - `docs/CHANGELOG.md`: what was done, newest first. Read to resume work.
-- `docs/NN-*.md`: per-step explanations (in Russian); the site renders them, so they are the source of truth for stage text.
+- `docs/NN-*.md`: per-step explanations in Russian, `docs/en/NN-*.md`: the same in English; the site renders them, so they are the source of truth for stage text. Keep both in sync.
 - `site/`: bilingual Astro site for GitHub Pages; content rules in `site/README.md`.
 - `.claude/skills/`: detailed how-tos. `implement-step` (workflow for a plan step),
   `tfjs-wasm` (tensor library gotchas).
@@ -48,4 +48,4 @@ npm run check-backend  # tfjs WASM sanity check
   `cli → application → domain`; `infrastructure` implements `domain` interfaces (`ports.ts`).
   `domain` has no I/O and no tfjs.
 - Talk to the user and write docs in Russian; code, comments and commits in English.
-- After each step: update `docs/PLAN.md` status and add a `docs/CHANGELOG.md` entry in the same PR; for the site add `site/src/content/stage-data/<slug>.yaml` and `en.mdx` (see `site/README.md`).
+- After each step: update `docs/PLAN.md` status and add a `docs/CHANGELOG.md` entry in the same PR; for the site add `site/src/content/stage-data/<slug>.yaml` and the English `docs/en/NN-*.md` (see `site/README.md`).

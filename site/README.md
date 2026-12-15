@@ -10,17 +10,15 @@ npm run build    # validates all content against the schemas in src/content.conf
 
 ## Where content lives
 
-- **Russian text of a stage: `docs/NN-*.md` in the repo root. This is the single source of truth**:
-  the site renders it as is (its H1 is dropped, links between docs become links between stages).
-  Edit the text there, not in `site/`.
+- **Text of a stage: `docs/NN-*.md` (Russian) and `docs/en/NN-*.md` (English) in the repo root. This is the
+  single source of truth**: the site renders them as is (the H1 is dropped, links between docs become
+  links between stages). Edit the text there, not in `site/`.
 - `src/content/stage-data/<slug>.yaml`: everything else about a stage: `step`, `order`, `docs`
-  (path of the source doc), `title` and `summary` (ru/en), `components` (interactive blocks shown
+  (path of the Russian doc; English is derived as `docs/en/...`), `title` and `summary` (ru/en), `components` (interactive blocks shown
   under the text, registered in `StageExtras.astro`), `metrics`, `samples`. Numbers live only here.
-- `src/content/stages/<slug>/en.mdx`: English text (short summary until a full translation exists).
-  `status`: `draft`, `needs-review`, `done`.
 - `src/content/glossary/<id>.yaml`: a term with `term`, `short`, `long` in both languages,
   `related` (term ids) and `stages` (stage slugs).
 - `src/i18n.ts`: UI strings. `src/components/`: shared components.
 
-To add a stage: write `docs/NN-name.md`, then copy `23-long-run` (yaml plus `en.mdx`) and point `docs`
-at the new file. `<slug>` of the yaml and the `en.mdx` folder must match. A missing field fails the build.
+To add a stage: write `docs/NN-name.md` and `docs/en/NN-name.md`, then copy `stage-data/23-long-run.yaml`
+and point `docs` at the new file. A missing field or doc file fails the build.
