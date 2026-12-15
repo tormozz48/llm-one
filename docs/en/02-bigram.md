@@ -116,7 +116,7 @@ row `a` of `W` is `[0, 0, 0]`:
 | step `W ← W − lr·grad` (lr = 1)          | row `a` becomes `[−0.33, 0.67, −0.33]` |
 
 The logit of the correct `b` went up, the others went down. Recomputing softmax, `b`
-now has probability 0.58 and the loss is 0.54. Over many steps across the whole text,
+now has probability 0.58 and the loss is 0.55. Over many steps across the whole text,
 each row adapts to what actually follows its token.
 
 ### Where training ends up
