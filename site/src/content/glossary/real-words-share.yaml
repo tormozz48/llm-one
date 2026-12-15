@@ -1,0 +1,9 @@
+term: { ru: 'Доля настоящих слов', en: 'Share of real words' }
+short:
+  ru: 'Доля слов сгенерированного текста, встречающихся в корпусе минимум 3 раза.'
+  en: 'The share of words in generated text that occur in the corpus at least 3 times.'
+long:
+  ru: '8 текстов по 200 токенов, T 0.8, top-p 0.95. База: 84.6%, после шага 23: 96.7%, у модели 12.2 млн: 97.6%. По этой мере модели упираются в потолок; различие дальше видно в самом тексте.'
+  en: '8 texts of 200 tokens, T 0.8, top-p 0.95. Baseline 84.6%, after stage 23 96.7%, the 12.2M model 97.6%. By this measure models hit a ceiling; further differences show in the text itself.'
+related: ['loss', 'sampling']
+stages: ['23-long-run', '15-bigger']

@@ -1,0 +1,45 @@
+// Referential integrity of site content: glossary links, stage slugs, language pairs.
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = new URL('../src/content/', import.meta.url).pathname;
+const ids = (dir) =>
+  readdirSync(join(root, dir))
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => f.slice(0, -5));
+const list = (text, key) => {
+  const m = text.match(new RegExp(`^${key}: \\[(.*)\\]\\s*$`, 'm'));
+  return m
+    ? m[1]
+        .split(',')
+        .map((s) => s.trim().replace(/^["']|["']$/g, ''))
+        .filter(Boolean)
+    : [];
+};
+
+const errors = [];
+const terms = new Set(ids('glossary'));
+const stages = new Set(ids('stage-data'));
+
+for (const id of terms) {
+  const text = readFileSync(join(root, 'glossary', `${id}.yaml`), 'utf8');
+  for (const r of list(text, 'related'))
+    if (!terms.has(r)) errors.push(`glossary/${id}: unknown related term "${r}"`);
+  for (const s of list(text, 'stages'))
+    if (!stages.has(s)) errors.push(`glossary/${id}: unknown stage "${s}"`);
+}
+for (const id of stages) {
+  for (const lang of ['ru', 'en']) {
+    if (!existsSync(join(root, 'stages', id, `${lang}.mdx`)))
+      errors.push(`stages/${id}: missing ${lang}.mdx`);
+  }
+}
+for (const dir of readdirSync(join(root, 'stages'))) {
+  if (!stages.has(dir)) errors.push(`stages/${dir}: no stage-data/${dir}.yaml`);
+}
+
+if (errors.length > 0) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log(`content ok: ${stages.size} stages, ${terms.size} glossary terms`);

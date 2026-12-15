@@ -1,0 +1,9 @@
+term: { ru: 'Prefill и инкрементальный шаг', en: 'Prefill and incremental step' }
+short:
+  ru: 'Сначала подсказка обрабатывается целиком, затем по одному токену.'
+  en: 'First the prompt is processed whole, then one token at a time.'
+long:
+  ru: 'Prefill заполняет KV-кэш подсказкой; дальше каждый токен считает q, k, v только для себя. Позиция нового токена равна длине кэша, поэтому появился offset для RoPE и маски.'
+  en: 'Prefill fills the KV cache with the prompt; after that each token computes q, k, v only for itself. The new token sits at the cache length, hence the offset for RoPE and the mask.'
+related: ['kv-cache', 'rope']
+stages: ['09-inference']

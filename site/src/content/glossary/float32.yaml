@@ -1,0 +1,9 @@
+term: { ru: 'float32, int8, int4', en: 'float32, int8, int4' }
+short:
+  ru: 'Форматы числа: 32 бита, 8 бит и 4 бита.'
+  en: 'Number formats: 32 bits, 8 bits and 4 bits.'
+long:
+  ru: 'Вес в float32 занимает 4 байта, в int8 один, в int4 полбайта (с группами 5.1 бита на вес). tfjs умножает только float32, поэтому при загрузке веса распаковываются, и скорость не растёт.'
+  en: 'A weight in float32 takes 4 bytes, in int8 one, in int4 half a byte (5.1 bits per weight with groups). tfjs multiplies only float32, so weights are unpacked on load and speed does not improve.'
+related: ['quantization']
+stages: ['12-quantization']

@@ -1,0 +1,9 @@
+term: { ru: 'MLP (многослойный перцептрон)', en: 'MLP (multilayer perceptron)' }
+short:
+  ru: 'Слои нейронов подряд: взвешенная сумма и нелинейность.'
+  en: 'Layers of neurons in a row: a weighted sum and a nonlinearity.'
+long:
+  ru: 'Нейрон считает tanh(w·x + b). В шаге 3 мы собрали MLP из скалярных узлов своего autograd; в трансформере то же самое называется feed-forward и применяется к каждой позиции отдельно.'
+  en: 'A neuron computes tanh(w·x + b). In stage 3 we built an MLP from the scalar nodes of our own autograd; in the transformer the same thing is called feed-forward and is applied to each position separately.'
+related: ['ffn', 'activation']
+stages: ['03-autograd', '05-gpt']

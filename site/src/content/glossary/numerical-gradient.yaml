@@ -1,0 +1,9 @@
+term: { ru: 'Численная производная', en: 'Numerical derivative' }
+short:
+  ru: '(L(w+h) − L(w−h)) / 2h: проверка градиента без autograd.'
+  en: '(L(w+h) − L(w−h)) / 2h: a gradient check without autograd.'
+long:
+  ru: 'Требует два прогона модели на каждый параметр, поэтому для обучения не годится, но отлично проверяет autograd: наш, численный и tfjs совпали до шестого знака.'
+  en: 'Needs two model runs per parameter, so it is unusable for training but excellent for checking autograd: ours, the numeric one and tfjs agreed to six digits.'
+related: ['autograd', 'gradient']
+stages: ['03-autograd']

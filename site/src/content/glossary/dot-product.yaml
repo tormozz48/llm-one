@@ -1,0 +1,9 @@
+term: { ru: 'Скалярное произведение', en: 'Dot product' }
+short:
+  ru: 'Сумма попарных произведений координат: мера «похожести» векторов.'
+  en: 'The sum of pairwise products of coordinates: a measure of vector similarity.'
+long:
+  ru: 'В attention чем больше q·k, тем больше внимания получает позиция. Выходные логиты в weight tying тоже скалярные произведения скрытого состояния с эмбеддингами токенов.'
+  en: 'In attention the larger q·k, the more attention a position receives. The output logits under weight tying are also dot products of the hidden state with token embeddings.'
+related: ['qkv', 'weight-tying']
+stages: ['04-attention']

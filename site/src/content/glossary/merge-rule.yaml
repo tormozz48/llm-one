@@ -1,0 +1,9 @@
+term: { ru: 'Правило слияния', en: 'Merge rule' }
+short:
+  ru: 'Запись «пара A + B → новый токен», выученная BPE.'
+  en: 'A record "pair A + B → new token" learned by BPE.'
+long:
+  ru: 'Правила применяются при кодировании строго в порядке выучивания. 4000 правил дают словарь 4000: первые склеивают частые пробел+буква и слоги, последние — целые слова.'
+  en: 'Rules are applied during encoding strictly in the order they were learned. 4000 rules give a 4000 vocabulary: the first ones glue frequent space+letter pairs and syllables, the last ones whole words.'
+related: ['bpe', 'pretokenization']
+stages: ['08-bpe']

@@ -12,6 +12,9 @@ const byId = new Map(terms.map((x) => [x.id, x]));
 ---
 <Base lang={lang} title={t(lang, 'glossary')} altPath="glossary/">
   <h1>{t(lang, 'glossary')}</h1>
+  <p class="index">
+    {terms.map((x) => (<a href={`#${x.id}`}>{x.data.term[lang]}</a>))}
+  </p>
   {terms.map((x) => (
     <section id={x.id}>
       <h2>{x.data.term[lang]}</h2>
@@ -22,3 +25,7 @@ const byId = new Map(terms.map((x) => [x.id, x]));
     </section>
   ))}
 </Base>
+
+<style>
+  .index { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; font-size: 0.9rem; }
+</style>
