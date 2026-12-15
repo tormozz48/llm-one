@@ -78,14 +78,14 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
   .chip { border: 1.5px solid var(--c, #8888); background: transparent; color: var(--fg); border-radius: 999px; padding: 0.2rem 0.9rem; font: inherit; font-size: 0.9rem; cursor: pointer; }
   .chip.on { background: var(--c, #8884); font-weight: 700; }
-  .ph-foundations { --c: #3b5bdb; }
-  .ph-architecture { --c: #ae3ec9; }
-  .ph-data { --c: #0c8599; }
-  .ph-training { --c: #e8590c; }
-  .ph-inference { --c: #2f9e44; }
+  .ph-foundations { --c: var(--p1); }
+  .ph-architecture { --c: var(--p2); }
+  .ph-data { --c: var(--p3); }
+  .ph-training { --c: var(--p4); }
+  .ph-inference { --c: var(--p5); }
   .timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 1rem; }
-  .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: linear-gradient(#3b5bdb, #ae3ec9, #0c8599, #e8590c, #2f9e44); border-radius: 3px; }
-    .timeline::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: linear-gradient(#3b5bdb, #ae3ec9, #0c8599, #e8590c, #2f9e44); border-radius: 5px; clip-path: inset(0 -12px calc((1 - var(--p, 0)) * 100%) -12px); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)); }
+  .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: linear-gradient(var(--p1), var(--p2), var(--p3), var(--p4), var(--p5)); border-radius: 3px; }
+    .timeline::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: linear-gradient(var(--p1), var(--p2), var(--p3), var(--p4), var(--p5)); border-radius: 5px; clip-path: inset(0 -12px calc((1 - var(--p, 0)) * 100%) -12px); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)); }
   .timeline li.rv { opacity: 0; transform: translateY(24px); }
   .timeline li.rv.left { transform: translate(-24px, 24px); }
   .timeline li.rv.right { transform: translate(24px, 24px); }
@@ -101,10 +101,10 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
   .timeline li.left { justify-self: start; }
   .timeline li.right { justify-self: end; }
   .timeline li.dim { opacity: 0.25; }
-  .dot { position: absolute; top: 1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 4px var(--bg); }
+  .dot { position: absolute; top: 1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--c); color: var(--bg); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--bg); }
   .left .dot { right: -3rem; }
   .right .dot { left: -3rem; }
-  .card { display: flex; gap: 0.9rem; padding: 0.9rem 1rem; border: 1.5px solid #8884; border-left: 5px solid var(--c); border-radius: 12px; text-decoration: none; color: var(--fg); background: #8881; transition: transform 0.15s, box-shadow 0.15s; }
+  .card { display: flex; gap: 0.9rem; padding: 0.9rem 1rem; border: 1.5px solid var(--line); border-left: 5px solid var(--c); border-radius: 12px; text-decoration: none; color: var(--fg); background: var(--card); transition: transform 0.15s, box-shadow 0.15s; }
   .card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px #0003; border-color: var(--c); }
   .badge { flex: none; width: 3rem; height: 3rem; border-radius: 12px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); display: grid; place-items: center; }
   .body { display: grid; gap: 0.15rem; min-width: 0; }

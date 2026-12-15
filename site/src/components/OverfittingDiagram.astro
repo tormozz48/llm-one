@@ -13,13 +13,13 @@ const Y = (v: number) => 20 + (2.8 - v) * 45;
 ---
 <figure class="diagram">
   <svg viewBox="0 0 400 190" role="img" aria-label={L.cap}>
-    <polyline points={train.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke="#3b5bdb" stroke-width="2.5" />
-    <polyline points={val.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke="#e8590c" stroke-width="2.5" />
+    <polyline points={train.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke="var(--p1)" stroke-width="2.5" />
+    <polyline points={val.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke="var(--accent)" stroke-width="2.5" />
     <line x1="30" y1="170" x2="390" y2="170" stroke="currentColor" stroke-opacity="0.5" />
     <text x="390" y="185" text-anchor="end" class="ax">{L.x}</text>
     <text x="36" y="14" class="ax">{L.y}</text>
-    <text x="260" y="28" class="ax" fill="#e8590c">{L.val}</text>
-    <text x="260" y="140" class="ax" fill="#3b5bdb">{L.train}</text>
+    <text x="260" y="28" class="ax" fill="var(--accent)">{L.val}</text>
+    <text x="260" y="140" class="ax" fill="var(--p1)">{L.train}</text>
   </svg>
   <figcaption class="muted">{L.cap}</figcaption>
 </figure>

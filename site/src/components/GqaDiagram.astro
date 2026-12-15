@@ -37,8 +37,8 @@ const panels = [
 </figure>
 <style>
   .diagram svg { width: 100%; height: auto; color: var(--fg); }
-  .q { fill: #3b5bdb55; stroke: #3b5bdb; stroke-width: 1.5; }
-  .kv { fill: #e8590c55; stroke: #e8590c; stroke-width: 1.5; }
+  .q { fill: color-mix(in srgb, var(--p1) 33%, transparent); stroke: var(--p1); stroke-width: 1.5; }
+  .kv { fill: color-mix(in srgb, var(--accent) 33%, transparent); stroke: var(--accent); stroke-width: 1.5; }
   .link { stroke: currentColor; stroke-opacity: 0.35; stroke-width: 1.5; }
   .title { font-size: 14px; font-weight: 700; fill: currentColor; }
   .note { font-size: 12px; fill: var(--muted); }

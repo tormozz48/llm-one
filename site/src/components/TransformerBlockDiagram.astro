@@ -43,8 +43,8 @@ const cap = {
   .diagram svg { max-width: 380px; width: 100%; height: auto; color: var(--fg); }
   .box rect { fill: #8881; stroke: currentColor; stroke-width: 1.5; }
   .box text, .io { fill: currentColor; font-size: 14px; }
-  .box .attn { fill: #3b5bdb33; }
-  .box .ffn { fill: #e8590c33; }
+  .box .attn { fill: color-mix(in srgb, var(--p1) 20%, transparent); }
+  .box .ffn { fill: color-mix(in srgb, var(--accent) 20%, transparent); }
   .plus circle { fill: var(--bg); stroke: currentColor; stroke-width: 2; }
   .plus text { fill: currentColor; font-size: 18px; }
   .note { fill: var(--muted); }
