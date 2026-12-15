@@ -46,6 +46,22 @@ function adaptDocs(tree, base, lang) {
   tree.children = tree.children.filter(
     (n, i, all) => !(n.tagName === 'h1' && all.findIndex((x) => x.tagName === 'h1') === i),
   );
+  // The first-person story at the top of a stage doc is shown as a highlighted block.
+  const text = (n) => (n.children ?? []).map((c) => c.value ?? text(c)).join('');
+  const from = tree.children.findIndex(
+    (n) => n.tagName === 'h2' && /^(Как это было|How it went)$/.test(text(n).trim()),
+  );
+  if (from >= 0) {
+    let to = tree.children.findIndex((n, i) => i > from && n.tagName === 'h2');
+    if (to < 0) to = tree.children.length;
+    const inner = tree.children.slice(from, to);
+    tree.children.splice(from, to - from, {
+      type: 'element',
+      tagName: 'section',
+      properties: { className: ['story'] },
+      children: inner,
+    });
+  }
   const visit = (node) => {
     if (node.tagName === 'a' && typeof node.properties?.href === 'string') {
       const href = node.properties.href;

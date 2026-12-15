@@ -1,5 +1,13 @@
 # Step 11. Grouped-query attention
 
+## How it went
+
+What caught me was a single number. Our model keeps a cache (its notebook of everything it has already read, so it does not recompute it for every new word) of just 768 KB. For Llama 2 70B the same notebook is 10.7 GB per reader, and a server for 16 users holds 170 GB, more than the model itself. I wanted to know how people deal with that.
+
+It turns out each attention head (picture several attentive readers going through the same text) normally keeps its own set of notes, even though the notes largely duplicate each other. In grouped-query attention the heads are split into groups, and each group shares one stack. The annoying part came first: I copied the notes with tile, and training on the GPU crashed, because tfjs has no gradient for that. I had to find a way to multiply without copying.
+
+The outcome was honest and a bit modest. The cache shrank 3 and 6 times, quality slipped by 0.01 to 0.02, and speed did not change, because our small model does not spend its time reading memory. So I left ordinary attention as the default. But now I see why big models need this trick, and I got curious what else can be squeezed without losing meaning.
+
 ## Why
 
 During generation the model stores the keys and values of all tokens read so far (KV

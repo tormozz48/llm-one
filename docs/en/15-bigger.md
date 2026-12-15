@@ -1,5 +1,13 @@
 # Step 15. A bigger model
 
+## How it went
+
+By this point I had squeezed almost everything out of the small model. Its words were real, but there was no meaning between sentences, and I suspected the problem was no longer training but cramped space: the model simply had too few "neurons" (parameters) to hold more. Testing that was easy: take a model five times larger and train it the same way on the same data.
+
+I picked 6 layers of width 384, that is 12.2 million parameters instead of 2.5. A training step became 3.7 times longer, and the whole run took about five hours. I halved the learning rate, reasoning that in a wider network the same step shifts the output more.
+
+It was satisfying to watch the bigger model win at every stage, by 0.10 to 0.11 per character, and by step 7000 it already beat the small one at the end of its training. You could see it in the text too: real dialogues appeared, with "Prince" as a form of address and stage directions, and a paragraph kept to its topic. But facts were still missing, such as "Moscow is the capital of the Novgorod state". The model moved from "real words" to "plausible sentences", and meaning is still far off: it had seen only a third of the data it needs.
+
 ## The idea
 
 Steps 18–23 squeezed almost everything out of the 2.5 M parameter model: the words became

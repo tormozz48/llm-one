@@ -1,5 +1,13 @@
 # Step 18. Fair evaluation by corpus part and weight averaging (EMA)
 
+## How it went
+
+When I tried to tell whether the next idea actually helped, one thing kept throwing me off: the measurements were noisier than the effects themselves. The check ran on five random batches, different every time, and a spread of 0.01 to 0.02 is exactly the size of what I was hunting. It is like weighing yourself on kitchen scales that lie by a couple of hundred grams each time.
+
+So the first thing I did was fix the ruler: now the check runs on the same 40 batches and separately for literature and Wikipedia. I confirmed that two runs give identical numbers to the fourth decimal place. That was a relief: from now on any difference can be blamed on a change, not on luck.
+
+The second idea was weight averaging, EMA. At the end of training the weights do not sit still but jitter around the best spot, and the average of their recent positions lies closer to the center. While the learning rate was large the gain was 0.03 per character, like another 500 to 1000 steps. By the end of the schedule it nearly vanished, and the final gain was modest: 0.0016. But it is almost free, so EMA stays on, and the honest ruler will be useful for the next steps.
+
 Steps 18–23 look for ways to lower the loss without making the model bigger. To compare
 them with each other, we first need a reliable yardstick, so step 18 does two things.
 

@@ -1,5 +1,15 @@
 # Step 3. Our own autograd on scalars
 
+## How it went
+
+Until now, a library had been working out for me which way and how much to turn each parameter so the model would make fewer mistakes. I did not like using that as a magic box, so I decided to build the mechanism myself. It turned out to be about 150 lines.
+
+The idea is surprisingly simple. A derivative is just sensitivity: nudge a knob a little and see how much the error moves. Testing every knob one by one would take forever, but if you record the chain of calculations and walk it backwards, you get every answer in a single pass. Each operation only has to know its own tiny piece.
+
+I checked the result three ways: with my code, by brute-force nudging, and with the library. The numbers matched to the sixth decimal, and that was the moment the magic turned into something I understood. Then I built a tiny network on top of it with 412 parameters, shrank the alphabet to eleven letters, and in about two hundred steps it reached the bigram ceiling.
+
+It was slow, though: 35 milliseconds a step for 412 parameters, while the library handled 25,921 parameters in 45 milliseconds. It works on whole tables of numbers at once, and I was working on single numbers. So I went back to the library, but without the feeling of a black box.
+
 ## Why
 
 In step 2 tfjs computed the gradients for us: we wrote only the forward pass (logits and loss), and

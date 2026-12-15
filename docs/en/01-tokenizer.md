@@ -1,5 +1,13 @@
 # Step 1. Character tokenizer, train/val and batches
 
+## How it went
+
+I wanted to teach a computer to write in Russian, and I got stuck on a very basic question: how do you even show it text? A neural network only understands numbers, and letters mean nothing to it. So I built something like a numbered alphabet: every character gets its own number, and the phrase "Мой дядя" turns into a row of numbers and then back again.
+
+Whole words would mean a dictionary of hundreds of thousands of entries, while single characters need only about a hundred and sixty. I went with characters: simpler, and no word is ever lost. The price is long texts, which I will have to fix later. Very rare symbols, like a Vietnamese "ồ" seen a couple of times, I swapped for a generic "unknown" mark, since nobody learns anything from two examples. That happened only 417 times in 17 million characters.
+
+The trickiest part was splitting the text into a study part and a quiz part. Cutting off the last ten percent would make the quiz all Turgenev, and I would be measuring the wrong thing. So I gave every tenth big chunk to the quiz, and the authors got mixed into both halves. It was satisfying to see it ready in a couple of seconds: 15.4 million characters to learn from, 1.7 million to check on. Now I can give the model its first exercise: guess the next letter.
+
 ## Why a tokenizer
 
 A neural network works only with numbers. A tokenizer turns text into a sequence

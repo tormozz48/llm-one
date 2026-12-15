@@ -1,5 +1,15 @@
 # Step 2. Bigram model: logits, softmax, cross-entropy, training, generation
 
+## How it went
+
+I wanted to begin with the simplest model there is: it looks at one current letter and tries to guess the next one. It has no context, so I did not expect sensible text. But it shows everything that will later carry over into a real GPT.
+
+First I took the most direct road: I just counted, across the text, which letter tends to follow which. That gave the best model of this kind, with an error of 2.602. This error, called loss, is like a penalty for being unsure: the less probability you give the correct letter, the bigger the penalty. A model that guesses blindly scores 5.081.
+
+Then I let the computer learn on its own. It started at exactly 5.081, pure guessing, and in about two hundred steps reached 2.61, almost my counted result, and then it stopped improving. That pleasantly surprised me: with no hints, it found the same table I had built by counting.
+
+The text it wrote sounded like Russian but had not a single real word. That makes sense, because the model remembers one character. So to go further it must learn to look back, and before that I want to understand properly how it learns at all.
+
 ## The idea
 
 A bigram model looks only at the **current** character and predicts the next one:

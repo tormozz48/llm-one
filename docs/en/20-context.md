@@ -1,5 +1,15 @@
 # Step 20. Context 256 instead of 128
 
+## How it went
+
+What bothered me was that my model is basically forgetful: it sees only the last 128 tokens, which is a couple of sentences. A character's name or the topic of a paragraph from a bit earlier simply does not exist for it. It seemed obvious that showing it longer text would help.
+
+I tried the simplest thing: train on windows of 256 tokens from the very start. To keep the comparison fair I kept the total amount of text per step the same, only the pieces became twice as long. The result was worse by 0.014, and 15% slower too. At that stage the model is apparently still learning neighbouring words and grammar, and long windows are of no use to it yet, like handing a philosophy textbook to a first-grader.
+
+Then I remembered how big models do it: the main part is trained on short context, which is cheap, and at the end they briefly show it a long one. My weights don't depend on length, so I could just feed longer windows. I added only 500 steps at 256 tokens and compared with the same steps at 128.
+
+The gain was small, 0.010 per character, but an honest one: on short windows the model did not change, so everything came from being able to see more text. I decided to take this trick into the long training run.
+
 ## The idea
 
 The model sees only the last 128 tokens, which is about 360 characters, a couple of

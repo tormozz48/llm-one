@@ -1,5 +1,13 @@
 # Step 7. Training for real: AdamW, LR schedule, clipping, checkpoints
 
+## How it went
+
+Until now my model had been learning like a beginner in driving school: pressing the gas with the same force from start to finish. In the previous step that hit a wall: over the last 500 steps the error did not move at all, 1.534 and 1.534. I decided to collect four tricks that every big model's training uses, and I wrote them myself so I could see every formula.
+
+The first, AdamW, keeps the weights from growing too large. The second is like a warm-up and a gentle stop: small steps at first, then big ones, and in the end small again, so the model carefully "parks" in a good spot. The third, clipping, is insurance against a freak batch that could ruin the weights in a single step. The fourth, checkpoints, saves progress so training can resume after a stop.
+
+The result made me happy: same model, same data, same number of steps, but an error of 1.453 instead of 1.534. It was exactly at the end, when the steps became small, that the loss fell from 1.522 to 1.453. The text learned to put Natasha after Prince Andrei, and even the Roman numerals of chapters. On the way I noticed the validation error creep up slightly in the last steps, and I was glad the best checkpoint gets saved. What occupied me next was a different question: what if I change the very "letters" the model reads?
+
 So far the training loop has been minimal: Adam from tfjs with a constant step size. The
 model does learn this way, but large models are not trained like this. This step collects
 four techniques found in the training of every modern LLM. The optimizer, schedule, and
