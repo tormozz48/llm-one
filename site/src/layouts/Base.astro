@@ -12,6 +12,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <title>{title} · LLM-one</title>
   </head>
   <body>
+    <div class="read-progress" aria-hidden="true"></div>
     <header>
       <a class="brand" href={`${base}/${lang}/`}>LLM-one</a>
       <nav>
@@ -22,6 +23,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </nav>
     </header>
     <main class={wide ? 'wide' : ''}><slot /></main>
+    <script>
+      const bar = document.querySelector<HTMLElement>('.read-progress')!;
+      const upd = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      };
+      upd();
+      addEventListener('scroll', upd, { passive: true });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver(
+          (es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } },
+          { threshold: 0.08 },
+        );
+        for (const el of document.querySelectorAll('article > h2, article .story, article pre, article table, .extras > *')) { el.classList.add('rv'); io.observe(el); }
+      }
+    </script>
   </body>
 </html>
 <style is:global>
@@ -45,5 +62,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 3px solid var(--accent); background: #8881; }
   .story { margin: 1.2rem 0 2rem; padding: 0.2rem 1.2rem 0.4rem; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: 1.05rem; }
   .story h2 { margin-top: 0.8rem; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+  @view-transition { navigation: auto; }
+  .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #3b5bdb, #ae3ec9, #e8590c); }
+  .rv { opacity: 0; transform: translateY(16px); }
+  .rv.in { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } * { scroll-behavior: auto !important; } }
   .muted { color: var(--muted); }
 </style>
