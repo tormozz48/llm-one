@@ -26,7 +26,7 @@ const currentCat = all.find((x) => x.id === current)?.data.category;
   ))}
 </nav>
 <style>
-  .gl-nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.9rem; padding-right: 0.5rem; }
+  .gl-nav { position: sticky; top: calc(var(--hh) + 1rem); max-height: calc(100vh - var(--hh) - 2rem); overflow-y: auto; font-size: 0.9rem; padding-right: 0.5rem; }
   .gl-nav .all { font-weight: 700; display: block; margin-bottom: 0.4rem; }
   .gl-nav ul { list-style: none; margin: 0.2rem 0 0.8rem; padding-left: 0.8rem; }
   .gl-nav summary { cursor: pointer; font-weight: 600; margin-top: 0.4rem; }
