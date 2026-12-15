@@ -47,6 +47,12 @@ const paragraphs = (s: string) => s.split(/\n\s*\n/);
         <h2>{t(lang, 'technical')}</h2>
         <p>{d.long[lang]}</p>
       </section>
+      {d.background && (
+        <section>
+          <h2>{t(lang, 'background')}</h2>
+          {paragraphs(d.background[lang]).map((p) => <p>{p}</p>)}
+        </section>
+      )}
       {d.related.length > 0 && (
         <p class="muted">{t(lang, 'related')}: {d.related.map((r, i) => (<>{i > 0 && ', '}<a href={`${base}/${lang}/glossary/${r}/`}>{byId.get(r)?.data.term[lang] ?? r}</a></>))}</p>
       )}
