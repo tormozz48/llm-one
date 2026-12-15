@@ -3,7 +3,7 @@ order: 10.1 # chronological position (see the note)
 note: { ru: 'Сделан раньше этапов 11 и 12', en: 'Done before stages 11 and 12' }
 icon: rocket
 phase: training
-docs: docs/13-fast-training.md
+docs: docs/ru/13-fast-training.md
 title: { ru: 'Быстрое обучение: профилирование', en: 'Fast training: profiling' }
 summary:
   {

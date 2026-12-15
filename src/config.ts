@@ -125,7 +125,7 @@ export const config = {
     evalBatchSize: 16,
   },
   generation: {
-    // No trailing space: with BPE a lone space is a rare token (see docs/08-bpe.md).
+    // No trailing space: with BPE a lone space is a rare token (see docs/ru/08-bpe.md).
     prompt: 'Князь',
     maxTokens: 200,
     temperature: 0.8,

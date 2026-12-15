@@ -2,7 +2,7 @@ step: '18'
 order: 18
 icon: gauge
 phase: training
-docs: docs/18-eval-ema.md
+docs: docs/ru/18-eval-ema.md
 title: { ru: 'Честная оценка и EMA весов', en: 'Honest evaluation and weight EMA' }
 summary:
   {

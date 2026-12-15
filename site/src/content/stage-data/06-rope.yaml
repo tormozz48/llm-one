@@ -2,7 +2,7 @@ step: '6'
 order: 6
 icon: rotate
 phase: architecture
-docs: docs/06-rope.md
+docs: docs/ru/06-rope.md
 title: { ru: 'RoPE: позиции через вращение', en: 'RoPE: positions through rotation' }
 summary:
   {

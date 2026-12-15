@@ -2,7 +2,7 @@ step: '2'
 order: 2
 icon: link
 phase: foundations
-docs: docs/02-bigram.md
+docs: docs/ru/02-bigram.md
 title: { ru: 'Биграммная модель', en: 'Bigram model' }
 summary:
   {

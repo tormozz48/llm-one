@@ -2,7 +2,7 @@ step: '5.1'
 order: 5.1
 icon: cpu
 phase: foundations
-docs: docs/05.1-parallel.md
+docs: docs/ru/05.1-parallel.md
 title: { ru: 'Обучение на нескольких ядрах', en: 'Training on several cores' }
 summary:
   {

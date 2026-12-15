@@ -2,7 +2,7 @@ step: '23'
 order: 23
 icon: clock
 phase: training
-docs: docs/23-long-run.md
+docs: docs/ru/23-long-run.md
 title: { ru: 'Длинное обучение', en: 'The long run' }
 summary:
   {

@@ -7,7 +7,7 @@ note:
   }
 icon: expand
 phase: architecture
-docs: docs/15-bigger.md
+docs: docs/ru/15-bigger.md
 title: { ru: 'Модель побольше', en: 'A bigger model' }
 summary:
   {

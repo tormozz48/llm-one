@@ -2,7 +2,7 @@ step: '1'
 order: 1
 icon: scissors
 phase: foundations
-docs: docs/01-tokenizer.md
+docs: docs/ru/01-tokenizer.md
 title: { ru: 'Символьный токенизатор', en: 'Character tokenizer' }
 summary:
   {

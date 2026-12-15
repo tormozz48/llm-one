@@ -3,7 +3,7 @@ order: 10.4 # chronological position (see the note)
 note: { ru: 'Сделан после этапов 13 и 14', en: 'Done after stages 13 and 14' }
 icon: compress
 phase: inference
-docs: docs/12-quantization.md
+docs: docs/ru/12-quantization.md
 title: { ru: 'Квантование int8 и int4', en: 'int8 and int4 quantization' }
 summary:
   {
