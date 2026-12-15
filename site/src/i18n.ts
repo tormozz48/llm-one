@@ -39,6 +39,7 @@ const ui = {
   phase_data: { ru: 'Данные и токены', en: 'Data and tokens' },
   phase_training: { ru: 'Обучение', en: 'Training' },
   phase_inference: { ru: 'Запуск и сжатие', en: 'Inference and compression' },
+  background: { ru: 'В науке и в ИИ вообще', en: 'In science and AI more broadly' },
   whereUsed: { ru: 'Где встречается на пути', en: 'Where it appears on the journey' },
   stageTerms: { ru: 'Термины этого этапа', en: 'Terms of this stage' },
   progress: { ru: 'Путь loss', en: 'Loss journey' },

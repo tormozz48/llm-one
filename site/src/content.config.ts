@@ -67,7 +67,8 @@ const glossary = defineCollection({
     short: localized,
     long: localized,
     explain: localized.optional(), // plain-language explanation for a non-specialist (paragraphs split by a blank line)
-    analogy: localized.optional(), // an example from real life
+    analogy: localized.optional(),
+    background: localized.optional(), // the idea in science and AI in general, plain language // an example from real life
     aliases: z
       .object({ ru: z.array(z.string()).default([]), en: z.array(z.string()).default([]) })
       .optional(),

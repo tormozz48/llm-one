@@ -28,6 +28,11 @@ for (const id of terms) {
   for (const s of list(text, 'stages'))
     if (!stages.has(s)) errors.push(`glossary/${id}: unknown stage "${s}"`);
 }
+for (const id of terms) {
+  const text = readFileSync(join(root, 'glossary', `${id}.yaml`), 'utf8');
+  for (const key of ['explain', 'analogy', 'background'])
+    if (!new RegExp(`^${key}:`, 'm').test(text)) errors.push(`glossary/${id}: missing "${key}"`);
+}
 const registry = readFileSync(
   new URL('../src/components/TermDiagram.astro', import.meta.url),
   'utf8',
