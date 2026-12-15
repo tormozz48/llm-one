@@ -36,6 +36,34 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
   for (const root of document.querySelectorAll<HTMLElement>('[data-map]')) {
     const chips = root.querySelectorAll<HTMLButtonElement>('.chip');
     const items = root.querySelectorAll<HTMLElement>('.timeline li');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const line = root.querySelector<HTMLElement>('.timeline')!;
+    const update = () => {
+      const r = line.getBoundingClientRect();
+      const mid = innerHeight * 0.55;
+      line.style.setProperty('--p', String(Math.max(0, Math.min(1, (mid - r.top) / r.height))));
+      for (const li of items) li.classList.toggle('reached', li.getBoundingClientRect().top < mid);
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    if (!reduce) {
+      const io = new IntersectionObserver(
+        (es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } },
+        { threshold: 0.15 },
+      );
+      for (const li of items) { li.classList.add('rv'); io.observe(li); }
+      for (const card of root.querySelectorAll<HTMLElement>('.card')) {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          card.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * -6}deg`);
+          card.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 6}deg`);
+        });
+        card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+      }
+    }
     for (const chip of chips) {
       chip.addEventListener('click', () => {
         const ph = chip.dataset.phase;
@@ -57,6 +85,18 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
   .ph-inference { --c: #2f9e44; }
   .timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 1rem; }
   .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: linear-gradient(#3b5bdb, #ae3ec9, #0c8599, #e8590c, #2f9e44); border-radius: 3px; }
+    .timeline::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: linear-gradient(#3b5bdb, #ae3ec9, #0c8599, #e8590c, #2f9e44); border-radius: 5px; clip-path: inset(0 -12px calc((1 - var(--p, 0)) * 100%) -12px); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)); }
+  .timeline li.rv { opacity: 0; transform: translateY(24px); }
+  .timeline li.rv.left { transform: translate(-24px, 24px); }
+  .timeline li.rv.right { transform: translate(24px, 24px); }
+  .timeline li.rv.in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .timeline li.in.dim { opacity: 0.25; }
+  .dot { transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); transform: scale(0.8); }
+  .reached .dot { transform: scale(1.15); animation: ping 1.2s ease-out 1; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 4px var(--bg), 0 0 0 4px var(--c); } 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 0 16px transparent; } }
+  .card { position: relative; overflow: hidden; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .card::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s; background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c) 22%, transparent), transparent 70%); }
+  .card:hover::before { opacity: 1; }
   .timeline li { position: relative; width: calc(50% - 2rem); transition: opacity 0.2s, transform 0.2s; }
   .timeline li.left { justify-self: start; }
   .timeline li.right { justify-self: end; }
@@ -71,7 +111,9 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
   .meta { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .sum { font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
   .loss { justify-self: start; font-size: 0.8rem; font-variant-numeric: tabular-nums; padding: 0 0.5rem; border-radius: 6px; background: color-mix(in srgb, var(--c) 18%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .timeline li, .dot, .card { transition: none !important; animation: none !important; } .timeline::after { filter: none; } }
   @media (max-width: 760px) {
+    .timeline::after { left: 1rem; }
     .timeline::before { left: 1rem; }
     .timeline li { width: auto; margin-left: 3rem; justify-self: stretch !important; }
     .left .dot, .right .dot { left: -3rem; right: auto; }
