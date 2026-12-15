@@ -2,10 +2,10 @@
 // Renders ```mermaid blocks from docs/ lazily: the library is only downloaded when a diagram scrolls into view.
 ---
 <script>
+  const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const blocks = [...document.querySelectorAll<HTMLElement>('pre > code.language-mermaid')].map((c) => c.parentElement as HTMLPreElement);
   if (blocks.length > 0) {
     let lib: Promise<typeof import('mermaid').default> | undefined;
-    const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const load = () =>
       (lib ??= import('mermaid').then((m) => {
         m.default.initialize({
