@@ -22,8 +22,8 @@ const py = (x: number) => 20 + 6.5 * x * x;
       const curve = Array.from({ length: 43 }, (_, i) => { const x = -4.2 + i * 0.2; return `${px(off, x)},${Math.min(150, py(x))}`; }).join(' ');
       return (<g>
         <polyline points={curve} fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
-        <polyline points={p.pts.map((x) => `${px(off, x)},${Math.min(150, py(x))}`).join(' ')} fill="none" stroke="#e8590c" stroke-width="1.8" />
-        {p.pts.map((x) => (<circle cx={px(off, x)} cy={Math.min(150, py(x))} r="3" fill="#e8590c" />))}
+        <polyline points={p.pts.map((x) => `${px(off, x)},${Math.min(150, py(x))}`).join(' ')} fill="none" stroke="var(--accent)" stroke-width="1.8" />
+        {p.pts.map((x) => (<circle cx={px(off, x)} cy={Math.min(150, py(x))} r="3" fill="var(--accent)" />))}
         <text x={off + 90} y="156" text-anchor="middle" class="ax">{p.name}</text>
       </g>);
     })}

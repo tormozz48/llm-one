@@ -7,7 +7,7 @@ const L = {
   en: { cap: 'An embedding is the "address" of a word on a map of meaning. Words with similar meaning get nearby addresses. In reality the map has hundreds of dimensions rather than two; here it is simplified (schematic).' },
 }[lang];
 const pts = [['князь', 70, 50, 0], ['граф', 110, 70, 0], ['княжна', 80, 95, 0], ['город', 280, 60, 1], ['деревня', 320, 90, 1], ['шёл', 170, 150, 2], ['бежал', 220, 165, 2]] as const;
-const colors = ['#3b5bdb', '#2f9e44', '#e8590c'];
+const colors = ['var(--p1)', 'var(--p3)', 'var(--accent)'];
 ---
 <figure class="diagram">
   <svg viewBox="0 0 400 210" role="img" aria-label={L.cap}>

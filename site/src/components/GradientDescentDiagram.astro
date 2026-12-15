@@ -14,7 +14,7 @@ const steps: number[] = []; let x = -2.8; for (let i = 0; i < 6; i++) { steps.pu
 <figure class="diagram">
   <svg viewBox="0 0 400 230" role="img" aria-label={L.cap}>
     <polyline points={curve} fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" />
-    {steps.map((s, i) => (<g><circle cx={X(s)} cy={Yc(s)} r="6" fill="#e8590c" />{i < steps.length - 1 && <line x1={X(s)} y1={Yc(s)} x2={X(steps[i + 1]!)} y2={Yc(steps[i + 1]!)} stroke="#e8590c" stroke-width="2" stroke-dasharray="4 3" />}</g>))}
+    {steps.map((s, i) => (<g><circle cx={X(s)} cy={Yc(s)} r="6" fill="var(--accent)" />{i < steps.length - 1 && <line x1={X(s)} y1={Yc(s)} x2={X(steps[i + 1]!)} y2={Yc(steps[i + 1]!)} stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" />}</g>))}
     <text x="12" y="20" class="ax">{L.loss}</text>
     <text x="388" y="220" text-anchor="end" class="ax">{L.w}</text>
   </svg>

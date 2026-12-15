@@ -48,7 +48,7 @@ const raw = tokens.map((_, i) => tokens.map((__, j) => {
           .map((v) => {
             const w = v / s;
             const dark = w > 0.45;
-            return `<td style="background: rgba(59,91,219,${(w * 0.9).toFixed(2)}); color: ${dark ? '#fff' : 'inherit'}">${w < 0.005 ? '' : w.toFixed(2)}</td>`;
+            return `<td style="background: color-mix(in srgb, var(--accent) ${(w * 90).toFixed(0)}%, transparent); color: ${dark ? '#fff' : 'inherit'}">${w < 0.005 ? '' : w.toFixed(2)}</td>`;
           })
           .join('') + '</tr>';
       });
