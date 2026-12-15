@@ -1,5 +1,7 @@
 step: '14'
 order: 14
+icon: book
+phase: data
 docs: docs/14-corpus.md
 title: { ru: 'Больше данных: литература и Википедия', en: 'More data: literature and Wikipedia' }
 summary:

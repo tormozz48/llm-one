@@ -1,5 +1,7 @@
 step: '5.2'
 order: 5.2
+icon: bolt
+phase: foundations
 docs: docs/05.2-webgpu.md
 title: { ru: 'Обучение на GPU: WebGPU', en: 'Training on the GPU: WebGPU' }
 summary:

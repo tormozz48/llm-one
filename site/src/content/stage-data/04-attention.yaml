@@ -1,5 +1,7 @@
 step: '4'
 order: 4
+icon: eye
+phase: foundations
 docs: docs/04-attention.md
 title: { ru: 'Self-attention: одна голова', en: 'Self-attention: a single head' }
 summary:

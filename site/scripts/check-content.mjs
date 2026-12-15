@@ -41,6 +41,14 @@ for (const id of terms) {
 for (const id of stages) {
   const text = readFileSync(join(root, 'stage-data', `${id}.yaml`), 'utf8');
   const docs = text.match(/^docs: (\S+)/m)?.[1];
+  const icon = text.match(/^icon: (\S+)/m)?.[1];
+  if (
+    !icon ||
+    !new RegExp(`'?${icon}'?:`).test(
+      readFileSync(new URL('../src/components/StageIcon.astro', import.meta.url), 'utf8'),
+    )
+  )
+    errors.push(`stage-data/${id}: unknown icon "${icon}"`);
   for (const file of [docs, docs?.replace('docs/', 'docs/en/')])
     if (!file || !existsSync(join(root, '../../..', file)))
       errors.push(`stage-data/${id}: docs file "${file}" not found`);

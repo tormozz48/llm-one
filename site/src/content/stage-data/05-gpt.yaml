@@ -1,5 +1,7 @@
 step: '5'
 order: 5
+icon: layers
+phase: foundations
 docs: docs/05-gpt.md
 title: { ru: 'Блок трансформера: маленький GPT', en: 'The transformer block: a tiny GPT' }
 summary:

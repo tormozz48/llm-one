@@ -1,5 +1,7 @@
 step: '12'
 order: 12
+icon: compress
+phase: inference
 docs: docs/12-quantization.md
 title: { ru: 'Квантование int8 и int4', en: 'int8 and int4 quantization' }
 summary:

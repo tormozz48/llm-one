@@ -1,5 +1,7 @@
 step: '3'
 order: 3
+icon: graph
+phase: foundations
 docs: docs/03-autograd.md
 title: { ru: 'Свой autograd на скалярах', en: 'Our own scalar autograd' }
 summary:
