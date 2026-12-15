@@ -1,3 +1,4 @@
+category: metrics
 term: { ru: 'Perplexity', en: 'Perplexity' }
 short:
   ru: 'e в степени loss: «из скольких вариантов модель выбирает».'

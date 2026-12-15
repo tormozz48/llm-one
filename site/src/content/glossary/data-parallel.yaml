@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'Data parallelism', en: 'Data parallelism' }
 short:
   ru: 'Батч режут на части, градиенты считают одновременно и усредняют.'

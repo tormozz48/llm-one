@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'Функция активации', en: 'Activation function' }
 short:
   ru: 'Нелинейность после линейного слоя: tanh, ReLU, GELU, SiLU.'

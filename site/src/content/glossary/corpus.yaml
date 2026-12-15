@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Корпус', en: 'Corpus' }
 short:
   ru: 'Весь текст, на котором учится модель.'

@@ -1,3 +1,4 @@
+category: metrics
 term: { ru: 'Cross-entropy (функция потерь)', en: 'Cross-entropy (loss)' }
 short:
   ru: 'Минус логарифм вероятности, которую модель дала правильному токену.'

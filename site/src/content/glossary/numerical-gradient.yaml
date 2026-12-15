@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Численная производная', en: 'Numerical derivative' }
 short:
   ru: '(L(w+h) − L(w−h)) / 2h: проверка градиента без autograd.'

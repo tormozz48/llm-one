@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'WebGPU', en: 'WebGPU' }
 short:
   ru: 'API доступа к видеокарте; в Node работает через пакет webgpu.'

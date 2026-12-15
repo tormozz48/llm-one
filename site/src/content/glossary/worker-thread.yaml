@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'Worker thread', en: 'Worker thread' }
 short:
   ru: 'Отдельный поток Node.js со своим tfjs и своей копией модели.'

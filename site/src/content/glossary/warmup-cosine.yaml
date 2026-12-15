@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Warmup и cosine decay', en: 'Warmup and cosine decay' }
 short:
   ru: 'LR сначала растёт от 0, затем плавно падает по косинусу.'

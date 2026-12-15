@@ -1,0 +1,61 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { title: 'Попробуйте: размер KV-кэша', hint: 'Размер = 2 (k и v) × слои × k/v-головы × размер головы × контекст × байты на число.', layers: 'Слои', kv: 'k/v-головы', hd: 'Размер головы', ctx: 'Контекст', bytes: 'Байт на число', result: 'KV-кэш на одну последовательность', p1: 'Наша модель', p2: 'Llama 2 70B (GQA, 8 k/v)', p3: 'Llama 2 70B, если бы был MHA (64 k/v)' },
+  en: { title: 'Try it: KV cache size', hint: 'Size = 2 (k and v) × layers × k/v heads × head size × context × bytes per number.', layers: 'Layers', kv: 'k/v heads', hd: 'Head size', ctx: 'Context', bytes: 'Bytes per number', result: 'KV cache per sequence', p1: 'Our model', p2: 'Llama 2 70B (GQA, 8 k/v)', p3: 'Llama 2 70B if it used MHA (64 k/v)' },
+}[lang];
+const presets = [
+  { label: L.p1, v: [4, 6, 32, 128, 4] },
+  { label: L.p2, v: [80, 8, 128, 4096, 2] },
+  { label: L.p3, v: [80, 64, 128, 4096, 2] },
+];
+const fields = [['layers', L.layers], ['kv', L.kv], ['hd', L.hd], ['ctx', L.ctx], ['bytes', L.bytes]] as const;
+---
+<div class="demo kv">
+  <h4>{L.title}</h4>
+  <p class="muted">{L.hint}</p>
+  <p class="presets">{presets.map((p) => <button type="button" data-preset={JSON.stringify(p.v)}>{p.label}</button>)}</p>
+  <div class="fields">
+    {fields.map(([id, label]) => (
+      <label>{label}<input type="number" min="1" data-f={id} value="1" /></label>
+    ))}
+  </div>
+  <p class="result">{L.result}: <strong data-result></strong></p>
+</div>
+<style is:global>
+  .demo.kv .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .demo.kv button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.6rem; border: 1px solid #8886; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+  .demo.kv .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.5rem; }
+  .demo.kv .fields label { display: block; font-size: 0.85rem; }
+  .demo.kv input[type='number'] { width: 100%; box-sizing: border-box; font: inherit; }
+  .demo.kv .result { font-size: 1.1rem; }
+</style>
+<script>
+  const fmt = (b: number) => {
+    const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let i = 0;
+    while (b >= 1024 && i < u.length - 1) {
+      b /= 1024;
+      i++;
+    }
+    return `${b.toFixed(b < 10 ? 2 : 1)} ${u[i]}`;
+  };
+  document.querySelectorAll<HTMLElement>('.demo.kv').forEach((root) => {
+    const ids = ['layers', 'kv', 'hd', 'ctx', 'bytes'];
+    const inputs = ids.map((id) => root.querySelector<HTMLInputElement>(`[data-f=${id}]`)!);
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const render = () => {
+      const [l, kv, hd, ctx, by] = inputs.map((i) => Math.max(1, Number(i.value) || 1)) as [number, number, number, number, number];
+      result.textContent = fmt(2 * l * kv * hd * ctx * by);
+    };
+    const set = (v: number[]) => {
+      v.forEach((x, i) => (inputs[i]!.value = String(x)));
+      render();
+    };
+    inputs.forEach((i) => i.addEventListener('input', render));
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => set(JSON.parse(b.dataset.preset!))));
+    set([4, 6, 32, 128, 4]);
+  });
+</script>

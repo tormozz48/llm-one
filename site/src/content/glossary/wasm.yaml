@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'WASM-бэкенд', en: 'WASM backend' }
 short:
   ru: 'Выполнение tfjs на CPU через WebAssembly, один поток.'

@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'AdamW', en: 'AdamW' }
 short:
   ru: 'Adam, у которого weight decay применяется напрямую к весам.'

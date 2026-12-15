@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Grouped-query attention', en: 'Grouped-query attention' }
 short:
   ru: 'Головы запросов делятся на группы, у каждой группы одна пара k/v.'

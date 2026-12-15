@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'One-hot вектор', en: 'One-hot vector' }
 short:
   ru: 'Вектор из нулей с единицей на месте номера токена.'

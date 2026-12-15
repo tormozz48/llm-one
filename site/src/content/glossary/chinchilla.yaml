@@ -1,3 +1,4 @@
+category: metrics
 term: { ru: 'Ориентир Chinchilla', en: 'Chinchilla rule' }
 short:
   ru: 'Около 20 обучающих токенов на каждый параметр модели.'

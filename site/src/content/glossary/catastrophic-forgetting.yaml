@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Катастрофическое забывание', en: 'Catastrophic forgetting' }
 short:
   ru: 'Модель быстро забывает то, на чём её больше не учат.'

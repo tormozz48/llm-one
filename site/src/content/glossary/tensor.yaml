@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'Тензор', en: 'Tensor' }
 short:
   ru: 'Многомерный массив чисел, с которым работает tfjs.'

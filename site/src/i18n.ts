@@ -19,7 +19,28 @@ const ui = {
   related: { ru: 'См. также', en: 'See also' },
   usedIn: { ru: 'Этапы', en: 'Stages' },
   step: { ru: 'Этап', en: 'Stage' },
+  progress: { ru: 'Путь loss', en: 'Loss journey' },
 } satisfies Record<string, Localized>;
+
+export const CATEGORIES = [
+  'basics',
+  'data',
+  'architecture',
+  'training',
+  'metrics',
+  'optimization',
+  'generation',
+] as const;
+export type Category = (typeof CATEGORIES)[number];
+export const categoryNames: Record<Category, Localized> = {
+  basics: { ru: 'Основные понятия', en: 'Core concepts' },
+  data: { ru: 'Данные и токенизация', en: 'Data and tokenization' },
+  architecture: { ru: 'Архитектура модели', en: 'Model architecture' },
+  training: { ru: 'Обучение и оптимизаторы', en: 'Training and optimisers' },
+  metrics: { ru: 'Метрики и оценка', en: 'Metrics and evaluation' },
+  optimization: { ru: 'Оптимизации скорости и памяти', en: 'Speed and memory optimisations' },
+  generation: { ru: 'Генерация текста', en: 'Text generation' },
+};
 
 export type UiKey = keyof typeof ui;
 export const t = (lang: Lang, key: UiKey): string => ui[key][lang];

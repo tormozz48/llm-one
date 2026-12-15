@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Train и validation', en: 'Train and validation' }
 short:
   ru: 'Часть текста для обучения и часть, которой модель не видела.'

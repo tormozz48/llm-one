@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Градиент', en: 'Gradient' }
 short:
   ru: 'Для каждого параметра: как изменится loss, если его чуть увеличить.'

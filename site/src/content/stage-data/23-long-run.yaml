@@ -1,6 +1,7 @@
 step: '23'
 order: 23
 docs: docs/23-long-run.md
+chart: { series: mixed, value: 1.126 }
 metrics:
   - {
       label: { ru: 'Loss на литературе (на символ)', en: 'Loss on literature (per character)' },

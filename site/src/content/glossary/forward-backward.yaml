@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Прямой и обратный проход', en: 'Forward and backward pass' }
 short:
   ru: 'Forward считает предсказание и loss, backward — градиенты всех параметров.'

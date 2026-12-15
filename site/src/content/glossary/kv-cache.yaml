@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: KV-кэш, en: KV cache }
 short:
   ru: Сохранённые ключи и значения внимания прошлых токенов.

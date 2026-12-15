@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Feed-forward (MLP)', en: 'Feed-forward (MLP)' }
 short:
   ru: 'Вычисления внутри каждой позиции: C → 4C → C с GELU.'

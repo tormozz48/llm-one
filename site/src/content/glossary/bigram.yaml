@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'Биграммная модель', en: 'Bigram model' }
 short:
   ru: 'Предсказывает следующий символ только по текущему.'

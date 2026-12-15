@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Pre-norm', en: 'Pre-norm' }
 short:
   ru: 'Нормировка перед вниманием и MLP, внутри residual-ветки.'

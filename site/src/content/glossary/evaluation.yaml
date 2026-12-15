@@ -1,3 +1,4 @@
+category: metrics
 term: { ru: 'Оценка на фиксированных батчах', en: 'Evaluation on fixed batches' }
 short:
   ru: 'Один и тот же набор батчей для каждого сравнения.'

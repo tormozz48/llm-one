@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Residual-связь', en: 'Residual connection' }
 short:
   ru: 'x = x + f(x): слой только прибавляет поправку к потоку.'

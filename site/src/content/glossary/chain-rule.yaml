@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Правило цепочки', en: 'Chain rule' }
 short:
   ru: '∂o/∂w = ∂o/∂n · ∂n/∂w: производные перемножаются вдоль пути.'

@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Переобучение', en: 'Overfitting' }
 short:
   ru: 'Модель запоминает обучающий текст вместо языка.'

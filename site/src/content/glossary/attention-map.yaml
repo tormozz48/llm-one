@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Карта внимания', en: 'Attention map' }
 short:
   ru: 'Матрица T×T весов: кто на кого смотрит.'

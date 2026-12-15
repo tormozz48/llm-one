@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'Утилизация GPU (FLOPS)', en: 'GPU utilisation (FLOPS)' }
 short:
   ru: 'Доля пиковой вычислительной мощности, которую реально использует обучение.'

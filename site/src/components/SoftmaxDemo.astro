@@ -1,0 +1,87 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { title: 'Попробуйте: как модель выбирает следующий токен', hint: 'Затравка «Князь»: логиты модели для 8 токенов. Температура, top-k и top-p меняют, какие из них остаются и с какой вероятностью.', temp: 'Температура', k: 'top-k', p: 'top-p', off: 'выкл', kept: 'осталось токенов' },
+  en: { title: 'Try it: how the model picks the next token', hint: 'Prompt "Князь": model logits for 8 tokens. Temperature, top-k and top-p change which of them stay and with what probability.', temp: 'Temperature', k: 'top-k', p: 'top-p', off: 'off', kept: 'tokens kept' },
+}[lang];
+const tokens = [' Андрей', ' Пьер', ' Николай', ' сказал', ',', '.', ' и', ' он'];
+const logits = [3.2, 2.4, 1.9, 1.5, 1.0, 0.2, -0.5, -1.5];
+---
+<div class="demo softmax" data-tokens={JSON.stringify(tokens)} data-logits={JSON.stringify(logits)} data-off={L.off} data-kept={L.kept}>
+  <h4>{L.title}</h4>
+  <p class="muted">{L.hint}</p>
+  <label>{L.temp} <output data-out="t">1.0</output><input type="range" min="0.1" max="2" step="0.1" value="1" data-in="t" /></label>
+  <label>{L.k} <output data-out="k">{L.off}</output><input type="range" min="1" max="8" step="1" value="8" data-in="k" /></label>
+  <label>{L.p} <output data-out="p">{L.off}</output><input type="range" min="0.1" max="1" step="0.05" value="1" data-in="p" /></label>
+  <div class="bars" data-bars></div>
+  <p class="muted" data-info></p>
+</div>
+<style is:global>
+  .demo { border: 1px solid #8886; border-radius: 10px; padding: 0.8rem 1rem; margin: 1.5rem 0; }
+  .demo h4 { margin: 0 0 0.3rem; }
+  .demo label { display: grid; grid-template-columns: 8rem 3.5rem 1fr; align-items: center; gap: 0.5rem; margin: 0.2rem 0; }
+  .demo output { font-variant-numeric: tabular-nums; }
+  .demo .bars { margin-top: 0.6rem; }
+  .demo .row { display: grid; grid-template-columns: 6rem 1fr 3.5rem; gap: 0.5rem; align-items: center; font-size: 0.9rem; }
+  .demo .track { position: relative; height: 0.9rem; background: #8882; border-radius: 4px; }
+  .demo .ghost, .demo .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .demo .ghost { background: #3b5bdb44; }
+  .demo .fill { background: var(--accent); }
+  .demo .row.cut .tok { opacity: 0.4; text-decoration: line-through; }
+  .demo .pct { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+<script>
+  const softmax = (z: number[]) => {
+    const m = Math.max(...z);
+    const e = z.map((v) => Math.exp(v - m));
+    const s = e.reduce((a, b) => a + b, 0);
+    return e.map((v) => v / s);
+  };
+  document.querySelectorAll<HTMLElement>('.demo.softmax').forEach((root) => {
+    const tokens: string[] = JSON.parse(root.dataset.tokens!);
+    const logits: number[] = JSON.parse(root.dataset.logits!);
+    const off = root.dataset.off!;
+    const kept = root.dataset.kept!;
+    const inp = (n: string) => root.querySelector<HTMLInputElement>(`[data-in=${n}]`)!;
+    const out = (n: string) => root.querySelector<HTMLElement>(`[data-out=${n}]`)!;
+    const bars = root.querySelector<HTMLElement>('[data-bars]')!;
+    const info = root.querySelector<HTMLElement>('[data-info]')!;
+    const render = () => {
+      const T = Number(inp('t').value);
+      const k = Number(inp('k').value);
+      const p = Number(inp('p').value);
+      out('t').textContent = T.toFixed(1);
+      out('k').textContent = k >= 8 ? off : String(k);
+      out('p').textContent = p >= 1 ? off : p.toFixed(2);
+      const probs = softmax(logits.map((v) => v / T));
+      const order = probs.map((v, i) => i).toSorted((a, b) => probs[b]! - probs[a]!);
+      const keep = new Set<number>(order.slice(0, k));
+      let pool = order.filter((i) => keep.has(i));
+      const mass = pool.reduce((a, i) => a + probs[i]!, 0);
+      if (p < 1) {
+        let cum = 0;
+        const nuc: number[] = [];
+        for (const i of pool) {
+          nuc.push(i);
+          cum += probs[i]! / mass;
+          if (cum >= p) break;
+        }
+        pool = nuc;
+      }
+      const final = new Map<number, number>();
+      const total = pool.reduce((a, i) => a + probs[i]!, 0);
+      pool.forEach((i) => final.set(i, probs[i]! / total));
+      bars.innerHTML = tokens
+        .map((tok, i) => {
+          const f = final.get(i) ?? 0;
+          return `<div class="row${final.has(i) ? '' : ' cut'}"><span class="tok">${tok.replace(' ', '␣')}</span><span class="track"><span class="ghost" style="width:${probs[i]! * 100}%"></span><span class="fill" style="width:${f * 100}%"></span></span><span class="pct">${(f * 100).toFixed(1)}%</span></div>`;
+        })
+        .join('');
+      info.textContent = `${kept}: ${final.size}`;
+    };
+    root.querySelectorAll('input').forEach((el) => el.addEventListener('input', render));
+    render();
+  });
+</script>

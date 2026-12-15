@@ -1,3 +1,4 @@
+category: generation
 term: { ru: 'Жадный выбор (argmax)', en: 'Greedy decoding (argmax)' }
 short:
   ru: 'Всегда брать самый вероятный токен.'

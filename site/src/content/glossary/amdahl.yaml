@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'Закон Амдала', en: "Amdahl's law" }
 short:
   ru: 'Последовательная доля работы ограничивает ускорение от параллелизма.'

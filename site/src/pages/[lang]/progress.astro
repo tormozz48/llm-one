@@ -1,0 +1,18 @@
+---
+import { LANGS, t, type Lang } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import LossChart from '../../components/LossChart.astro';
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const text = {
+  ru: ['Как менялся val loss на символ (меньше — лучше). Числа по оси X — номера этапов, клик ведёт на этап. После шага 14 проверочный текст другой (литература и Википедия), поэтому линии не продолжают друг друга. Этапы 15 и 23 показаны до дообучения на литературе, чтобы быть сравнимыми.'],
+  en: ['How val loss per character changed (lower is better). Numbers on the X axis are stage numbers, click to open a stage. After stage 14 the validation text is different (literature and Wikipedia), so the lines do not continue each other. Stages 15 and 23 are shown before the literature fine-tuning to stay comparable.'],
+}[lang];
+---
+<Base lang={lang} title={t(lang, 'progress')} altPath="progress/">
+  <h1>{t(lang, 'progress')}</h1>
+  <p>{text[0]}</p>
+  <LossChart lang={lang} />
+</Base>

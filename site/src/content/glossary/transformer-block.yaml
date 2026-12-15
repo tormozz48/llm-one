@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Блок трансформера', en: 'Transformer block' }
 short:
   ru: 'Внимание + MLP, каждый с LayerNorm и residual.'

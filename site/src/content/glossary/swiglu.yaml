@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'SwiGLU', en: 'SwiGLU' }
 short:
   ru: 'MLP с воротами: silu(gate(x)) ⊙ up(x).'

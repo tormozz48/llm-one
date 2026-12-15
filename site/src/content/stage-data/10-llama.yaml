@@ -1,6 +1,7 @@
 step: '10'
 order: 10
 docs: docs/10-llama.md
+chart: { series: classics, value: 1.27 }
 metrics:
   - {
       label:

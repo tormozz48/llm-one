@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'SGD', en: 'SGD' }
 short:
   ru: 'Простейший шаг: w ← w − lr · grad.'

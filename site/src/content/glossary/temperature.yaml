@@ -1,3 +1,4 @@
+category: generation
 term: { ru: 'Температура', en: 'Temperature' }
 short:
   ru: 'Делает выбор следующего токена смелее или осторожнее.'

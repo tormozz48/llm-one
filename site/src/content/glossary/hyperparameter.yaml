@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Гиперпараметр', en: 'Hyperparameter' }
 short:
   ru: 'Настройка обучения, которая не учится сама: LR, размер батча, число слоёв.'

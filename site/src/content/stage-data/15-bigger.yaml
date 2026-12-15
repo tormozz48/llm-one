@@ -1,6 +1,7 @@
 step: '15'
 order: 15
 docs: docs/15-bigger.md
+chart: { series: mixed, value: 1.0194 }
 metrics:
   - { label: { ru: Параметров, en: Parameters }, baseline: '2.54M', value: '12.2M' }
   - {

@@ -1,3 +1,4 @@
+category: generation
 term: { ru: 'Затравка (prompt)', en: 'Prompt' }
 short:
   ru: 'Начало текста, которое модель продолжает.'

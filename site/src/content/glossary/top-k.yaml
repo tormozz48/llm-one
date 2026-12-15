@@ -1,3 +1,4 @@
+category: generation
 term: { ru: 'top-k', en: 'top-k' }
 short:
   ru: 'Оставляет k самых вероятных токенов при выборе.'

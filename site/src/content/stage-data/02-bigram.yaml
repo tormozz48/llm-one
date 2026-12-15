@@ -1,6 +1,7 @@
 step: '2'
 order: 2
 docs: docs/02-bigram.md
+chart: { series: classics, value: 2.61 }
 metrics:
   - {
       label: { ru: Loss угадывания наугад (ln 161), en: Loss of random guessing (ln 161) },

@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'RMSNorm', en: 'RMSNorm' }
 short:
   ru: 'LayerNorm без центрирования и сдвига: только деление на среднюю длину.'

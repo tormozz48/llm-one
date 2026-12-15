@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Чекпоинт', en: 'Checkpoint' }
 short:
   ru: 'Сохранённые веса и состояние оптимизатора.'

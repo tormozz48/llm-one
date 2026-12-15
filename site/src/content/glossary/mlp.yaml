@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'MLP (многослойный перцептрон)', en: 'MLP (multilayer perceptron)' }
 short:
   ru: 'Слои нейронов подряд: взвешенная сумма и нелинейность.'

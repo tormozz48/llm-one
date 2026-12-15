@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Дообучение', en: 'Fine-tuning' }
 short:
   ru: 'Второй этап: продолжить обучение на небольшом нужном корпусе с малым LR.'
