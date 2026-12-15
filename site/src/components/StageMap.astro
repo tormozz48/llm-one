@@ -97,7 +97,8 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
   .card { position: relative; overflow: hidden; transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
   .card::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s; background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c) 22%, transparent), transparent 70%); }
   .card:hover::before { opacity: 1; }
-  .timeline li { position: relative; width: calc(50% - 2rem); transition: opacity 0.2s, transform 0.2s; }
+  .timeline::before, .timeline::after { z-index: 0; }
+  .timeline li { z-index: 1; position: relative; width: calc(50% - 2rem); transition: opacity 0.2s, transform 0.2s; }
   .timeline li.left { justify-self: start; }
   .timeline li.right { justify-self: end; }
   .timeline li.dim { opacity: 0.25; }
