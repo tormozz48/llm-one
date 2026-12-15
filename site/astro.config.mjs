@@ -8,6 +8,7 @@ export default defineConfig({
   base: '/llm-one',
   trailingSlash: 'always',
   markdown: {
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['math', 'mermaid'] }, // mermaid blocks are rendered in the browser
     processor: unified({
       smartypants: false, // keep `--flag` and straight quotes exactly as written in docs/
       rehypePlugins: [

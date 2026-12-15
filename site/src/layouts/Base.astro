@@ -1,6 +1,7 @@
 ---
 import { type Lang } from '../i18n';
 import Header from '../components/Header.astro';
+import MermaidRenderer from '../components/MermaidRenderer.astro';
 interface Props { lang: Lang; title: string; altPath: string; wide?: boolean }
 const { lang, title, altPath, wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -16,6 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="read-progress" aria-hidden="true"></div>
     <Header lang={lang} altPath={altPath} path={Astro.url.pathname} />
     <main class={wide ? 'wide' : ''}><slot /></main>
+    <MermaidRenderer />
     <script>
       const bar = document.querySelector<HTMLElement>('.read-progress')!;
       const upd = () => {
