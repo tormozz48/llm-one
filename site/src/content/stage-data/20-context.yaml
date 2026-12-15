@@ -1,0 +1,26 @@
+step: '20'
+order: 20
+docs: docs/20-context.md
+metrics:
+  - {
+      label:
+        { ru: 'Контекст 256 с нуля: общий loss', en: 'Context 256 from scratch: overall loss' },
+      baseline: '1.3184',
+      value: '1.3324',
+      note: { ru: хуже базы, en: worse than the baseline },
+    }
+  - {
+      label:
+        {
+          ru: 'Расширение 128 → 256 в конце: общий loss',
+          en: 'Extending 128 → 256 at the end: overall loss',
+        },
+      baseline: '1.3072',
+      value: '1.2976',
+      note: { ru: база — контроль на 128, en: baseline is the 128 control },
+    }
+  - {
+      label: { ru: Новых параметров (у RoPE их нет), en: New parameters (RoPE has none) },
+      value: '0',
+    }
+samples: []

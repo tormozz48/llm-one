@@ -1,0 +1,29 @@
+step: '19'
+order: 19
+docs: docs/19-finetune.md
+metrics:
+  - {
+      label: { ru: 'Loss на литературе (на символ)', en: 'Loss on literature (per character)' },
+      baseline: '1.4478',
+      value: '1.3390',
+    }
+  - {
+      label:
+        {
+          ru: 'Loss на литературе у контроля (те же шаги на всём корпусе)',
+          en: 'Loss on literature, control (same steps on the whole corpus)',
+        },
+      baseline: '1.4478',
+      value: '1.4230',
+    }
+  - {
+      label: { ru: 'Loss на Википедии (забывание)', en: 'Loss on Wikipedia (forgetting)' },
+      baseline: '1.2940',
+      value: '1.4797',
+    }
+samples:
+  - prompt: '«Под сих пор'
+    temperature: 0.8
+    caption:
+      { ru: 'После дообучения на литературе, затравка', en: 'After literature fine-tuning, prompt' }
+    text: ", а мне я, кому вы говорите, и в этом положении и почему».\n– Помню, что ты не насыпай в сторону нашему.\n– Это расчета, поучик, тебе и мерка."

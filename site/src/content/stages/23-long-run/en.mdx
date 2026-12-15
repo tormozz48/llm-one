@@ -1,20 +1,31 @@
 ---
 lang: en
-title: The long run
-summary: 'All the best settings together and 20,000 steps instead of 3,000, without growing the model.'
+title: 'The long run'
+summary: 'All the best settings together and 20,000 steps instead of 3,000: literature 1.448 → 1.237 without growing the model.'
 status: needs-review
 ---
 
 ## Why
 
-After stages 18–22 we knew which settings worked best. What was left was to give the model enough time: at 3,000 steps it is badly undertrained (12M tokens for 2.5M parameters, while the rule of thumb is ~20 tokens per parameter).
+After stages 18–22 we knew which settings worked best. What was left was to give the model enough time: at 3000 steps it is badly undertrained (12M tokens for 2.5M parameters, while the Chinchilla rule of thumb is ~20 tokens per parameter, i.e. ~50M).
 
 ## The idea
 
-Combine everything into one recipe: a long run with weight EMA, then context extension to 256, then fine-tuning on literature. Each stage starts from the previous stage's weights.
+Combine everything into one recipe: a long run with EMA, context extension to 256, fine-tuning on literature. Each stage starts from the EMA weights of the previous one.
 
 ## How it is built
 
-1. 20,000 steps, LR 4e-3 → 4e-4, weight EMA (~85 minutes).
-2. 1,000 steps with context 256.
-3. 1,500 steps on literature with a small LR.
+1. **20,000 steps** on the whole corpus (82M tokens), LR 4e-3 → 4e-4, EMA (~85 minutes).
+2. **Context extension to 256**: 1000 steps, LR 3e-4 (~5 minutes).
+3. **Fine-tuning on literature**: 1500 steps, LR 3e-4, context 256 (~6 minutes).
+
+| model                       | literature | Wikipedia  | overall    |
+| --------------------------- | ---------- | ---------- | ---------- |
+| stage 18 baseline           | 1.4478     | 1.2940     | 1.3184     |
+| 20,000 steps, EMA           | 1.3040     | 1.1199     | 1.1491     |
+| + context 256               | 1.2894     | **1.0952** | **1.1260** |
+| + fine-tuning on literature | **1.2369** | 1.2232     | 1.2254     |
+
+The main gain came from training length: −0.157 per character. The share of real words in generated text rose from 84.6% to **96.7%**: before, every sixth word was invented ("Моакинович", "астерифтах"), now one in 25–30.
+
+What works: words are real, endings agree, dialogues with stage remarks, style is set by the prompt. What does not: meaning even at sentence level, links between sentences, facts, gender agreement. This is the capacity limit of 2.5M parameters, and the next step is a bigger model.

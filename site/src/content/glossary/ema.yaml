@@ -3,7 +3,7 @@ short:
   ru: Скользящее среднее весов модели во время обучения.
   en: A moving average of the model weights during training.
 long:
-  ru: Вместо последних весов берём экспоненциальное скользящее среднее по ходу обучения. Оно сглаживает шум отдельных шагов и обычно даёт чуть меньший loss.
-  en: Instead of the latest weights we use an exponential moving average taken along the training run. It smooths out the noise of single steps and usually gives a slightly lower loss.
-related: [kv-cache]
-stages: [23-long-run]
+  ru: 'average = decay·average + (1−decay)·weights, decay 0.999: среднее помнит ~1000 последних шагов. Пока LR большой, EMA выигрывает ~0.03 на символ; к концу косинусного расписания выигрыш почти исчезает.'
+  en: 'average = decay·average + (1−decay)·weights, decay 0.999: the average remembers ~1000 last steps. While the LR is large EMA gains ~0.03 per character; by the end of the cosine schedule the gain nearly vanishes.'
+related: [fine-tuning]
+stages: [18-eval-ema, 23-long-run]

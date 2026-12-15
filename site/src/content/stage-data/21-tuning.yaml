@@ -1,0 +1,13 @@
+step: '21'
+order: 21
+docs: docs/21-tuning.md
+metrics:
+  - {
+      label: { ru: 'Общий loss, LR 2e-3 → 4e-3', en: 'Overall loss, LR 2e-3 → 4e-3' },
+      baseline: '1.3184',
+      value: '1.3104',
+    }
+  - { label: { ru: 'То же, EMA', en: 'The same, EMA' }, baseline: '1.3168', value: '1.3064' }
+  - { label: { ru: 'LR 6e-3 (плато)', en: 'LR 6e-3 (plateau)' }, value: '1.3118' }
+  - { label: { ru: 'Спад LR почти до нуля', en: 'LR decayed almost to zero' }, value: '1.3223' }
+samples: []

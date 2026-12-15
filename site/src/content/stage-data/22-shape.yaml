@@ -1,0 +1,23 @@
+step: '22'
+order: 22
+docs: docs/22-shape.md
+metrics:
+  - {
+      label: { ru: '3 слоя × 208 (общий loss)', en: '3 layers × 208 (overall loss)' },
+      value: '1.3153',
+    }
+  - {
+      label:
+        { ru: '4 слоя × 192, база (общий loss)', en: '4 layers × 192, baseline (overall loss)' },
+      value: '1.3104',
+    }
+  - {
+      label: { ru: '6 слоёв × 160 (общий loss)', en: '6 layers × 160 (overall loss)' },
+      value: '1.3166',
+    }
+  - {
+      label: { ru: '8 слоёв × 144 (общий loss)', en: '8 layers × 144 (overall loss)' },
+      value: '1.3225',
+      note: { ru: на 60% медленнее, en: 60% slower },
+    }
+samples: []
