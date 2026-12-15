@@ -1,6 +1,13 @@
 step: '9'
 order: 9
 docs: docs/09-inference.md
+title: { ru: 'Инференс: KV-cache и top-p', en: 'Inference: KV cache and top-p' }
+summary:
+  {
+    ru: 'Генерация быстрее до 15 раз и выбор токена без мусора из длинного хвоста.',
+    en: 'Generation up to 15× faster and token choice without junk from the long tail.',
+  }
+components: [KvCacheCalc]
 metrics:
   - {
       label:

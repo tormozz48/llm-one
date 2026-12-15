@@ -7,7 +7,7 @@ long:
   ru: 'Одна операция над тензором (например matMul) заменяет тысячи скалярных узлов нашего autograd и выполняется оптимизированным кодом, поэтому tfjs в тысячу раз быстрее скалярной версии.'
   en: 'One tensor operation (for example matMul) replaces thousands of scalar nodes of our autograd and runs optimised code, which makes tfjs about a thousand times faster than the scalar version.'
 related: ['autograd', 'webgpu']
-stages: [03-autograd, 12-quantization, 21-tuning]
+stages: [01-tokenizer, 03-autograd, 04-attention, 05-2-webgpu, 09-inference, 11-gqa, 12-quantization, 13-fast-training, 21-tuning]
 explain:
   ru: "Тензор — это просто таблица чисел любой формы: список (один ряд чисел), обычная таблица (строки и столбцы) или «стопка таблиц». Компьютерные модели не работают с буквами и словами, они работают с такими таблицами чисел.\n\nГлавное удобство: одна команда может сразу обработать всю таблицу, а видеокарта выполняет её на тысячах ядер одновременно. Поэтому библиотеки вроде tfjs в тысячу раз быстрее, чем пересчитывать каждое число по отдельности."
   en: "A tensor is simply a table of numbers of any shape: a list (one row of numbers), an ordinary table (rows and columns) or a \"stack of tables\". Computer models do not work with letters and words, they work with such tables of numbers.\n\nThe key convenience: one command can process the whole table at once, and a graphics card runs it on thousands of cores simultaneously. This is why libraries like tfjs are a thousand times faster than recomputing each number separately."

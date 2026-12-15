@@ -1,6 +1,13 @@
 step: '2'
 order: 2
 docs: docs/02-bigram.md
+title: { ru: 'Биграммная модель', en: 'Bigram model' }
+summary:
+  {
+    ru: 'Первая модель: логиты, softmax, cross-entropy, цикл обучения и генерация.',
+    en: 'The first model: logits, softmax, cross-entropy, a training loop and generation.',
+  }
+components: [SoftmaxDemo]
 chart: { series: classics, value: 2.61 }
 metrics:
   - {

@@ -1,6 +1,12 @@
 step: '20'
 order: 20
 docs: docs/20-context.md
+title: { ru: 'Контекст 256 вместо 128', en: 'Context 256 instead of 128' }
+summary:
+  {
+    ru: 'Длинный контекст помогает, но только если расширять его в конце обучения.',
+    en: 'A longer context helps, but only if it is extended at the end of training.',
+  }
 metrics:
   - {
       label:

@@ -15,10 +15,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = await getCollection('glossary');
 const byId = new Map(all.map((x) => [x.id, x]));
 const stageData = await getCollection('stageData');
-const stageProse = (await getCollection('stages')).filter((x) => x.data.lang === lang);
 const stageLabel = (slug: string) => {
   const step = stageData.find((x) => x.id === slug)?.data.step ?? '';
-  const title = stageProse.find((x) => x.id === `${slug}/${lang}`)?.data.title ?? slug;
+  const title = stageData.find((x) => x.id === slug)?.data.title[lang] ?? slug;
   return `${t(lang, 'step')} ${step}. ${title}`;
 };
 const stageSorted = d.stages.toSorted((a, b) => (stageData.find((x) => x.id === a)?.data.order ?? 0) - (stageData.find((x) => x.id === b)?.data.order ?? 0));

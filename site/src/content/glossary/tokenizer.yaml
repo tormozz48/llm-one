@@ -7,7 +7,7 @@ long:
   ru: 'Функции encode (текст → id) и decode (id → текст). Символьный токенизатор самый простой и не теряет слов, но даёт длинные последовательности; позже мы заменим его своим BPE.'
   en: 'The functions encode (text → ids) and decode (ids → text). A character tokenizer is the simplest and never loses a word, but produces long sequences; later we replace it with our own BPE.'
 related: ['token', 'vocabulary', 'unk']
-stages: [01-tokenizer, 22-shape]
+stages: [01-tokenizer, 08-bpe, 14-corpus, 19-finetune, 22-shape, 23-long-run]
 diagram: tokenize
 explain:
   ru: "Токенизатор — переводчик между обычным текстом и номерами токенов. Он умеет в одну сторону превратить текст в последовательность номеров (encode), а в другую вернуть номера в текст (decode). Модель сама с буквами не работает: ей нужны только номера.\n\nПо тому, как токенизатор режет текст, зависит многое: сколько текста поместится в «поле зрения» модели и насколько легко ей встречать новые слова."

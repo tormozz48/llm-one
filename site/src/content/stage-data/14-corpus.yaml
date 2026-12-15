@@ -1,6 +1,12 @@
 step: '14'
 order: 14
 docs: docs/14-corpus.md
+title: { ru: 'Больше данных: литература и Википедия', en: 'More data: literature and Wikipedia' }
+summary:
+  {
+    ru: 'Корпус в 15 раз больше: модель перестала запоминать тексты, стиль стал энциклопедическим.',
+    en: 'A 15× larger corpus: the model stopped memorising texts and the style became encyclopedic.',
+  }
 chart: { series: mixed, value: 1.311 }
 metrics:
   - {

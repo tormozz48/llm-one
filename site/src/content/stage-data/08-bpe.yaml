@@ -1,6 +1,12 @@
 step: '8'
 order: 8
 docs: docs/08-bpe.md
+title: { ru: 'Свой BPE-токенизатор', en: 'Our own BPE tokenizer' }
+summary:
+  {
+    ru: 'Токены крупнее буквы: контекст в 3 раза длиннее, loss на символ 1.453 → 1.266.',
+    en: 'Tokens larger than a letter: a 3× longer context, loss per character 1.453 → 1.266.',
+  }
 chart: { series: classics, value: 1.266 }
 metrics:
   - { label: { ru: Словарь (токенов), en: Vocabulary (tokens) }, baseline: '161', value: '4000' }

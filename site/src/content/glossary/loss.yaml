@@ -7,24 +7,5 @@ long:
   ru: 'Мы используем cross-entropy, усреднённую по всем позициям батча. Всё, что мы улучшаем на протяжении проекта (размер модели, данные, настройки), измеряется падением этой величины на val-части корпуса.'
   en: 'We use cross-entropy averaged over all batch positions. Everything we improve throughout the project (model size, data, settings) is measured as a drop of this value on the val part of the corpus.'
 related: ['cross-entropy', 'loss-per-char', 'train-val-split']
-stages:
-  [
-    02-bigram,
-    03-autograd,
-    04-attention,
-    05-1-parallel,
-    05-2-webgpu,
-    05-gpt,
-    06-rope,
-    07-training,
-    11-gqa,
-    12-quantization,
-    13-fast-training,
-    14-corpus,
-    18-eval-ema,
-    19-finetune,
-    20-context,
-    21-tuning,
-    23-long-run,
-  ]
+stages: [02-bigram, 03-autograd, 04-attention, 05-1-parallel, 05-2-webgpu, 05-gpt, 06-rope, 07-training, 08-bpe, 11-gqa, 12-quantization, 13-fast-training, 14-corpus, 15-bigger, 18-eval-ema, 19-finetune, 20-context, 21-tuning, 22-shape, 23-long-run]
 diagram: loss-chart

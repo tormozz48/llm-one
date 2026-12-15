@@ -7,7 +7,7 @@ long:
   ru: 'Таблица строк: id выбирает строку. К эмбеддингу символа прибавляется эмбеддинг позиции, потому что внимание само не знает порядка. Позже вместо него будет RoPE.'
   en: 'A table of rows: an id selects a row. A position embedding is added to the character embedding because attention alone does not know order. Later it is replaced by RoPE.'
 related: ['self-attention']
-stages: [02-bigram, 04-attention, 08-bpe, 10-llama, 13-fast-training, 22-shape]
+stages: [02-bigram, 04-attention, 06-rope, 08-bpe, 09-inference, 10-llama, 13-fast-training, 22-shape]
 diagram: embedding
 explain:
   ru: "Модель не понимает слова, ей нужны числа. Эмбеддинг — это способ дать каждому слову (точнее, токену) «адрес» из нескольких чисел так, чтобы слова с близким смыслом получали близкие адреса.\n\nЭти адреса модель подбирает сама в ходе обучения, никто не задаёт их вручную. Из чтения текстов она замечает, что «князь» и «граф» встречаются в похожих местах, и ставит их рядом."

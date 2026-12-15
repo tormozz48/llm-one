@@ -7,7 +7,7 @@ long:
   ru: 'softmax(logits / T). При T<1 распределение острее и модель консервативнее, при T>1 плоское и случайное, T→0 это argmax.'
   en: 'softmax(logits / T). At T<1 the distribution is sharper and the model more conservative, at T>1 flatter and more random, T→0 is argmax.'
 related: ['softmax', 'top-k']
-stages: [02-bigram, 09-inference]
+stages: [02-bigram, 09-inference, 14-corpus, 15-bigger, 23-long-run]
 diagram: softmax-demo
 explain:
   ru: "Температура — ручка «смелости» при выборе следующего слова. Низкая температура делает модель осторожной: она почти всегда берёт самый вероятный вариант, текст получается предсказуемым и может зацикливаться. Высокая делает выбор более случайным: текст разнообразнее, но легко становится чепухой.\n\nТехнически температура делит оценки перед softmax: маленькое число усиливает разницу между вариантами, большое сглаживает её. Попробуйте ползунок в демонстрации ниже."

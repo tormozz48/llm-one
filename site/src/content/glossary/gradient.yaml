@@ -7,15 +7,5 @@ long:
   ru: 'Положительный градиент значит «параметр надо уменьшать», отрицательный — «увеличивать». Градиенты всех параметров даёт один обратный проход (autograd); норма их вектора контролируется clipping.'
   en: 'A positive gradient means "decrease the parameter", a negative one "increase it". One backward pass (autograd) yields the gradients of all parameters; the norm of their vector is controlled by clipping.'
 related: ['autograd', 'gradient-descent', 'gradient-clipping']
-stages:
-  [
-    02-bigram,
-    03-autograd,
-    04-attention,
-    05-1-parallel,
-    05-2-webgpu,
-    05-gpt,
-    07-training,
-    13-fast-training,
-  ]
+stages: [01-tokenizer, 02-bigram, 03-autograd, 04-attention, 05-1-parallel, 05-2-webgpu, 05-gpt, 07-training, 10-llama, 11-gqa, 13-fast-training, 15-bigger, 18-eval-ema, 20-context, 21-tuning]
 diagram: gradient-descent

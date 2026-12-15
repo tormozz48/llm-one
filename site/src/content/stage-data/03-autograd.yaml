@@ -1,6 +1,12 @@
 step: '3'
 order: 3
 docs: docs/03-autograd.md
+title: { ru: 'Свой autograd на скалярах', en: 'Our own scalar autograd' }
+summary:
+  {
+    ru: 'Как нейросеть считает градиенты: пишем backprop сами примерно на 150 строк.',
+    en: 'How a neural network computes gradients: we write backprop ourselves in about 150 lines.',
+  }
 metrics:
   - {
       label:

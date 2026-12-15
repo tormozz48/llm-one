@@ -7,4 +7,4 @@ long:
   ru: 'Ворота решают для каждого значения, сколько пропустить. Три матрицы вместо двух, поэтому скрытый размер 8C/3 вместо 4C.'
   en: 'The gate decides for every value how much to let through. Three matrices instead of two, so the hidden size is 8C/3 instead of 4C.'
 related: ['ffn', 'gelu']
-stages: [10-llama]
+stages: [10-llama, 22-shape]

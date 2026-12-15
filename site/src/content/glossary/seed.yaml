@@ -7,4 +7,4 @@ long:
   ru: 'Одинаковый seed даёт одинаковые батчи и одинаковые тексты, поэтому эксперименты сравнимы. Но каждый вариант обучен один раз с одним seed, и разница порядка 0.01 близка к шуму.'
   en: 'The same seed gives the same batches and the same texts, so experiments are comparable. But each variant was trained once with one seed and differences around 0.01 are close to noise.'
 related: ['batch', 'train-val-split']
-stages: [01-tokenizer, 10-llama, 18-eval-ema]
+stages: [01-tokenizer, 06-rope, 10-llama, 12-quantization, 15-bigger, 18-eval-ema, 23-long-run]

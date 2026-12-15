@@ -1,6 +1,12 @@
 step: '10'
 order: 10
 docs: docs/10-llama.md
+title: { ru: 'Детали как в Llama', en: 'Llama-style details' }
+summary:
+  {
+    ru: 'RMSNorm, SwiGLU и weight tying: модель на 23% меньше при том же качестве.',
+    en: 'RMSNorm, SwiGLU and weight tying: a 23% smaller model at the same quality.',
+  }
 chart: { series: classics, value: 1.27 }
 metrics:
   - {
