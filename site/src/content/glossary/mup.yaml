@@ -7,4 +7,4 @@ long:
   ru: 'При ширине 192 → 384 мы взяли LR 4e-3 · 192/384 = 2e-3. Отдельно LR для большой модели не подбирали, поэтому есть шанс, что оптимум другой.'
   en: 'Going from width 192 to 384 we took LR 4e-3 · 192/384 = 2e-3. We did not tune the LR for the large model separately, so the optimum may differ.'
 related: ['learning-rate', 'hyperparameter']
-stages: ['15-bigger']
+stages: [15-bigger]

@@ -7,4 +7,4 @@ long:
   ru: 'tfjs умеет считать на WebGPU. Данные с GPU нельзя прочитать синхронно (только await data()), поэтому на GPU переехал лишь воркер, а главный поток остался на WASM. Лучше всего работает один воркер: параллельность уже внутри каждого умножения матриц.'
   en: 'tfjs can compute on WebGPU. Data cannot be read from the GPU synchronously (only await data()), so only the worker moved to the GPU while the main thread stayed on WASM. One worker works best: parallelism already lives inside every matrix multiplication.'
 related: ['data-parallel']
-stages: ['05-2-webgpu']
+stages: [05-2-webgpu, 21-tuning]

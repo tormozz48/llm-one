@@ -7,4 +7,10 @@ long:
   ru: 'Таблица V×V логитов. Контекста нет, поэтому текст бессвязен, зато видны все механизмы, которые перейдут в GPT. Лучшая возможная биграмма на нашем тексте даёт val loss 2.602.'
   en: 'A V×V table of logits. There is no context so the text is incoherent, but it shows every mechanism that carries over to GPT. The best possible bigram on our text reaches val loss 2.602.'
 related: ['logits', 'adam']
-stages: ['02-bigram']
+stages: [02-bigram]
+explain:
+  ru: "Биграмма — самая простая «языковая модель»: чтобы угадать следующую букву, она смотрит только на одну, текущую. После «п» чаще идёт «о» или «р», после «ь» чаще пробел, и больше она ничего не знает.\n\nТекст у такой модели получается бессвязным: правильные сочетания двух букв, но не слова. Мы начали с неё, потому что на ней легко увидеть, как устроено обучение, а потом строили более умные модели."
+  en: "A bigram is the simplest \"language model\": to guess the next letter it looks only at one, the current letter. After \"п\" an \"о\" or \"р\" is more frequent, after \"ь\" a space is more frequent, and it knows nothing else.\n\nThe text of such a model is incoherent: correct pairs of letters but not words. We started with it because it makes it easy to see how training works, and then built smarter models."
+analogy:
+  ru: 'Как подсказка в телефоне, которая видит только последнюю букву: она предложит что-то правдоподобное для двух букв, но слово целиком уже не соберёт.'
+  en: 'Like a phone keyboard suggestion that sees only the last letter: it offers something plausible for two letters but cannot assemble a whole word.'

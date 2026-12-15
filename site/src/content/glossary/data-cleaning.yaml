@@ -7,4 +7,4 @@ long:
   ru: 'Без очистки модель писала «См. также: :Категория:…» и списки дат: такого однообразного текста много, и он учится быстрее всего. Мы режем статьи на «См. также», убираем категории, заготовки и таблицы, удаляем знаки ударения.'
   en: 'Without cleaning the model wrote "See also: :Category:…" and date lists: there is a lot of such uniform text and it is learned fastest. We cut articles at "See also", drop categories, stubs and tables and remove stress marks.'
 related: ['corpus']
-stages: ['14-corpus']
+stages: [14-corpus]

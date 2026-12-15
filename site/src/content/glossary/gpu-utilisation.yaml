@@ -7,4 +7,4 @@ long:
   ru: 'Шаг стоит примерно 6 × параметры × токены операций: ~67 млрд на шаг, за 0.207 с это ~325 GFLOPS при пике M1 ~2.6 TFLOPS, то есть ~12%. Остальное съедают запуски ядер без слияния операций.'
   en: 'A step costs about 6 × parameters × tokens operations: ~67 billion per step, over 0.207 s that is ~325 GFLOPS against an M1 peak of ~2.6 TFLOPS, i.e. ~12%. The rest goes to kernel launches without operation fusion.'
 related: ['profiling', 'webgpu']
-stages: ['13-fast-training']
+stages: [13-fast-training]

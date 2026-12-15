@@ -7,4 +7,5 @@ long:
   ru: 'Качество меряют на validation: иначе не отличить «выучила язык» от «запомнила текст». Мы режем токены на куски по 100 000 и каждый 10-й отдаём в validation, чтобы там были все авторы и не было утечек между соседними окнами.'
   en: 'Quality is measured on validation, otherwise we could not tell "learned the language" from "memorised the text". We cut tokens into chunks of 100,000 and give every 10th to validation, so every author is present and neighbouring windows do not leak.'
 related: ['overfitting', 'batch']
-stages: ['01-tokenizer', '02-bigram']
+stages: [01-tokenizer, 02-bigram]
+diagram: overfitting

@@ -7,4 +7,4 @@ long:
   ru: 'Kaplan et al. (2020): в широком диапазоне форма сети влияет слабо. Chinchilla: ~20 токенов на параметр. У нас модель в 5 раз больше дала −0.10 на символ, больше, чем все настройки шагов 18–22.'
   en: 'Kaplan et al. (2020): over a wide range the shape of the network matters little. Chinchilla: ~20 tokens per parameter. A model 5× larger gave us −0.10 per character, more than all the tuning of stages 18–22.'
 related: ['chinchilla', 'parameter']
-stages: ['15-bigger', '22-shape']
+stages: [15-bigger, 22-shape]

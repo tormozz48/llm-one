@@ -7,4 +7,22 @@ long:
   ru: 'Только self-attention с каузальной маской, без отдельного кодировщика. Наша модель устроена как GPT-2 (2019), затем модернизирована до Llama-стиля.'
   en: 'Only self-attention with a causal mask, with no separate encoder. Our model is built like GPT-2 (2019) and then modernised to the Llama style.'
 related: ['transformer-block', 'causal-mask', 'autoregressive']
-stages: ['05-gpt', '10-llama']
+stages:
+  [
+    01-tokenizer,
+    02-bigram,
+    05-1-parallel,
+    05-2-webgpu,
+    05-gpt,
+    06-rope,
+    07-training,
+    10-llama,
+    15-bigger,
+    21-tuning,
+  ]
+explain:
+  ru: "GPT — это тип нейросети, которая умеет одно: по началу текста предсказать, что идёт дальше. Одно слово (или кусочек слова) за другим она «дописывает» текст. Именно так работают и большие чат-боты, а наша маленькая модель устроена так же, только очень скромных размеров.\n\nВнутри GPT стопка одинаковых блоков, где каждое слово «смотрит» на предыдущие (это механизм внимания) и обдумывает увиденное. Слово «decoder-only» означает, что у модели нет отдельной части для чтения, она только продолжает текст."
+  en: "GPT is a type of neural network that can do one thing: predict what comes next from the beginning of a text. It \"completes\" a text one word (or word piece) after another. Large chatbots work the same way, and our small model is built the same way, only of very modest size.\n\nInside a GPT is a stack of identical blocks where every word \"looks\" at the previous ones (this is the attention mechanism) and thinks over what it saw. The term \"decoder-only\" means the model has no separate part for reading, it only continues the text."
+analogy:
+  ru: 'Друг, который доигрывает за вас фразу: вы говорите «Пойдём сегодня в…», а он предлагает «кино». Модель делает то же самое, только очень много раз подряд.'
+  en: 'A friend who finishes your sentence: you say "Let''s go to the…" and they offer "cinema". The model does the same thing, just many times in a row.'

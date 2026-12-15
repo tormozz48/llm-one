@@ -7,4 +7,4 @@ long:
   ru: 'Decay отделён от адаптивного шага и применяется только к матрицам (не к bias и LayerNorm). Настройки как у GPT-3 и Llama: β1 0.9, β2 0.95, λ 0.1.'
   en: 'Decay is decoupled from the adaptive step and applied only to matrices (not to biases and LayerNorm). Settings as in GPT-3 and Llama: β1 0.9, β2 0.95, λ 0.1.'
 related: ['adam', 'weight-decay']
-stages: ['07-training']
+stages: [07-training, 13-fast-training, 18-eval-ema, 19-finetune]

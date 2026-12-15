@@ -7,4 +7,5 @@ long:
   ru: При генерации каждый новый токен смотрит на все предыдущие. Чтобы не пересчитывать их ключи и значения на каждом шаге, мы храним их в кэше и считаем только для нового токена.
   en: During generation every new token attends to all previous ones. Instead of recomputing their keys and values at every step, we keep them in a cache and compute only the new token's.
 related: [self-attention, gqa]
-stages: [09-inference]
+stages: [09-inference, 11-gqa, 20-context]
+diagram: kv-calc

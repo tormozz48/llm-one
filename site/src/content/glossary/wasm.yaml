@@ -7,4 +7,4 @@ long:
   ru: 'Многопоточная сборка в Node не запускается, поэтому на CPU всё идёт в одном потоке; отсюда data parallelism на воркерах. Главный поток остаётся на WASM даже когда воркер считает на GPU.'
   en: 'The multithreaded build does not start in Node, so everything on the CPU runs in one thread, which led to data parallelism on workers. The main thread stays on WASM even when the worker computes on the GPU.'
 related: ['data-parallel', 'webgpu']
-stages: ['05-1-parallel']
+stages: [05-1-parallel]

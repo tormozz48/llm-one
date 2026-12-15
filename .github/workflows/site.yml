@@ -16,7 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: npm ci
+        working-directory: site
       - run: node scripts/check-content.mjs
+        working-directory: site
+      - run: node scripts/sync-term-stages.mjs --check
         working-directory: site
       - uses: withastro/action@v6
         with:

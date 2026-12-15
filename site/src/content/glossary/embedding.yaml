@@ -7,4 +7,11 @@ long:
   ru: 'Таблица строк: id выбирает строку. К эмбеддингу символа прибавляется эмбеддинг позиции, потому что внимание само не знает порядка. Позже вместо него будет RoPE.'
   en: 'A table of rows: an id selects a row. A position embedding is added to the character embedding because attention alone does not know order. Later it is replaced by RoPE.'
 related: ['self-attention']
-stages: ['02-bigram', '04-attention']
+stages: [02-bigram, 04-attention, 08-bpe, 10-llama, 13-fast-training, 22-shape]
+diagram: embedding
+explain:
+  ru: "Модель не понимает слова, ей нужны числа. Эмбеддинг — это способ дать каждому слову (точнее, токену) «адрес» из нескольких чисел так, чтобы слова с близким смыслом получали близкие адреса.\n\nЭти адреса модель подбирает сама в ходе обучения, никто не задаёт их вручную. Из чтения текстов она замечает, что «князь» и «граф» встречаются в похожих местах, и ставит их рядом."
+  en: "A model does not understand words, it needs numbers. An embedding is a way to give each word (more exactly, token) an \"address\" made of several numbers so that words with similar meaning get nearby addresses.\n\nThe model finds these addresses itself during training, nobody sets them by hand. From reading texts it notices that \"князь\" and \"граф\" appear in similar places and puts them next to each other."
+analogy:
+  ru: 'Координаты на карте города: кафе в соседних домах имеют близкие координаты, а аэропорт далеко. По координатам можно угадать, «похожи» ли места, не зная их названий.'
+  en: 'Coordinates on a city map: cafés in neighbouring buildings have close coordinates while the airport is far away. By coordinates you can guess whether places are "similar" without knowing their names.'

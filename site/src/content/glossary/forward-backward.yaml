@@ -7,4 +7,4 @@ long:
   ru: 'Шаг обучения: forward строит граф операций, backward проходит по нему в обратном порядке по правилу цепочки, затем оптимизатор обновляет веса. На GPU оба прохода идут в воркере.'
   en: 'A training step: forward builds the graph of operations, backward walks it in reverse by the chain rule, then the optimiser updates the weights. On the GPU both passes run in a worker.'
 related: ['autograd', 'chain-rule']
-stages: ['02-bigram', '03-autograd']
+stages: [02-bigram, 03-autograd]

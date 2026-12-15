@@ -7,4 +7,4 @@ long:
   ru: 'Догадки о медленных местах часто неверны. У нас скрытый пожиратель времени оказалась оценка loss (6.5 минут из 20), а пересылка весов, в которую мы подозревали, занимала 2%.'
   en: 'Guesses about slow spots are often wrong. Our hidden time sink was loss evaluation (6.5 minutes out of 20), while weight transfer, which we suspected, took only 2%.'
 related: ['webgpu']
-stages: ['13-fast-training']
+stages: [13-fast-training]

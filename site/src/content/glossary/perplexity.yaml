@@ -7,4 +7,4 @@ long:
   ru: 'При loss 2.6 perplexity около 13.5: модель в среднем колеблется между 13 символами вместо 161.'
   en: 'At loss 2.6 perplexity is about 13.5: the model hesitates between 13 characters instead of 161.'
 related: ['cross-entropy']
-stages: ['02-bigram']
+stages: [02-bigram]

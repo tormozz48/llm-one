@@ -7,4 +7,11 @@ long:
   ru: 'Начинаем с символов, находим самую частую пару, делаем её токеном и повторяем до словаря 4000. Частые слова становятся одним токеном, редкие делятся на части. У нас 3.13 символа на токен.'
   en: 'Start from characters, find the most frequent pair, make it a token and repeat until the vocabulary has 4000 entries. Frequent words become one token, rare ones are split. We get 3.13 characters per token.'
 related: ['tokenizer', 'loss-per-char']
-stages: ['08-bpe']
+stages: [01-tokenizer, 08-bpe, 14-corpus]
+diagram: tokenize
+explain:
+  ru: "BPE — способ придумать хороший словарь токенов самим текстом. Начинаем с отдельных букв, смотрим, какая пара соседних токенов встречается чаще всего («␣с», «то», «ал»), склеиваем её в новый токен и повторяем. После тысяч склеек частые слова превращаются в один токен, а редкие остаются собранными из кусочков.\n\nНепонятных слов при этом не бывает: любое слово можно собрать из букв. А важные слова, как « самых» или « князь», занимают всего одно место."
+  en: "BPE is a way to invent a good vocabulary of tokens out of the text itself. Start with single letters, see which pair of neighbouring tokens occurs most often (\"␣с\", \"то\", \"ал\"), glue it into a new token and repeat. After thousands of merges frequent words become one token while rare ones remain assembled from pieces.\n\nNo word is ever \"unknown\": any word can be assembled from letters. And important words like \" самых\" or \" князь\" take just one place."
+analogy:
+  ru: 'Сокращения в SMS: чаще всего пишемся «спс» вместо «спасибо». Частые слова получают короткую запись, а редкие пишем целиком.'
+  en: 'Abbreviations in text messages: we write "thx" instead of "thanks" most of the time. Frequent words get a short form while rare ones are written out in full.'

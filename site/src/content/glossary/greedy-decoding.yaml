@@ -7,4 +7,10 @@ long:
   ru: 'Детерминированно, но быстро зацикливается: «что я не могу сказать, что я не могу сказать…». Поэтому токен выбирают случайно по вероятностям, с температурой и top-p.'
   en: 'Deterministic but quickly loops: "что я не могу сказать, что я не могу сказать…". That is why the token is sampled by probabilities, with temperature and top-p.'
 related: ['temperature', 'top-p', 'autoregressive']
-stages: ['02-bigram', '09-inference']
+stages: [02-bigram, 09-inference]
+explain:
+  ru: "Жадный выбор — всегда брать самое вероятное слово и никогда не рисковать. Идея соблазнительная, но на практике текст быстро зацикливается: «я не могу сказать, что я не могу сказать, что я не могу…». Самое вероятное продолжение часто повторяет только что сказанное.\n\nПоэтому для генерации обычно берут случайный выбор по вероятностям с температурой и top-p, а жадный выбор оставляют для случаев, где нужен строго один воспроизводимый ответ."
+  en: "Greedy decoding means always taking the most probable word and never taking a risk. The idea is tempting but in practice the text quickly loops: \"я не могу сказать, что я не могу сказать, что я не могу…\". The most probable continuation often repeats what was just said.\n\nThat is why generation normally uses random choice by probabilities with temperature and top-p, and keeps greedy decoding for cases that need one strictly reproducible answer."
+analogy:
+  ru: 'Навигатор, который на каждом перекрёстке выбирает самый короткий путь прямо сейчас, и в итоге водит вас кругами по одному и тому же кварталу.'
+  en: 'A satnav that picks the shortest path right now at every junction and ends up leading you in circles round the same block.'

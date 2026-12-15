@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; current?: string }
+const { lang, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const data = (await getCollection('stageData')).toSorted((a, b) => a.data.order - b.data.order);
+const prose = (await getCollection('stages')).filter((s) => s.data.lang === lang);
+const items = data.flatMap((d) => {
+  const p = prose.find((s) => s.id === `${d.id}/${lang}`);
+  return p ? [{ id: d.id, step: d.data.step, title: p.data.title }] : [];
+});
+---
+<nav class="st-nav" aria-label={t(lang, 'stages')}>
+  <a class="all" href={`${base}/${lang}/stages/`}>{t(lang, 'stages')}</a>
+  <ol>
+    {items.map((x) => (
+      <li><a href={`${base}/${lang}/stages/${x.id}/`} aria-current={x.id === current ? 'page' : undefined}><span class="n">{x.step}</span> {x.title}</a></li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .st-nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.9rem; padding-right: 0.5rem; }
+  .st-nav .all { font-weight: 700; display: block; margin-bottom: 0.4rem; }
+  .st-nav ol { list-style: none; margin: 0; padding: 0; }
+  .st-nav li a { display: block; padding: 0.15rem 0.3rem; text-decoration: none; border-radius: 4px; }
+  .st-nav .n { display: inline-block; min-width: 1.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .st-nav a[aria-current='page'] { font-weight: 700; background: #8882; color: var(--fg); }
+  @media (max-width: 800px) { .st-nav { position: static; max-height: none; } }
+</style>

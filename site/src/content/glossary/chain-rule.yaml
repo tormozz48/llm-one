@@ -7,4 +7,4 @@ long:
   ru: 'Поэтому каждой операции достаточно знать только свою локальную производную. Если узел используется несколько раз, градиенты по путям складываются (+=).'
   en: 'So each operation only needs its own local derivative. If a node is used several times, the gradients along the paths add up (+=).'
 related: ['autograd']
-stages: ['03-autograd']
+stages: [03-autograd]

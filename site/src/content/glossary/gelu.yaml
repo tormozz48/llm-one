@@ -7,4 +7,4 @@ long:
   ru: 'В tfjs её нет, поэтому используем приближение из GPT-2: 0.5·x·(1 + tanh(√(2/π)·(x + 0.044715·x³))).'
   en: 'tfjs lacks it, so we use the GPT-2 approximation: 0.5·x·(1 + tanh(√(2/π)·(x + 0.044715·x³))).'
 related: ['ffn']
-stages: ['05-gpt']
+stages: [05-gpt, 10-llama]

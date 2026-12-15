@@ -7,4 +7,5 @@ long:
   ru: 'Текущий символ идёт к выходу в обход внимания, а градиент не затухает (производная 1 + f′). Без residual глубокие сети почти не обучаются.'
   en: 'The current character reaches the output bypassing attention, and the gradient does not fade (derivative 1 + f′). Without residuals deep networks barely train.'
 related: ['layernorm', 'multi-head']
-stages: ['05-gpt']
+stages: [05-gpt]
+diagram: transformer-block

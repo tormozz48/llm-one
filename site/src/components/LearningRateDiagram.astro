@@ -1,0 +1,36 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { cap: 'Один и тот же склон и три размера шага (learning rate). Слишком маленький — идём очень долго, подходящий — быстро приходим, слишком большой — перескакиваем долину и улетаем.', names: ['Слишком мал', 'В самый раз', 'Слишком велик'] },
+  en: { cap: 'The same slope and three step sizes (learning rate). Too small: it takes forever; just right: we arrive quickly; too large: we jump over the valley and fly away.', names: ['Too small', 'Just right', 'Too large'] },
+}[lang];
+const lrs = [0.06, 0.45, 1.06];
+const panels = lrs.map((lr, k) => {
+  const pts: number[] = []; let x = -2.6;
+  for (let i = 0; i < 9; i++) { pts.push(x); x = x - lr * 2 * x; if (Math.abs(x) > 4.2) { pts.push(Math.sign(x) * 4.2); break; } }
+  return { name: L.names[k]!, pts };
+});
+const px = (off: number, x: number) => off + 90 + x * 24;
+const py = (x: number) => 20 + 6.5 * x * x;
+---
+<figure class="diagram">
+  <svg viewBox="0 0 540 160" role="img" aria-label={L.cap}>
+    {panels.map((p, k) => {
+      const off = k * 180;
+      const curve = Array.from({ length: 43 }, (_, i) => { const x = -4.2 + i * 0.2; return `${px(off, x)},${Math.min(150, py(x))}`; }).join(' ');
+      return (<g>
+        <polyline points={curve} fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+        <polyline points={p.pts.map((x) => `${px(off, x)},${Math.min(150, py(x))}`).join(' ')} fill="none" stroke="#e8590c" stroke-width="1.8" />
+        {p.pts.map((x) => (<circle cx={px(off, x)} cy={Math.min(150, py(x))} r="3" fill="#e8590c" />))}
+        <text x={off + 90} y="156" text-anchor="middle" class="ax">{p.name}</text>
+      </g>);
+    })}
+  </svg>
+  <figcaption class="muted">{L.cap}</figcaption>
+</figure>
+<style>
+  .diagram svg { width: 100%; height: auto; color: var(--fg); }
+  .ax { font-size: 12px; fill: currentColor; }
+</style>
