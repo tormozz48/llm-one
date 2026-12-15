@@ -1,19 +1,3 @@
 category: architecture
-term: { ru: 'Квадратичная стоимость внимания', en: 'Quadratic cost of attention' }
-short:
-  ru: 'Матрица внимания T×T растёт как квадрат длины контекста.'
-  en: 'The T×T attention matrix grows as the square of the context length.'
-long:
-  ru: 'Шаг с контекстом 256 на 15–20% медленнее при том же числе токенов. Это главное ограничение трансформеров, с ним связаны KV-кэш и все приёмы длинного контекста.'
-  en: 'A step with context 256 is 15–20% slower at the same number of tokens. It is the main limitation of transformers and is behind the KV cache and every long-context trick.'
-related: ['context-length', 'kv-cache']
+related: [context-length, kv-cache]
 stages: [04-attention, 20-context]
-explain:
-  ru: "Чтобы каждое слово могло посмотреть на все предыдущие, нужно сравнить каждую пару слов. Если слов десять, пар порядка ста. Если слов в десять раз больше, то есть сто, пар уже порядка десяти тысяч, то есть в сто раз больше.\n\nИменно поэтому длинный текст обходится очень дорого, и модели ограничивают длину контекста: вычислений и памяти иначе не хватит."
-  en: "For every word to be able to look at all the earlier ones, every pair of words has to be compared. With ten words there are about a hundred pairs. With ten times more words, a hundred, there are about ten thousand pairs, a hundred times more.\n\nThat is exactly why a long text is very expensive and models limit the context length: otherwise there would not be enough computation and memory."
-analogy:
-  ru: 'Представьте вечеринку, где каждый гость должен пожать руку каждому. Для десяти гостей это немного рукопожатий, а для тысячи гостей их почти полмиллиона, и вечер закончится раньше, чем все успеют поздороваться.'
-  en: 'Imagine a party where every guest must shake hands with every other guest. For ten guests that is a modest number of handshakes, but for a thousand guests it is nearly half a million, and the evening ends before everyone has said hello.'
-background:
-  ru: "Слово «квадратичная» пришло из теории сложности вычислений: она изучает, как растёт время и память при росте размера задачи. Если при удвоении входа работа растёт вчетверо, говорят о квадратичной зависимости. Такие алгоритмы встречаются давно, и инженеры всегда стараются находить более быстрые.\n\nВнимание, в котором каждый элемент сравнивается со всеми остальными, как раз такое. Для коротких текстов это не страшно, но при десятках и сотнях тысяч слов становится серьёзным ограничением. Поэтому исследователи придумали много обходных путей: разреженное внимание, окна, приближённые методы, а также модели совсем другого типа, например на основе состояний.\n\nОдновременно появились способы ускорить саму реализацию, не меняя математику: аккуратная работа с памятью видеокарты даёт большой выигрыш. Поэтому на практике ограничением часто служит не только арифметика, но и память."
-  en: "The word 'quadratic' comes from computational complexity theory, which studies how time and memory grow as a problem gets bigger. If doubling the input makes the work grow fourfold, the dependence is called quadratic. Such algorithms have long been known, and engineers always try to find faster ones.\n\nAttention, in which every element is compared with all the others, is exactly like that. For short texts it is no problem, but with tens or hundreds of thousands of words it becomes a serious limit. So researchers invented many workarounds: sparse attention, sliding windows, approximate methods, and also models of an entirely different type, for example based on state-space ideas.\n\nAt the same time ways appeared to speed up the implementation without changing the maths: careful handling of graphics-card memory gives a big gain. So in practice the limit is often not only arithmetic but also memory."

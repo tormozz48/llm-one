@@ -1,12 +1,5 @@
 category: data
-term: { ru: 'Батч', en: 'Batch' }
-short:
-  ru: 'Несколько обучающих окон, обрабатываемых за один проход.'
-  en: 'Several training windows processed in one pass.'
-long:
-  ru: 'Из текста берут случайные окна длины blockSize+1 и сдвигают цель на один токен. Одно окно даёт blockSize примеров «предскажи следующий». Батч быстрее считается и усредняет шум градиента.'
-  en: 'Random windows of length blockSize+1 are taken from the text and the target is shifted by one token. One window yields blockSize "predict the next one" examples. A batch is faster to compute and averages out gradient noise.'
-related: ['context-length', 'train-val-split']
+related: [context-length, train-val-split]
 stages:
   [
     01-tokenizer,
@@ -24,12 +17,3 @@ stages:
     20-context,
     21-tuning,
   ]
-explain:
-  ru: "Батч — это пачка учебных примеров, которые модель разбирает за один раз. Вместо того чтобы подстраиваться после каждого отдельного примера, она смотрит на 32 или 64 сразу и усредняет, куда двигаться. Так подстройка точнее, а вычисления на видеокарте быстрее.\n\nОдин кусок текста даёт сразу много примеров: «п» → «о», «по» → «м», «пом» → «е» и так далее."
-  en: "A batch is a stack of training examples that the model handles at once. Rather than adjusting after each single example, it looks at 32 or 64 together and averages where to move. This makes the adjustment more accurate and the computation on a graphics card faster.\n\nOne piece of text yields many examples at once: \"п\" → \"о\", \"по\" → \"м\", \"пом\" → \"е\" and so on."
-analogy:
-  ru: 'Учитель проверяет сразу стопку тетрадей и по ним понимает, что весь класс путает, а не реагирует на ошибку одного ученика.'
-  en: "A teacher marks a whole stack of exercise books at once and learns from them what the entire class confuses rather than reacting to a single pupil's mistake."
-background:
-  ru: "Идея работать с группами примеров, а не с одним, старше нейросетей. В статистике и численных методах давно известно, что среднее по многим измерениям надёжнее одного: случайные выбросы гасят друг друга. Поэтому оптимизация «по мини-батчам» стала стандартом для обучения нейросетей любого типа: и для распознавания картинок, и для перевода, и для больших языковых моделей.\n\nОтдельная причина — железо. Видеокарты устроены так, что умеют выполнять одну и ту же операцию над многими числами одновременно. Обработать 64 примера вместе почти так же быстро, как один, поэтому батч помогает ещё и загрузить оборудование.\n\nРазмер батча — компромисс. Слишком маленький даёт шумную, нервную подстройку, слишком большой требует много памяти и иногда ухудшает результат. Большие модели обучают батчами в миллионы токенов, а чтобы поместить такой батч в память, его делят на части и копят поправки на несколько проходов."
-  en: "Working with groups of examples instead of a single one is older than neural networks. In statistics and numerical methods it has long been known that an average over many measurements is more reliable than one: random outliers cancel each other out. That is why optimising on \"mini-batches\" became the standard way to train neural networks of any kind, from image recognition to translation to large language models.\n\nThere is also a hardware reason. Graphics cards are built to apply the same operation to many numbers at the same time. Processing 64 examples together is almost as fast as processing one, so a batch also keeps the hardware busy.\n\nBatch size is a trade-off. A very small batch gives a noisy, jittery adjustment; a very large one needs a lot of memory and sometimes makes results worse. Large models are trained with batches of millions of tokens, and to fit such a batch in memory it is split into pieces whose gradients are accumulated over several passes."

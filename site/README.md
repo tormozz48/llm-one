@@ -16,8 +16,10 @@ npm run build    # validates all content against the schemas in src/content.conf
 - `src/content/stage-data/<slug>.yaml`: everything else about a stage: `step`, `order`, `docs`
   (path of the Russian doc in `docs/ru/`; the English one is `docs/en/` with the same name), `title` and `summary` (ru/en), `components` (interactive blocks shown
   under the text, registered in `StageExtras.astro`), `metrics`, `samples`. Numbers live only here.
-- `src/content/glossary/<id>.yaml`: a term with `term`, `short`, `long` in both languages,
-  `related` (term ids) and `stages` (stage slugs).
+- **Glossary text: `docs/ru/glossary/<id>.md` and `docs/en/glossary/<id>.md`.** Front matter: `term`, `short`, optional
+  `aliases`; four sections in this order: plain words, real-life example, technical, science and AI background.
+- `src/content/glossary/<id>.yaml`: language-neutral metadata of a term: `category`, `diagram` (optional),
+  `related` (term ids) and `stages` (stage slugs, kept in sync by `npm run sync:terms`).
 - `src/i18n.ts`: UI strings. `src/components/`: shared components.
 
 To add a stage: write `docs/ru/NN-name.md` and `docs/en/NN-name.md`, then copy `stage-data/23-long-run.yaml`

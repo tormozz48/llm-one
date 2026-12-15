@@ -1,19 +1,3 @@
 category: data
-term: { ru: 'Токен <unk>', en: 'The <unk> token' }
-short:
-  ru: 'Особый токен для редких символов, которых нет в словаре.'
-  en: 'A special token for rare characters that are not in the vocabulary.'
-long:
-  ru: 'Символ, встреченный реже 50 раз, нельзя выучить, а место в словаре он занимает. Все такие символы заменяются на <unk> (id 0): в нашем корпусе это 417 символов из 17 миллионов.'
-  en: 'A character seen fewer than 50 times cannot be learned, yet it takes a slot in the vocabulary. All such characters are replaced with <unk> (id 0): 417 characters out of 17 million in our corpus.'
-related: ['vocabulary']
+related: [vocabulary]
 stages: [01-tokenizer]
-explain:
-  ru: "<unk> — это специальный токен-заглушка, от английского «unknown», «неизвестный». Если в тексте встретился символ, которого нет в словаре модели, его заменяют на этот знак, чтобы не ломать программу.\n\nМодель при этом не узнаёт, что именно там было, она видит только пометку «здесь что-то непонятное». Поэтому важно, чтобы таких замен было совсем немного."
-  en: "<unk> is a special placeholder token, short for unknown. If the text contains a symbol that is not in the model's vocabulary, it is replaced with this mark so that the program does not break.\n\nThe model does not learn what was actually there; it only sees a note saying something unclear stood here. That is why it matters that there are very few such replacements."
-analogy:
-  ru: 'В субтитрах к фильму иногда стоит «[неразборчиво]»: слова были, но разобрать их не удалось. Зритель понимает, что пропуск есть, но что в нём, уже не узнать.'
-  en: 'In film subtitles you sometimes see [inaudible]: words were spoken but could not be made out. The viewer knows there is a gap, but what was in it cannot be recovered.'
-background:
-  ru: "Токен для неизвестного слова — наследие эпохи, когда модели работали с фиксированным словарём целых слов. Всё, чего в словаре не было, заменялось одним особым знаком, чаще всего записываемым как UNK. Так поступали и в машинном переводе, и в первых языковых моделях на нейросетях.\n\nУ метода были явные минусы. Имена, редкие термины, опечатки и новые слова превращались в одну и ту же пустышку, и смысл терялся. Модель могла выдать этот знак и в ответе, что выглядело нелепо. Поэтому исследователи придумали подсловные токены и байтовые словари: если любое слово можно собрать из мелких частей, неизвестных слов просто не остаётся.\n\nСегодня в крупных моделях особый токен неизвестного обычно почти не нужен, хотя другие служебные токены остались: начало текста, конец текста, разделители. Частое заблуждение: что модель «не знает» слово, раз видит такой знак. На самом деле информация была потеряна ещё до модели, на этапе кодирования."
-  en: "A token for the unknown word is a legacy of the era when models worked with a fixed vocabulary of whole words. Anything not in the vocabulary was replaced with a single special mark, most often written UNK. This was done in machine translation and in the first neural language models.\n\nThe method had obvious drawbacks. Names, rare terms, typos and new words all turned into the same blank, and the meaning was lost. The model could even produce this mark in its answer, which looked absurd. So researchers invented subword tokens and byte-level vocabularies: if any word can be assembled from small parts, there are simply no unknown words left.\n\nToday large models usually have little need for a special unknown token, although other service tokens remain: start of text, end of text, separators. A common misconception is that the model does not know the word when it sees such a mark. In fact the information was lost before the model, at the encoding step."

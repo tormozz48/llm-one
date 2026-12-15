@@ -1,20 +1,4 @@
 category: optimization
-term: { ru: KV-кэш, en: KV cache }
-short:
-  ru: Сохранённые ключи и значения внимания прошлых токенов.
-  en: Stored attention keys and values of past tokens.
-long:
-  ru: При генерации каждый новый токен смотрит на все предыдущие. Чтобы не пересчитывать их ключи и значения на каждом шаге, мы храним их в кэше и считаем только для нового токена.
-  en: During generation every new token attends to all previous ones. Instead of recomputing their keys and values at every step, we keep them in a cache and compute only the new token's.
+diagram: kv-calc
 related: [self-attention, gqa]
 stages: [04-attention, 09-inference, 11-gqa, 20-context]
-diagram: kv-calc
-explain:
-  ru: "Когда модель пишет текст, она добавляет по одному слову. Чтобы выбрать следующее, ей нужно «оглянуться» на все предыдущие и вспомнить, что в них важного. Эти пометки о прошлых словах и называются ключами и значениями. Считать их заново на каждом шаге расточительно, ведь они не меняются.\n\nKV-кэш — это блокнот, куда модель записывает пометки один раз и потом просто достаёт их оттуда."
-  en: "When a model writes text, it adds one word at a time. To choose the next one, it has to \"look back\" at all the previous ones and recall what is important in them. These notes about past words are called keys and values. Recomputing them at every step is wasteful, because they do not change.\n\nThe KV cache is a notebook in which the model writes the notes once and afterwards simply takes them out."
-analogy:
-  ru: 'Представьте, что вы пишете длинное письмо и каждый раз, добавляя фразу, перечитываете всё с начала, чтобы вспомнить содержание. Гораздо быстрее вести на полях короткие заметки и заглядывать в них.'
-  en: 'Imagine you are writing a long letter and every time you add a sentence you re-read everything from the beginning to recall what it says. It is much faster to keep short notes in the margin and glance at them.'
-background:
-  ru: "Идея кэша, то есть временного хранилища, чтобы не считать одно и то же дважды, одна из самых старых в информатике. Она используется всюду: в процессорах, браузерах, базах данных, на веб-сайтах.\n\nВ языковых моделях при генерации текста каждое новое слово зависит от всех предыдущих. Без кэша модель каждый раз заново пересчитывала бы промежуточные значения (ключи и значения в механизме внимания) для всего уже написанного. Сохранив их, она считает только для последнего слова. Генерация становится заметно быстрее.\n\nЦена этого удобства — память. Кэш растёт с длиной текста, и для длинных диалогов он может занимать больше места, чем сама модель. Поэтому значительная часть современных исследований посвящена способам сделать его компактнее."
-  en: "The idea of a cache, a temporary store that saves you from computing the same thing twice, is one of the oldest in computer science. It is used everywhere: in processors, browsers, databases, websites.\n\nIn language models, when text is generated, each new word depends on all the previous ones. Without a cache the model would recompute intermediate values (the keys and values in the attention mechanism) for everything already written. By saving them, it computes only for the last word. Generation becomes noticeably faster.\n\nThe price of this convenience is memory. The cache grows with the length of the text, and for long conversations it can take more space than the model itself. That is why a significant part of modern research is devoted to ways of making it more compact."

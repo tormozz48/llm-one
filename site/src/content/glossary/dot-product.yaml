@@ -1,19 +1,3 @@
 category: basics
-term: { ru: 'Скалярное произведение', en: 'Dot product' }
-short:
-  ru: 'Сумма попарных произведений координат: мера «похожести» векторов.'
-  en: 'The sum of pairwise products of coordinates: a measure of vector similarity.'
-long:
-  ru: 'В attention чем больше q·k, тем больше внимания получает позиция. Выходные логиты в weight tying тоже скалярные произведения скрытого состояния с эмбеддингами токенов.'
-  en: 'In attention the larger q·k, the more attention a position receives. The output logits under weight tying are also dot products of the hidden state with token embeddings.'
-related: ['qkv', 'weight-tying']
+related: [qkv, weight-tying]
 stages: [04-attention, 06-rope, 10-llama]
-explain:
-  ru: "Скалярное произведение — быстрый способ узнать, насколько два списка чисел «смотрят в одну сторону». Числа перемножают попарно и складывают. Если большие числа стоят на одних и тех же местах, результат большой, если нет — маленький или отрицательный.\n\nВ модели им меряют «насколько похоже»: насколько вопрос слова подходит к ответу другого слова. Чем выше результат, тем больше внимания одно слово уделит другому."
-  en: "The dot product is a quick way to find out how much two lists of numbers \"point in the same direction\". The numbers are multiplied pair by pair and summed. If big numbers sit in the same places the result is large, otherwise it is small or negative.\n\nThe model uses it to measure \"how similar\": how well one word's question fits another word's answer. The higher the result, the more attention one word pays to the other."
-analogy:
-  ru: 'Два человека оценили 5 фильмов по десятибалльной шкале. Если оба ставят высокие баллы одним и тем же фильмам, вкусы совпадают, и сумма произведений оценок получается большой.'
-  en: 'Two people rated 5 films on a ten-point scale. If both give high marks to the same films their tastes agree, and the sum of the products of their ratings comes out large.'
-background:
-  ru: "Скалярное произведение пришло из геометрии и физики. Его изучали задолго до компьютеров: оно показывает, насколько две стрелки (вектора) направлены в одну сторону. Если стрелки смотрят почти одинаково, результат большой и положительный; если перпендикулярны, он равен нулю; если в противоположные стороны, он отрицателен.\n\nВ физике с его помощью считают работу силы, в компьютерной графике освещённость поверхности, в поисковых системах похожесть документов и запросов. Именно поэтому в машинном обучении оно стало универсальным способом спросить: «насколько эти два набора чисел похожи?».\n\nВ нейронных сетях почти всё сводится к огромному количеству скалярных произведений: каждое умножение матриц состоит из них. Частое заблуждение, что «похожесть» здесь абсолютная. На деле результат зависит и от длины векторов, поэтому часто числа нормируют или делят на масштаб, чтобы длинные векторы не побеждали просто за счёт размера."
-  en: "The dot product comes from geometry and physics. It was studied long before computers: it tells you how much two arrows (vectors) point in the same direction. If the arrows point almost the same way, the result is large and positive; if they are perpendicular it is zero; if they point in opposite directions it is negative.\n\nIn physics it is used to compute the work done by a force, in computer graphics the brightness of a surface, in search engines how similar documents and queries are. That is why in machine learning it became the universal way to ask: \"how similar are these two sets of numbers?\".\n\nIn neural networks almost everything boils down to a huge number of dot products: every matrix multiplication is made of them. A common misconception is that the \"similarity\" is absolute. In fact the result also depends on the lengths of the vectors, so people often normalise the numbers or divide by a scale so that long vectors do not win simply because of their size."

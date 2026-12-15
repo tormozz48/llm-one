@@ -6,15 +6,16 @@ import { parse } from 'yaml';
 const SKIP = new Set(['a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-export function loadTerms(dir) {
+// Term names come from the front matter of docs/<lang>/glossary/<id>.md.
+export function loadTerms(docsDir) {
   const byLang = { ru: new Map(), en: new Map() };
-  for (const f of readdirSync(dir)) {
-    if (!f.endsWith('.yaml')) continue;
-    const id = f.slice(0, -5);
-    const data = parse(readFileSync(join(dir, f), 'utf8'));
-    for (const lang of ['ru', 'en']) {
-      const names = [data.term[lang], ...(data.aliases?.[lang] ?? [])];
-      for (const raw of names) {
+  for (const lang of ['ru', 'en']) {
+    const dir = join(docsDir, lang, 'glossary');
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith('.md')) continue;
+      const id = f.slice(0, -3);
+      const fm = parse(readFileSync(join(dir, f), 'utf8').match(/^---\n([\s\S]*?)\n---/)[1]);
+      for (const raw of [fm.term, ...(fm.aliases ?? [])]) {
         const name = raw.replace(/\s*\(.*?\)\s*/g, '').trim();
         if (name.length < 3 || name.includes(',') || / и | and /.test(name)) continue;
         byLang[lang].set(name.toLowerCase(), id);
@@ -76,10 +77,39 @@ function adaptDocs(tree, base, lang) {
   visit(tree);
 }
 
+// docs/<lang>/glossary/<id>.md: the term page renders its own title; mark up the example block
+// and leave a slot where the interactive diagram goes (before the "Technically" section).
+function adaptTerm(tree) {
+  const text = (n) => (n.children ?? []).map((c) => c.value ?? text(c)).join('');
+  const heads = tree.children.flatMap((n, i) =>
+    n.tagName === 'h2' ? [{ i, t: text(n).trim() }] : [],
+  );
+  const out = [];
+  heads.forEach((h, k) => {
+    const end = heads[k + 1]?.i ?? tree.children.length;
+    const nodes = tree.children.slice(h.i, end);
+    if (/^(Пример из жизни|A real-life example)$/.test(h.t))
+      out.push({
+        type: 'element',
+        tagName: 'section',
+        properties: { className: ['analogy'] },
+        children: nodes,
+      });
+    else if (/^(Технически|Technically)$/.test(h.t))
+      out.push(
+        { type: 'element', tagName: 'div', properties: { 'data-diagram-slot': '' }, children: [] },
+        ...nodes,
+      );
+    else out.push(...nodes);
+  });
+  tree.children = [...tree.children.slice(0, heads[0]?.i ?? 0), ...out];
+}
+
 export default function rehypeGlossary({ dir, base }) {
   const terms = loadTerms(dir);
   return (tree, file) => {
     const path = String(file.path ?? '');
+    if (/\/docs\/(ru|en)\/glossary\/[^/]+\.md$/.test(path)) return adaptTerm(tree);
     const isDocs = /\/docs\/(ru|en)\/[^/]+\.md$/.test(path);
     const lang = isDocs
       ? path.includes('/docs/en/')
@@ -103,7 +133,12 @@ export default function rehypeGlossary({ dir, base }) {
         parts.push({
           type: 'element',
           tagName: 'a',
-          properties: { href: `${base}/${lang}/glossary/${id}/`, className: ['term'] },
+          properties: {
+            href: `${base}/${lang}/glossary/${id}/`,
+            className: ['term'],
+            target: '_blank',
+            rel: 'noopener',
+          },
           children: [{ type: 'text', value: full }],
         });
         last = m.index + full.length;

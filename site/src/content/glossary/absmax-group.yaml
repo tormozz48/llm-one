@@ -1,19 +1,3 @@
 category: optimization
-term: { ru: 'Группы и absmax-масштаб', en: 'Groups and the absmax scale' }
-short:
-  ru: 'Один множитель scale на группу из 32 весов.'
-  en: 'One scale multiplier per group of 32 weights.'
-long:
-  ru: 'scale = max|w| / 127 (или / 7 для int4). Один scale на всю матрицу подбирается под самый большой вес и ломает маленькие; группы по 32 стоят +1 бит на вес.'
-  en: 'scale = max|w| / 127 (or / 7 for int4). One scale per matrix is tuned to the largest weight and crushes the small ones; groups of 32 cost +1 bit per weight.'
-related: ['quantization']
+related: [quantization]
 stages: [12-quantization]
-explain:
-  ru: "Чтобы сжать числа, их нужно «округлить» до небольшого набора значений. Но для округления нужна шкала: от какого до какого числа мы считаем? Absmax-масштаб — самый простой способ: берём самое большое по модулю число в группе и приравниваем его к краю шкалы.\n\nМы режем веса на маленькие группы и для каждой группы запоминаем свой множитель. Так одно слишком большое число не портит округление соседей из других групп."
-  en: "To compress numbers you have to \"round\" them to a small set of values. But rounding needs a ruler: from which number to which do we count? The absmax scale is the simplest way: take the number with the largest magnitude in the group and make it the end of the ruler.\n\nWe cut the weights into small groups and remember a separate multiplier for each group. This way one overly large number does not spoil the rounding of neighbours in other groups."
-analogy:
-  ru: 'Это как фотографировать людей в группах: каждой группе подбирают свою рамку по самому высокому человеку. Если подбирать одну рамку на весь стадион, она будет слишком большой для всех остальных.'
-  en: 'It is like taking photos of people in groups: for each group you choose a frame fitted to its tallest person. If you picked one frame for the whole stadium, it would be far too big for everyone else.'
-background:
-  ru: "Идея хранить числа с общим масштабом пришла из давней практики сжатия данных и обработки сигналов, например при записи звука и изображений. Чтобы поместить много значений в мало бит, находят самое большое по модулю значение и выражают остальные как доли от него.\n\nВ нейросетях это стало ключевой техникой квантования. Если масштаб один на всю огромную матрицу, то одно необычно большое число портит точность всех остальных. Поэтому веса делят на небольшие группы и дают каждой свой масштаб: выбросы портят лишь свою группу.\n\nКомпромисс очевиден: чем меньше группа, тем точнее, но тем больше места занимают сами множители. Размер группы подбирают как баланс между качеством и экономией, и разные библиотеки выбирают разные значения."
-  en: "The idea of storing numbers with a shared scale comes from long-standing practice in data compression and signal processing, for example in recording sound and images. To fit many values into few bits, you find the value with the largest magnitude and express the rest as fractions of it.\n\nIn neural networks this became a key quantisation technique. If there is a single scale for a whole huge matrix, one unusually large number spoils the precision of all the others. So weights are divided into small groups and each group gets its own scale: outliers only harm their own group.\n\nThe trade-off is clear: the smaller the group, the more accurate, but the more space the multipliers themselves take. Group size is chosen as a balance between quality and savings, and different libraries choose different values."

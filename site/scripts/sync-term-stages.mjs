@@ -7,7 +7,7 @@ import { loadTerms } from '../plugins/rehype-glossary.mjs';
 
 const root = new URL('../src/content/', import.meta.url).pathname;
 const check = process.argv.includes('--check');
-const terms = loadTerms(join(root, 'glossary'));
+const terms = loadTerms(join(root, '../../../docs'));
 const stageIds = readdirSync(join(root, 'stage-data'))
   .filter((f) => f.endsWith('.yaml'))
   .map((f) => f.slice(0, -5))

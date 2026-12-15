@@ -1,12 +1,6 @@
 category: data
-term: { ru: 'Токен', en: 'Token' }
-short:
-  ru: 'Единица, с которой работает модель: символ, часть слова или слово.'
-  en: 'The unit the model works with: a character, a subword or a word.'
-long:
-  ru: 'Нейросеть понимает только числа, поэтому текст режется на токены, и каждому токену соответствует целый id. Модель читает и выдаёт последовательности токенов. На первых этапах токен это один символ.'
-  en: 'A neural network only understands numbers, so text is cut into tokens and every token gets an integer id. The model reads and produces sequences of tokens. In the first stages a token is a single character.'
-related: ['tokenizer', 'vocabulary']
+diagram: tokenize
+related: [tokenizer, vocabulary]
 stages:
   [
     01-tokenizer,
@@ -28,13 +22,3 @@ stages:
     22-shape,
     23-long-run,
   ]
-diagram: tokenize
-explain:
-  ru: "Токен — «кирпичик» текста для модели. Это может быть одна буква, часть слова или слово целиком: зависит от того, как мы режем текст. Каждому токену соответствует номер, и именно номера, а не буквы, модель читает и выдаёт.\n\nНа первых этапах токен у нас — одна буква. Позже мы научились склеивать частые кусочки слов, и один токен стал в среднем равен трём буквам."
-  en: "A token is a \"brick\" of text for the model. It can be a single letter, a part of a word or a whole word, depending on how we cut the text. Every token has a number, and it is the numbers, not the letters, that the model reads and produces.\n\nIn the first stages our token is one letter. Later we learned to glue frequent word pieces and one token became equal to three letters on average."
-analogy:
-  ru: 'Конструктор LEGO: из деталей разного размера можно собрать любую модель. Токены — это детали, а текст — собранная из них постройка.'
-  en: 'A LEGO set: from pieces of different sizes any model can be built. Tokens are the pieces and the text is the construction built from them.'
-background:
-  ru: "Слово «токен» в информатике давно означает минимальную смысловую единицу, на которую разбирают текст. Когда компилятор читает программу, он сначала режет её на токены: ключевые слова, имена, знаки. В лингвистике так называют отдельное употребление слова в тексте. Языковые модели взяли это понятие и сделали его основой всего.\n\nГлавная причина проста: нейросеть работает с числами, а не с буквами. Значит, нужен договор о том, на какие кусочки резать текст. Если токены слишком мелкие (буквы), последовательности получаются длинными. Если слишком крупные (целые слова), словарь разрастается и модель теряется перед редкими словами. Подсловные токены — компромисс, который сегодня используют почти все большие модели.\n\nЧастое заблуждение: что токен равен слову. В русском и других языках с богатыми окончаниями одно слово часто занимает несколько токенов. Поэтому стоимость и лимиты у многих сервисов считают именно в токенах, а не в словах. Токенами бывают и не только тексты: у моделей для изображений и звука «токенами» называют кусочки картинки или фрагменты аудио."
-  en: "In computer science the word token has long meant the smallest meaningful unit that a text is broken into. When a compiler reads a program it first cuts it into tokens: keywords, names, symbols. In linguistics the word names a single occurrence of a word in a text. Language models took this idea and made it the foundation of everything.\n\nThe main reason is simple: a neural network works with numbers, not letters. So we need an agreement on what pieces to cut text into. If tokens are too small (letters), sequences become long. If they are too large (whole words), the vocabulary balloons and the model is lost on rare words. Subword tokens are a compromise that almost all large models use today.\n\nA common misconception is that a token equals a word. In languages with rich endings, such as Russian, one word often takes several tokens. That is why many services count prices and limits in tokens rather than words. And tokens are not only for text: for image and audio models the word is used for patches of a picture or fragments of sound."

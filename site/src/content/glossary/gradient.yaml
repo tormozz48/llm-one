@@ -1,12 +1,6 @@
 category: training
-term: { ru: 'Градиент', en: 'Gradient' }
-short:
-  ru: 'Для каждого параметра: как изменится loss, если его чуть увеличить.'
-  en: 'For each parameter: how the loss changes if it grows a little.'
-long:
-  ru: 'Положительный градиент значит «параметр надо уменьшать», отрицательный — «увеличивать». Градиенты всех параметров даёт один обратный проход (autograd); норма их вектора контролируется clipping.'
-  en: 'A positive gradient means "decrease the parameter", a negative one "increase it". One backward pass (autograd) yields the gradients of all parameters; the norm of their vector is controlled by clipping.'
-related: ['autograd', 'gradient-descent', 'gradient-clipping']
+diagram: gradient-descent
+related: [autograd, gradient-descent, gradient-clipping]
 stages:
   [
     01-tokenizer,
@@ -25,13 +19,3 @@ stages:
     20-context,
     21-tuning,
   ]
-diagram: gradient-descent
-explain:
-  ru: "Градиент отвечает на простой вопрос: «Если я чуть-чуть увеличу вот это число в модели, ошибка вырастет или упадёт, и насколько сильно?» Такой ответ есть у каждого числа модели, и все вместе они показывают, как лучше всего подправить модель.\n\nЕсли ошибка от увеличения числа растёт, число надо уменьшить, и наоборот. Чем больше по модулю градиент, тем сильнее это число влияет на результат."
-  en: "The gradient answers a simple question: \"If I increase this number in the model a tiny bit, will the error go up or down, and by how much?\" Every number in the model gets such an answer, and together they show how best to adjust the model.\n\nIf increasing a number makes the error grow, the number should be decreased, and the other way around. The larger the gradient in absolute value, the more strongly that number affects the result."
-analogy:
-  ru: 'Вы настраиваете душ: чуть повернули кран горячей воды и почувствовали, стало теплее или холоднее. Это и есть градиент для одной ручки: направление и сила реакции. Градиент модели — такие ощущения сразу для всех ручек.'
-  en: "You are adjusting a shower: you turn the hot tap a little and feel whether the water got warmer or colder. That is the gradient for one knob: the direction and strength of the reaction. A model's gradient is such feelings for all the knobs at once."
-background:
-  ru: "Слово «градиент» пришло из математического анализа и физики. Для функции от нескольких переменных градиент собирает вместе все «скорости изменения» по каждой переменной и указывает направление самого быстрого роста. В физике его используют, например, для описания перепада температуры или давления: тепло течёт против градиента температуры.\n\nВ машинном обучении градиент стал по-настоящему массовым инструментом, когда появились удобные способы вычислять его автоматически для очень сложных формул. Раньше формулы выводили вручную, и это ограничивало сложность моделей. Сегодня градиенты считаются автоматически для сетей с миллиардами чисел, и именно это сделало возможным современный ИИ.\n\nЧастая путаница: градиент — это не ответ и не «ошибка» сама по себе. Это подсказка о направлении. Он говорит, куда двигаться, но не говорит, как далеко можно зайти. Кроме того, он верен только рядом с текущей точкой: чуть дальше склон может быть уже другим."
-  en: "The word \"gradient\" comes from calculus and physics. For a function of several variables, the gradient gathers together the \"rates of change\" along every variable and points in the direction of steepest increase. In physics it is used, for example, to describe differences in temperature or pressure: heat flows against the temperature gradient.\n\nIn machine learning gradients became a mass-market tool when convenient ways appeared to compute them automatically for very complicated formulas. Earlier, formulas had to be differentiated by hand, which limited how complex models could be. Today gradients are computed automatically for networks with billions of numbers, and that is what made modern AI possible.\n\nA common confusion: the gradient is not the answer and not the \"error\" itself. It is a hint about direction. It tells you where to move, but not how far you can safely go. It is also only valid near the current point: a bit further away the slope may already be different."

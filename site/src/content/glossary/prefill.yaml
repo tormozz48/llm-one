@@ -1,19 +1,3 @@
 category: generation
-term: { ru: 'Prefill и инкрементальный шаг', en: 'Prefill and incremental step' }
-short:
-  ru: 'Сначала подсказка обрабатывается целиком, затем по одному токену.'
-  en: 'First the prompt is processed whole, then one token at a time.'
-long:
-  ru: 'Prefill заполняет KV-кэш подсказкой; дальше каждый токен считает q, k, v только для себя. Позиция нового токена равна длине кэша, поэтому появился offset для RoPE и маски.'
-  en: 'Prefill fills the KV cache with the prompt; after that each token computes q, k, v only for itself. The new token sits at the cache length, hence the offset for RoPE and the mask.'
-related: ['kv-cache', 'rope']
+related: [kv-cache, rope]
 stages: [09-inference]
-explain:
-  ru: "Генерация идёт в два этапа. Сначала модель один раз «прочитывает» всю затравку целиком и запоминает результат (это и есть prefill). Затем она добавляет по одному токену и для каждого нового считает только новую часть, а всё прочитанное берёт из памяти.\n\nБлагодаря этому длинная затравка стоит один раз, а не при каждом новом слове. Такая память называется KV-кэшем."
-  en: "Generation goes in two stages. First the model \"reads\" the whole prompt once and remembers the result (this is prefill). Then it adds one token at a time and for each new one computes only the new part, taking everything already read from memory.\n\nThanks to this a long prompt costs once rather than at every new word. This memory is called the KV cache."
-analogy:
-  ru: 'Вы читаете длинное письмо один раз, а потом отвечаете на вопросы по нему, не перечитывая с самого начала при каждом вопросе.'
-  en: 'You read a long letter once and then answer questions about it without rereading it from the start at every question.'
-background:
-  ru: "Идея разделить работу на две фазы возникла из практики запуска больших моделей. Когда вы отправляете длинный запрос, модель может обработать все его слова одновременно: каждое слово уже известно, и ждать нечего. Эта часть хорошо загружает видеокарту, потому что вычислений много и они параллельны.\n\nПотом начинается вторая фаза, когда ответ генерируется слово за словом, и каждый шаг упирается не в вычисления, а в скорость чтения памяти. Поэтому две фазы ведут себя совершенно по-разному, и инженеры, создающие системы обслуживания моделей, оптимизируют их отдельно, иногда даже на разных машинах.\n\nЗнать это полезно и обычному пользователю. Именно поэтому длинный запрос может заметно задерживать появление первого слова ответа, а дальше текст течёт быстро. Частое заблуждение: что время ответа зависит только от длины ответа. На деле на задержку до первого слова влияет и длина всего, что вы прислали."
-  en: "The idea of splitting the work into two phases came from the practice of serving large models. When you send a long request, the model can process all its words at once: every word is already known and there is nothing to wait for. This part loads the graphics card well, because there is a lot of computation and it is parallel.\n\nThen the second phase begins, when the answer is generated word by word, and each step is limited not by computation but by the speed of reading memory. So the two phases behave completely differently, and engineers building model-serving systems optimise them separately, sometimes even on different machines.\n\nThis is useful for an ordinary user to know too. It is why a long request can noticeably delay the first word of the reply, after which the text flows quickly. A common misconception is that response time depends only on the length of the answer. In fact the delay before the first word also depends on the length of everything you sent."

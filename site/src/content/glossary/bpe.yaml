@@ -1,20 +1,4 @@
 category: data
-term: { ru: 'BPE', en: 'BPE' }
-short:
-  ru: 'Токенизатор, который жадно склеивает самые частые пары в новые токены.'
-  en: 'A tokenizer that greedily merges the most frequent pairs into new tokens.'
-long:
-  ru: 'Начинаем с символов, находим самую частую пару, делаем её токеном и повторяем до словаря 4000. Частые слова становятся одним токеном, редкие делятся на части. У нас 3.13 символа на токен.'
-  en: 'Start from characters, find the most frequent pair, make it a token and repeat until the vocabulary has 4000 entries. Frequent words become one token, rare ones are split. We get 3.13 characters per token.'
-related: ['tokenizer', 'loss-per-char']
-stages: [01-tokenizer, 08-bpe, 10-llama, 14-corpus]
 diagram: tokenize
-explain:
-  ru: "BPE — способ придумать хороший словарь токенов самим текстом. Начинаем с отдельных букв, смотрим, какая пара соседних токенов встречается чаще всего («␣с», «то», «ал»), склеиваем её в новый токен и повторяем. После тысяч склеек частые слова превращаются в один токен, а редкие остаются собранными из кусочков.\n\nНепонятных слов при этом не бывает: любое слово можно собрать из букв. А важные слова, как « самых» или « князь», занимают всего одно место."
-  en: "BPE is a way to invent a good vocabulary of tokens out of the text itself. Start with single letters, see which pair of neighbouring tokens occurs most often (\"␣с\", \"то\", \"ал\"), glue it into a new token and repeat. After thousands of merges frequent words become one token while rare ones remain assembled from pieces.\n\nNo word is ever \"unknown\": any word can be assembled from letters. And important words like \" самых\" or \" князь\" take just one place."
-analogy:
-  ru: 'Сокращения в SMS: чаще всего пишемся «спс» вместо «спасибо». Частые слова получают короткую запись, а редкие пишем целиком.'
-  en: 'Abbreviations in text messages: we write "thx" instead of "thanks" most of the time. Frequent words get a short form while rare ones are written out in full.'
-background:
-  ru: "Byte Pair Encoding придумали не для нейросетей, а для сжатия данных: в 1990-х был описан приём, который заменяет самую частую пару соседних символов новым символом, и так шаг за шагом файл становится короче. Позже, в середине 2010-х, исследователи машинного перевода заметили, что тот же приём решает давнюю проблему: что делать с редкими и новыми словами.\n\nДо этого модели работали либо с целыми словами (и пасовали перед незнакомыми), либо с отдельными буквами (и получали слишком длинные тексты). BPE даёт золотую середину: части слов. Сегодня его варианты, в том числе работающие с байтами, лежат в основе токенизаторов многих известных языковых моделей.\n\nЧастое заблуждение: будто токены совпадают со словами или слогами. На самом деле границы определяет статистика, а не грамматика, поэтому разбиение иногда выглядит странно. Есть и другие методы, например Unigram и WordPiece, но идея у них та же: собрать словарь из самых полезных кусочков."
-  en: "Byte Pair Encoding was not invented for neural networks but for data compression: in the 1990s a trick was described that replaces the most frequent pair of neighbouring symbols with a new symbol, and step by step the file gets shorter. Later, in the mid-2010s, machine translation researchers noticed that the same trick solves an old problem: what to do with rare and new words.\n\nBefore that, models worked either with whole words (and gave up on unfamiliar ones) or with single letters (and got very long texts). BPE gives a middle path: pieces of words. Today its variants, including ones that work on bytes, sit under the tokenizers of many well-known language models.\n\nA common misconception is that tokens match words or syllables. In reality the boundaries come from statistics, not grammar, so the split sometimes looks odd. Other methods exist, such as Unigram and WordPiece, but the idea is the same: build a vocabulary out of the most useful pieces."
+related: [tokenizer, loss-per-char]
+stages: [01-tokenizer, 08-bpe, 10-llama, 14-corpus]

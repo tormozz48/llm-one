@@ -1,19 +1,3 @@
 category: architecture
-term: { ru: 'RoPE', en: 'RoPE' }
-short:
-  ru: 'Позиция поворачивает векторы query и key, а не прибавляется к токену.'
-  en: 'Position rotates the query and key vectors instead of being added to the token.'
-long:
-  ru: 'Пары координат поворачиваются на угол m·θ, и в скалярное произведение попадает только разность позиций. Внимание становится относительным, а обучаемой таблицы позиций нет. Используется в Llama, Mistral, Qwen.'
-  en: 'Coordinate pairs are rotated by the angle m·θ and only the difference of positions enters the dot product. Attention becomes relative and no learned position table is needed. Used in Llama, Mistral and Qwen.'
-related: ['embedding', 'self-attention']
+related: [embedding, self-attention]
 stages: [04-attention, 06-rope, 07-training, 08-bpe, 09-inference, 10-llama, 20-context]
-explain:
-  ru: "Модель должна знать, где в предложении стоит слово, иначе порядок слов для неё ничего не значит. Обычный способ — приписать каждому слову «номер места». RoPE делает хитрее: он слегка поворачивает числа слова, и чем дальше слово стоит, тем сильнее поворот.\n\nКогда два слова сравниваются, их повороты как бы вычитаются, и остаётся только разница, то есть расстояние между словами. Модель легко понимает, что слово стоит рядом или далеко."
-  en: "A model must know where in the sentence a word stands, otherwise word order means nothing to it. The usual way is to attach a 'seat number' to each word. RoPE is cleverer: it slightly rotates the word's numbers, and the further along the word stands, the bigger the rotation.\n\nWhen two words are compared, their rotations in effect subtract, and only the difference remains, that is, the distance between the words. The model easily grasps whether a word is nearby or far away."
-analogy:
-  ru: 'Представьте стрелки часов: если один человек смотрит на часы, показывающие три, а другой на часы, показывающие пять, то разницу в два часа можно определить, не зная, который именно час.'
-  en: 'Think of clock hands: if one person looks at a clock showing three and another at a clock showing five, you can tell the two-hour difference without knowing what the actual time is.'
-background:
-  ru: "Модели внимания сами по себе не знают порядка слов: для них «собака укусила человека» и «человек укусил собаку» выглядят одинаково. Поэтому в трансформеры вносят информацию о позиции. Сначала использовали синусоидальные узоры, добавляемые к входу, затем обучаемые векторы позиций, затем разные способы учитывать расстояние между словами.\n\nИдея поворотов опирается на старую математику: поворот вектора на угол хорошо описывается в геометрии, а угол между двумя повёрнутыми векторами зависит только от разницы поворотов. Поэтому оценка сходства запроса и ключа оказывается зависящей от относительного расстояния между словами, что очень естественно для языка.\n\nСегодня такие повороты используют во многих современных языковых моделях. Одно из практических преимуществ — возможность растягивать модель на более длинные тексты, чем она видела при обучении, хотя это не бесплатно и требует дополнительной подстройки."
-  en: "Attention models by themselves do not know word order: to them 'the dog bit the man' and 'the man bit the dog' look the same. That is why position information is put into transformers. First sinusoidal patterns added to the input were used, then learned position vectors, then various ways of accounting for the distance between words.\n\nThe idea of rotations builds on old mathematics: rotating a vector by an angle is well described in geometry, and the angle between two rotated vectors depends only on the difference of the rotations. So the similarity score between a query and a key depends on the relative distance between the words, which is very natural for language.\n\nToday such rotations are used in many modern language models. One practical advantage is the possibility of stretching a model to longer texts than it saw in training, although this is not free and needs extra tuning."

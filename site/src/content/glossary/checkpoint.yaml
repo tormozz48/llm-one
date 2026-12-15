@@ -1,12 +1,5 @@
 category: training
-term: { ru: 'Чекпоинт', en: 'Checkpoint' }
-short:
-  ru: 'Сохранённые веса и состояние оптимизатора.'
-  en: 'Saved weights and optimiser state.'
-long:
-  ru: 'Сохраняется на каждой оценке; лучший по val loss копируется отдельно. Состояние Adam тоже сохраняется, поэтому --resume продолжает обучение так, как будто его не прерывали.'
-  en: 'Saved at every evaluation; the best by val loss is copied separately. Adam state is saved too, so --resume continues exactly as if training had not been interrupted.'
-related: ['adamw']
+related: [adamw]
 stages:
   [
     07-training,
@@ -18,12 +11,3 @@ stages:
     21-tuning,
     23-long-run,
   ]
-explain:
-  ru: "Обучение большой модели может идти часами и днями. Если компьютер выключится или программа упадёт, без сохранений пришлось бы начинать всё заново. Чекпоинт — это снимок: все числа модели и вспомогательные данные, нужные для продолжения.\n\nЧекпоинты делают периодически, например каждые несколько минут. По ним можно возобновить обучение с того же места, сравнить модель на разных этапах или взять лучшую версию, если позже она начала ухудшаться."
-  en: "Training a big model can take hours or days. If the computer shuts down or the program crashes, without saves you would have to start over. A checkpoint is a snapshot: all the model's numbers plus the auxiliary data needed to continue.\n\nCheckpoints are made periodically, say every few minutes. You can use them to resume training from the same place, compare the model at different stages, or pick the best version if it got worse later."
-analogy:
-  ru: 'Это как сохранение в компьютерной игре перед сложным уровнем: если не получилось, вы не начинаете игру заново, а возвращаетесь к последней точке сохранения.'
-  en: 'It is like saving a video game before a hard level: if it goes wrong you do not restart the whole game, you go back to the last save point.'
-background:
-  ru: "Сохранение промежуточного состояния работы — старая практика в вычислениях. Научные расчёты на суперкомпьютерах могли идти днями или неделями, и сбой оборудования посреди такой работы означал потерю всего. Поэтому программы научились периодически записывать своё состояние на диск, чтобы продолжить с последней точки, а не с нуля. Те же идеи знакомы всем по автосохранению в текстовом редакторе или по сохранениям в компьютерных играх.\n\nВ обучении нейросетей чекпоинты используют сразу для нескольких целей. Во-первых, защита от сбоев при долгом обучении. Во-вторых, возможность вернуться к лучшему моменту, если дальше качество ухудшилось. В-третьих, обмен готовыми моделями: когда исследователи выкладывают «веса» модели, по сути они публикуют чекпоинт.\n\nЗаблуждение: что чекпоинт хранит только итоговую модель. Для продолжения обучения нужно сохранять ещё и состояние оптимизатора, иначе продолжение будет не таким гладким."
-  en: "Saving intermediate state is an old practice in computing. Scientific calculations on supercomputers could run for days or weeks, and a hardware failure in the middle meant losing everything. So programs learned to periodically write their state to disk, in order to resume from the last point instead of from scratch. The same ideas are familiar to everyone from the autosave of a text editor or the save points in video games.\n\nIn neural network training, checkpoints serve several purposes at once. First, protection against crashes in long runs. Second, the ability to return to the best moment if quality got worse afterwards. Third, sharing finished models: when researchers publish a model's weights, they are in essence publishing a checkpoint.\n\nA misconception is that a checkpoint holds only the final model. To continue training you also need to save the optimiser's state, otherwise the continuation is not as smooth."

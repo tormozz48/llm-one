@@ -1,19 +1,3 @@
 category: training
-term: { ru: 'Расширение контекста', en: 'Context extension' }
-short:
-  ru: 'Короткое дообучение на более длинных окнах в конце обучения.'
-  en: 'A short fine-tuning on longer windows at the end of training.'
-long:
-  ru: 'Основное обучение идёт на коротком контексте (дёшево), затем несколько сотен шагов на длинном. RoPE позволяет подать те же веса с окнами длиннее. Так сделаны LLaMA 2 и Code Llama.'
-  en: 'The main training runs on a short context (cheap), then a few hundred steps on a long one. RoPE lets the same weights take longer windows. This is how LLaMA 2 and Code Llama were made.'
-related: ['context-length', 'rope', 'fine-tuning']
+related: [context-length, rope, fine-tuning]
 stages: [20-context, 23-long-run]
-explain:
-  ru: "Контекст — это объём текста, который модель держит в поле зрения, отвечая на вопрос. Чем он длиннее, тем больше модель может учесть, но тем дороже обучение. Обучать на длинных текстах с самого начала расточительно.\n\nПоэтому сначала модель учат на коротких фрагментах, а в самом конце на короткое время показывают ей длинные. Она быстро привыкает видеть больше текста сразу, и затраты остаются небольшими."
-  en: "Context is the amount of text a model keeps in view while answering. The longer it is, the more the model can take into account, but the more expensive training becomes. Training on long texts from the very start is wasteful.\n\nSo the model first learns on short snippets, and only at the very end is it briefly shown long ones. It quickly gets used to seeing more text at once, and the cost stays small."
-analogy:
-  ru: 'Это как научиться бегать на короткие дистанции, а за пару недель до забега начать пробовать длинные пробежки: база уже есть, нужно лишь привыкнуть к большей дистанции.'
-  en: 'It is like learning to run short distances and then, a couple of weeks before a race, starting to try longer runs: the base is already there, you only need to get used to the bigger distance.'
-background:
-  ru: "Длина контекста, то есть сколько текста модель видит за один раз, долго была главным ограничением языковых моделей. Ранние модели читали лишь несколько сотен слов, а расчёты внимания растут очень быстро с ростом длины: учить сразу на длинных текстах дорого. Поэтому исследователи стали обучать модель в основном на коротких окнах, а потом в конце ненадолго дообучать на длинных. Так получается дешевле.\n\nЭта идея распространилась широко: многие современные модели получают длинное окно именно отдельным заключительным этапом. Часто для этого дополнительно подправляют способ кодирования позиций слов, чтобы модель не терялась на длинах, которых раньше не видела.\n\nЗаблуждение: что длинный контекст означает идеальную память. На практике модели могут хуже использовать информацию из середины длинного текста, и качество зависит не только от формальной длины окна, но и от того, как модель на таких текстах обучали."
-  en: "Context length, the amount of text a model can see at once, was long the main limit of language models. Early models read only a few hundred words, and the cost of attention grows very quickly with length, so training on long texts from the start is expensive. Researchers therefore began training models mostly on short windows, and then briefly fine-tuning on long ones at the end. That is much cheaper.\n\nThe idea has spread widely: many modern models gain their long window in a separate final stage. Often the way word positions are encoded is also adjusted, so the model does not get lost at lengths it has never seen.\n\nA misconception is that a long context means perfect memory. In practice models can use information from the middle of a long text less well, and quality depends not only on the nominal window size but also on how the model was trained on such texts."

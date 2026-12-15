@@ -1,20 +1,4 @@
 category: architecture
-term: { ru: 'Self-attention', en: 'Self-attention' }
-short:
-  ru: 'Каждая позиция собирает информацию с предыдущих, взвешивая их по содержимому.'
-  en: 'Every position gathers information from previous ones, weighting them by content.'
-long:
-  ru: 'Позиция строит query, key и value. Вес позиции j для позиции i определяется произведением q_i·k_j, нормированным softmax. Это главная идея трансформера (2017).'
-  en: 'A position builds a query, a key and a value. The weight of position j for position i comes from q_i·k_j normalised with softmax. This is the central idea of the transformer (2017).'
-related: ['qkv', 'causal-mask']
-stages: [04-attention]
 diagram: attention-demo
-explain:
-  ru: "Чтобы понять слово, часто нужно знать, что вокруг. В предложении «Кошка не села на диван, потому что она устала» слово «она» относится к кошке. Самовнимание позволяет каждому слову посмотреть на другие слова предложения и взять из них то, что нужно для понимания.\n\nМодель сама решает, на какие слова смотреть сильнее, а на какие слабее. Так слово обогащается смыслом из контекста и перестаёт быть просто изолированным набором чисел."
-  en: "To understand a word you often need to know what surrounds it. In 'The cat did not sit on the sofa because it was tired', the word 'it' refers to the cat. Self-attention lets each word look at the other words in the sentence and take what it needs for understanding.\n\nThe model decides for itself which words to look at more strongly and which less. This way a word is enriched with meaning from its context and stops being an isolated set of numbers."
-analogy:
-  ru: 'Это как на совещании: прежде чем высказаться, каждый участник слушает остальных, и к одним прислушивается внимательнее, чем к другим. Его итоговая мысль уже учитывает всё, что сказали коллеги.'
-  en: 'It is like a meeting: before speaking, each participant listens to the others, paying closer attention to some than to others. Their final thought already takes into account what their colleagues said.'
-background:
-  ru: "Самовнимание получило известность в 2017 году в статье о трансформерах, но его корни лежат в более ранних работах по механизму внимания в переводе и в идеях об ассоциативной памяти. Главная новинка была в том, что последовательность может «смотреть на саму себя», а не только на другую последовательность, и при этом всё считается параллельно.\n\nРаньше тексты обрабатывали рекуррентными сетями, которые читали слова по одному и передавали «память» дальше по цепочке. Такой способ медленный и плохо удерживает информацию издалека. Самовнимание позволяет любому слову напрямую обратиться к любому другому, а видеокарты умеют делать такие вычисления очень быстро.\n\nСегодня этот механизм применяют не только к тексту: к картинкам, разбитым на кусочки, к звуку, к белковым цепочкам и к данным роботов. Частое заблуждение — что внимание похоже на человеческое. Это математическая операция взвешенного усреднения, а название лишь образное."
-  en: "Self-attention became famous in 2017 with the transformer paper, but its roots lie in earlier work on attention in translation and in ideas about associative memory. The main novelty was that a sequence can 'look at itself', not just at another sequence, and that everything is computed in parallel.\n\nPreviously texts were handled by recurrent networks, which read words one at a time and passed 'memory' down the chain. That is slow and holds on poorly to information from far back. Self-attention lets any word turn directly to any other, and graphics cards can do such computations very quickly.\n\nToday the mechanism is applied beyond text: to images cut into pieces, to sound, to protein chains and to robot data. A common misconception is that it resembles human attention. It is a mathematical operation of weighted averaging, and the name is only a figure of speech."
+related: [qkv, causal-mask]
+stages: [04-attention]

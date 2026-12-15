@@ -1,20 +1,4 @@
 category: data
-term: { ru: 'Словарь', en: 'Vocabulary' }
-short:
-  ru: 'Набор всех токенов, которые знает модель.'
-  en: 'The set of all tokens the model knows.'
-long:
-  ru: 'Размер словаря V задаёт размер входного и выходного слоя: на каждом шаге модель выдаёт V чисел, по одному на каждый возможный следующий токен. В нашем символьном словаре 161 токен.'
-  en: 'The vocabulary size V sets the size of the input and output layers: at every step the model emits V numbers, one for each possible next token. Our character vocabulary has 161 tokens.'
-related: ['token', 'tokenizer', 'unk']
-stages: [01-tokenizer, 08-bpe, 09-inference, 10-llama, 13-fast-training, 14-corpus, 22-shape]
 diagram: tokenize
-explain:
-  ru: "Словарь — набор всех токенов, которые модель знает. Размер словаря задаёт «ширину» модели на входе и на выходе: на каждом шаге она оценивает каждый токен словаря как возможное продолжение.\n\nУ нашего первого словаря 161 токен (буквы, цифры, знаки). У словаря BPE 4000 токенов: буквы, слоги и целые частые слова. Бо́льший словарь короче записывает текст, но делает модель тяжелее."
-  en: "The vocabulary is the set of all tokens the model knows. Its size sets the \"width\" of the model at input and output: at each step it rates every token of the vocabulary as a possible continuation.\n\nOur first vocabulary has 161 tokens (letters, digits, signs). The BPE vocabulary has 4000 tokens: letters, syllables and whole frequent words. A larger vocabulary writes a text shorter but makes the model heavier."
-analogy:
-  ru: 'Набор букв в «Эрудите»: из тех плиток, что есть в мешке, можно составить любые слова. Если бы в наборе были готовые слоги и слова, фразы собирались бы быстрее, но мешок стал бы тяжелее.'
-  en: 'The letter tiles in Scrabble: from the tiles in the bag any words can be made. If the set also had ready syllables and words, phrases would be assembled faster but the bag would be heavier.'
-background:
-  ru: "Понятие словаря перекочевало в ИИ из лингвистики и обработки текстов: список единиц, с которыми умеет работать система. Раньше словарь составляли вручную или брали самые частые слова языка. В нейросетях каждому элементу словаря соответствует своя строка в таблице чисел, так что словарь напрямую определяет размер части модели.\n\nВыбор размера словаря — это компромисс. Маленький словарь надёжнее справляется с незнакомыми словами, но тексты становятся длинными и модели приходится читать больше токенов. Большой словарь записывает текст короче, зато редкие токены встречаются в данных так нечасто, что модель плохо их выучивает, а таблицы становятся тяжелее. В больших современных моделях встречаются словари от десятков тысяч до нескольких сотен тысяч токенов.\n\nЧастое заблуждение: что словарь модели — это перечень всех слов, которые она знает. На деле это набор кусочков, а знания о языке и мире хранятся в параметрах. Модель может написать слово, которого нет в словаре целиком, собрав его из частей."
-  en: "The notion of a vocabulary moved into AI from linguistics and text processing: a list of the units a system can work with. It used to be compiled by hand or taken as the most frequent words of a language. In neural networks every entry of the vocabulary corresponds to its own row in a table of numbers, so the vocabulary directly determines the size of part of the model.\n\nChoosing the vocabulary size is a compromise. A small vocabulary handles unfamiliar words more reliably, but texts get long and the model has to read more tokens. A large vocabulary writes text more briefly, but rare tokens appear in the data so seldom that the model learns them badly, and the tables get heavier. Large modern models have vocabularies from tens of thousands to a few hundred thousand tokens.\n\nA common misconception is that a model's vocabulary is a list of all the words it knows. In reality it is a set of pieces, while knowledge about language and the world is stored in the parameters. A model can write a word that is not in the vocabulary as a whole, assembling it from parts."
+related: [token, tokenizer, unk]
+stages: [01-tokenizer, 08-bpe, 09-inference, 10-llama, 13-fast-training, 14-corpus, 22-shape]

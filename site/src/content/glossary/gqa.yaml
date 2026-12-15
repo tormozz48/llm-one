@@ -1,20 +1,4 @@
 category: architecture
-term: { ru: 'Grouped-query attention', en: 'Grouped-query attention' }
-short:
-  ru: 'Головы запросов делятся на группы, у каждой группы одна пара k/v.'
-  en: 'Query heads are split into groups and each group shares one k/v pair.'
-long:
-  ru: 'Уменьшает KV cache в число голов на группу раз. У Llama 2 70B 8 k/v-голов вместо 64: кэш 1.3 ГБ вместо 10.7. Крайний случай, одна пара на все головы, называется multi-query attention (MQA).'
-  en: 'Shrinks the KV cache by the number of heads per group. Llama 2 70B uses 8 k/v heads instead of 64: a 1.3 GB cache instead of 10.7. The extreme case, one pair for all heads, is called multi-query attention (MQA).'
-related: ['kv-cache', 'multi-head']
-stages: [09-inference, 11-gqa]
 diagram: gqa
-explain:
-  ru: "В обычном внимании у каждой «головы» есть свой набор вопросов, свой набор ярлыков и свой набор содержимого. Всё это нужно хранить в памяти, пока модель пишет текст. В группированном внимании вопросов по-прежнему много, но ярлыки и содержимое делятся между несколькими головами одной группы.\n\nТак памяти требуется меньше, а качество почти не страдает: разные вопросы всё равно могут искать разное, просто в общем «каталоге»."
-  en: "In ordinary attention every 'head' has its own set of questions, its own set of labels and its own set of contents. All of this must be kept in memory while the model writes text. In grouped attention there are still many questions, but the labels and contents are shared among the heads of one group.\n\nThis needs less memory and quality barely suffers: different questions can still look for different things, just in a shared 'catalogue'."
-analogy:
-  ru: 'В библиотеке у каждого читателя свои вопросы, но каталог и книжные полки общие для небольшой группы читателей. Вместо десяти одинаковых каталогов достаточно двух-трёх, а искать каждый всё равно может своё.'
-  en: 'In a library every reader has their own questions, but a small group of readers shares one catalogue and one set of shelves. Instead of ten identical catalogues two or three are enough, and each reader can still search for something different.'
-background:
-  ru: "Идея разделять ресурсы между «головами» внимания появилась из практической проблемы: при генерации текста модель хранит в памяти кэш прошлых вычислений, и для больших моделей он занимает много места и замедляет работу. Сначала предложили крайний вариант, когда все головы делят одну пару ключей и значений (multi-query attention): память экономится сильно, но качество немного падает.\n\nГруппированное внимание стало компромиссом: пар ключей и значений меньше, чем голов запросов, но больше одной. Исследователи показали, что качество при этом почти не страдает, а скорость работы растёт. Этот приём сейчас используют многие современные открытые модели.\n\nОбщий урок шире, чем сам приём: в больших системах часто главная проблема не вычисления, а перемещение данных из памяти. Многие инженерные находки в ИИ, как и в обычных компьютерах, направлены именно на экономию памяти, а не на уменьшение числа арифметических операций."
-  en: "The idea of sharing resources between attention 'heads' grew out of a practical problem: when generating text the model keeps a cache of earlier computations in memory, and for large models it takes a lot of space and slows things down. First an extreme version was proposed, in which all heads share one pair of keys and values (multi-query attention): memory is saved a lot, but quality drops a little.\n\nGrouped attention became the compromise: there are fewer key-value pairs than query heads, but more than one. Researchers showed that quality hardly suffers while speed improves. Many modern open models use this trick today.\n\nThe general lesson is wider than the trick itself: in large systems the main problem is often not arithmetic but moving data around in memory. Many engineering discoveries in AI, as in ordinary computers, aim at saving memory rather than cutting the number of arithmetic operations."
+related: [kv-cache, multi-head]
+stages: [09-inference, 11-gqa]

@@ -1,19 +1,3 @@
 category: training
-term: { ru: 'AdamW', en: 'AdamW' }
-short:
-  ru: 'Adam, у которого weight decay применяется напрямую к весам.'
-  en: 'Adam with weight decay applied directly to the weights.'
-long:
-  ru: 'Decay отделён от адаптивного шага и применяется только к матрицам (не к bias и LayerNorm). Настройки как у GPT-3 и Llama: β1 0.9, β2 0.95, λ 0.1.'
-  en: 'Decay is decoupled from the adaptive step and applied only to matrices (not to biases and LayerNorm). Settings as in GPT-3 and Llama: β1 0.9, β2 0.95, λ 0.1.'
-related: ['adam', 'weight-decay']
+related: [adam, weight-decay]
 stages: [07-training, 08-bpe, 10-llama, 13-fast-training, 18-eval-ema, 19-finetune]
-explain:
-  ru: "Когда модель обучается слишком усердно, она может начать подгонять числа под конкретные примеры и хуже работать на новых. Один из способов этому мешать — понемногу «притягивать» все числа модели к нулю: каждый шаг они слегка уменьшаются. Это и называется weight decay, затухание весов.\n\nВ обычном Adam этот эффект смешивается с остальными подсказками и искажается. В AdamW затухание делается отдельным, честным шагом: сначала оптимизатор двигает числа по подсказкам, а потом все они чуть-чуть сжимаются."
-  en: "When a model trains too eagerly, it can start fitting its numbers to specific examples and do worse on new ones. One way to prevent this is to gently pull all the model's numbers toward zero: at every step they shrink a little. This is called weight decay.\n\nIn plain Adam this effect gets mixed up with the other hints and is distorted. In AdamW the decay is a separate, honest step: first the optimiser moves the numbers according to the hints, then all of them shrink slightly."
-analogy:
-  ru: 'Представьте садовника, который подстригает куст. Сначала куст растёт как хочет (шаг оптимизатора), а потом садовник каждый раз слегка подравнивает его целиком, чтобы он не разрастался вширь без меры.'
-  en: 'Picture a gardener trimming a bush. First the bush grows however it wants (the optimiser step), and then the gardener always gives the whole thing a light trim so it does not sprawl without limit.'
-background:
-  ru: "Идея «штрафовать слишком большие числа», чтобы модель не переучивалась, очень старая: в статистике её называют регуляризацией, а метод с квадратичным штрафом известен как гребневая регрессия. В обычном градиентном спуске такой штраф и «уменьшение весов» (weight decay) — по сути одно и то же. Но когда в 2010-х распространились адаптивные оптимизаторы вроде Adam, выяснилось, что штраф, добавленный в градиент, работает иначе, чем задумано: адаптивный шаг искажает его.\n\nИсследователи предложили развести две вещи: считать шаг оптимизатора отдельно, а вес уменьшать отдельно, напрямую. Так получился AdamW, и сегодня это один из самых распространённых оптимизаторов при обучении трансформеров, в том числе больших языковых моделей, а также моделей для изображений.\n\nРаспространённое заблуждение: «AdamW — это совсем другой алгоритм». На деле это Adam с аккуратно исправленным способом применения регуляризации, и именно эта мелочь заметно улучшает итоговое качество."
-  en: "The idea of penalising overly large numbers so a model does not overfit is very old: in statistics it is called regularisation, and the squared-penalty version is known as ridge regression. In plain gradient descent, adding such a penalty and shrinking the weights directly (weight decay) are essentially the same thing. But when adaptive optimisers like Adam became popular in the 2010s, researchers noticed that a penalty folded into the gradient no longer behaves as intended, because the adaptive step distorts it.\n\nThe fix was to separate the two jobs: compute the optimiser step on its own, and shrink the weights on their own, directly. That is AdamW, and today it is one of the most widely used optimisers for training transformers, including large language models, as well as image models.\n\nA common misconception is that AdamW is a completely different algorithm. In reality it is Adam with the regularisation applied in a cleaner way, and that small change noticeably improves final quality."

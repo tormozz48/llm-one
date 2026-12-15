@@ -5,6 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import StagesSidebar from '../../../components/StagesSidebar.astro';
 import Metrics from '../../../components/Metrics.astro';
 import Samples from '../../../components/Samples.astro';
+import { getTerms } from '../../../lib/glossary';
 import StageExtras from '../../../components/StageExtras.astro';
 export async function getStaticPaths() {
   const data = await getCollection('stageData');
@@ -21,9 +22,9 @@ const lang = Astro.params.lang as Lang;
 const { d, p } = Astro.props;
 const { Content } = await render(p);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const terms = (await getCollection('glossary'))
-  .filter((x) => x.data.stages.includes(d.id))
-  .toSorted((a, b) => a.data.term[lang].localeCompare(b.data.term[lang], lang));
+const terms = (await getTerms(lang))
+  .filter((x) => x.stages.includes(d.id))
+  .toSorted((a, b) => a.term.localeCompare(b.term, lang));
 ---
 <Base lang={lang} title={d.data.title[lang]} altPath={`stages/${d.id}/`} wide>
   <div class="layout">
@@ -36,6 +37,12 @@ const terms = (await getCollection('glossary'))
   <StageExtras lang={lang} names={d.data.components} />
   {d.data.metrics.length > 0 && <Metrics lang={lang} metrics={d.data.metrics} />}
   {d.data.samples.length > 0 && <Samples lang={lang} samples={d.data.samples} />}
+  {terms.length > 0 && (
+    <section class="terms">
+      <h2>{t(lang, 'stageTerms')}</h2>
+      <ul>{terms.map((x) => (<li><a href={`${base}/${lang}/glossary/${x.id}/`} target="_blank" rel="noopener">{x.term}</a></li>))}</ul>
+    </section>
+  )}
     </article>
   </div>
 </Base>

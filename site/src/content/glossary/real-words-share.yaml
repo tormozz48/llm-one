@@ -1,19 +1,3 @@
 category: metrics
-term: { ru: 'Доля настоящих слов', en: 'Share of real words' }
-short:
-  ru: 'Доля слов сгенерированного текста, встречающихся в корпусе минимум 3 раза.'
-  en: 'The share of words in generated text that occur in the corpus at least 3 times.'
-long:
-  ru: '8 текстов по 200 токенов, T 0.8, top-p 0.95. База: 84.6%, после шага 23: 96.7%, у модели 12.2 млн: 97.6%. По этой мере модели упираются в потолок; различие дальше видно в самом тексте.'
-  en: '8 texts of 200 tokens, T 0.8, top-p 0.95. Baseline 84.6%, after stage 23 96.7%, the 12.2M model 97.6%. By this measure models hit a ceiling; further differences show in the text itself.'
-related: ['loss', 'sampling']
+related: [loss, sampling]
 stages: [15-bigger, 23-long-run]
-explain:
-  ru: "Маленькая модель на ранних этапах обучения часто выдаёт «слова», которых нет в языке: что-то вроде «карабурдель». Доля настоящих слов показывает, какая часть слов в её тексте — реальные слова, которые встречаются в обучающих книгах.\n\nЭто простая проверка здравого смысла: если доля растёт, модель выучила, из чего состоит язык, даже если пока не умеет связывать слова в мысли."
-  en: "A small model in the early stages of training often produces \"words\" that do not exist in the language, something like \"karaburdel\". The share of real words shows what portion of the words in its text are real ones that occur in the training books.\n\nIt is a simple common-sense check: if the share grows, the model has learned what language is made of, even if it cannot yet connect words into thoughts."
-analogy:
-  ru: 'Это как слушать ребёнка, который только учится говорить. Сначала в его речи полно выдуманных слов, потом всё больше настоящих. Пока это не рассказы, но словарь уже правильный.'
-  en: 'It is like listening to a child who is just learning to talk. At first their speech is full of invented words, then more and more real ones. They are not yet telling stories, but the vocabulary is already right.'
-background:
-  ru: "Оценить качество сгенерированного текста гораздо труднее, чем качество предсказания. Для перевода и пересказа придумали метрики, сравнивающие результат с эталоном, но для свободного творчества эталона нет. Поэтому исследователи используют простые «санитарные» проверки: сколько слов существует на самом деле, насколько текст повторяется, насколько он разнообразен.\n\nИдея похожа на проверку орфографии: ловим явный брак, не пытаясь оценить красоту. Такие метрики грубые, но их легко посчитать автоматически и они хорошо ловят типичные болезни маленьких моделей: выдумывание несуществующих слов и зацикливание.\n\nОграничение в том, что настоящие слова ещё не означают осмысленный текст. Модель может писать грамматичную бессмыслицу из сплошь корректных слов, и эта метрика её не поймает."
-  en: "Judging the quality of generated text is much harder than judging prediction quality. For translation and summarisation, metrics were invented that compare the output with a reference, but for free writing there is no reference. So researchers use simple \"sanity\" checks: how many of the words really exist, how repetitive the text is, how varied it is.\n\nThe idea resembles a spell check: catch obvious defects without trying to judge beauty. Such metrics are crude, but they are easy to compute automatically and catch typical ailments of small models well: inventing non-existent words and getting stuck in loops.\n\nThe limitation is that real words do not yet mean meaningful text. A model can write grammatical nonsense made of perfectly valid words, and this metric will not catch it."

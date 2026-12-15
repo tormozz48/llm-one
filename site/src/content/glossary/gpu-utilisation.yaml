@@ -1,19 +1,3 @@
 category: optimization
-term: { ru: 'Утилизация GPU (FLOPS)', en: 'GPU utilisation (FLOPS)' }
-short:
-  ru: 'Доля пиковой вычислительной мощности, которую реально использует обучение.'
-  en: 'The share of peak compute that training actually uses.'
-long:
-  ru: 'Шаг стоит примерно 6 × параметры × токены операций: ~67 млрд на шаг, за 0.207 с это ~325 GFLOPS при пике M1 ~2.6 TFLOPS, то есть ~12%. Остальное съедают запуски ядер без слияния операций.'
-  en: 'A step costs about 6 × parameters × tokens operations: ~67 billion per step, over 0.207 s that is ~325 GFLOPS against an M1 peak of ~2.6 TFLOPS, i.e. ~12%. The rest goes to kernel launches without operation fusion.'
-related: ['profiling', 'webgpu']
+related: [profiling, webgpu]
 stages: [13-fast-training]
-explain:
-  ru: "У видеокарты есть «потолок» скорости: сколько вычислений она теоретически может выполнить за секунду. Утилизация показывает, какую долю этого потолка мы реально используем. Если она низкая, значит, мощный прибор большую часть времени простаивает.\n\nПричины бывают разные: данные не успевают подгружаться, вычисления слишком мелкие, часть работы идёт по очереди. Поэтому цифру утилизации смотрят в первую очередь, когда хотят ускорить обучение."
-  en: "A graphics card has a speed \"ceiling\": how many calculations it can in theory perform per second. Utilisation shows what share of this ceiling we actually use. If it is low, a powerful device spends most of its time idle.\n\nThe causes vary: data does not load fast enough, the calculations are too small, part of the work goes one step at a time. That is why utilisation is the first figure people check when they want to speed up training."
-analogy:
-  ru: 'Представьте фабрику, где станок может выпускать сто деталей в час, но рабочие подносят заготовки так медленно, что выходит только тридцать. Станок хороший, а используется он лишь на треть.'
-  en: 'Imagine a factory where a machine can make a hundred parts an hour, but workers bring the blanks so slowly that only thirty come out. The machine is good, yet only a third of it is used.'
-background:
-  ru: "Видеокарты придумали для игр: рисовать картинку нужно, выполняя одни и те же простые действия над миллионами точек сразу. Позже выяснилось, что точно такая же работа, умножение больших таблиц чисел, лежит в основе нейросетей, и видеокарты стали главным инструментом ИИ.\n\nПиковая мощность, которую указывает производитель, измеряется во FLOPS, то есть операциях с дробными числами в секунду. Но достичь её в реальной задаче почти невозможно: часть времени уходит на ожидание данных из памяти, на передачу между устройствами и на скучные мелкие операции.\n\nПоэтому инженеры смотрят на долю использования мощности. Даже очень хорошо настроенное обучение крупных моделей часто использует лишь около половины пика, а у маленьких моделей и простых реализаций доля может быть совсем скромной. Это нормально, но показывает, где ещё есть запас."
-  en: "Graphics cards were invented for games: drawing an image requires performing the same simple actions on millions of points at once. Later it turned out that exactly the same kind of work, multiplying large tables of numbers, lies at the heart of neural networks, and graphics cards became the main tool of AI.\n\nThe peak power quoted by the manufacturer is measured in FLOPS, that is, operations on fractional numbers per second. But reaching it in a real task is almost impossible: part of the time goes on waiting for data from memory, on transfers between devices and on boring small operations.\n\nThat is why engineers look at the share of power used. Even very well tuned training of large models often uses only about half of the peak, and for small models and simple implementations the share can be quite modest. This is normal, but it shows where there is still room to improve."

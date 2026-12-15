@@ -1,20 +1,4 @@
 category: basics
-term: { ru: 'Softmax', en: 'Softmax' }
-short:
-  ru: 'Превращает логиты в вероятности, сумма которых равна 1.'
-  en: 'Turns logits into probabilities that sum to 1.'
-long:
-  ru: 'p_i = exp(z_i) / Σ exp(z_j). На практике из логитов вычитают максимум, чтобы exp не переполнялся: результат не меняется.'
-  en: 'p_i = exp(z_i) / Σ exp(z_j). In practice the maximum is subtracted from the logits so that exp does not overflow; the result does not change.'
-related: ['logits', 'temperature']
-stages: [02-bigram, 03-autograd, 04-attention, 08-bpe, 13-fast-training]
 diagram: softmax-demo
-explain:
-  ru: "Softmax превращает любые оценки в проценты, которые в сумме дают 100%. Большая оценка получает большой процент, маленькая — маленький, но ни одному токену не достаётся ровно ноль.\n\nУ функции есть важное свойство: она усиливает различия. Если у одного варианта оценка заметно выше, он забирает почти весь процент. Поэтому её результат так чувствителен к температуре (см. ниже в демонстрации)."
-  en: "Softmax turns any scores into percentages that sum to 100%. A big score gets a big percentage, a small score a small one, but no token gets exactly zero.\n\nThe function has an important property: it amplifies differences. If one option has a noticeably higher score it takes almost all the percentage. That is why its result is so sensitive to temperature (see the demo below)."
-analogy:
-  ru: 'Распределение призового фонда: у кого больше баллов, тот получает большую долю, а все доли вместе всегда дают весь фонд.'
-  en: 'Sharing a prize fund: whoever has more points gets a larger share, and all shares together always add up to the whole fund.'
-background:
-  ru: "Функция пришла из статистической физики: похожая формула описывает, как частицы распределяются по уровням энергии при заданной температуре. Чем выше энергия, тем менее вероятно состояние, а температура определяет, насколько «размыто» распределение. Отсюда и важная роль температуры при генерации текста.\n\nВ машинном обучении softmax решает простую задачу: превратить любой набор оценок в набор вероятностей, которые положительны и в сумме дают единицу. Название отражает мягкую версию функции «максимум»: она не просто выбирает победителя, а отдаёт ему большую долю, оставляя немного остальным.\n\nИспользуют её не только в языковых моделях, но и везде, где нужно выбрать один вариант из многих: классификация изображений, механизм внимания, обучение с подкреплением. Частое заблуждение: что вероятность на выходе отражает реальную уверенность. Нейросети часто бывают излишне самоуверены, и 90 процентов в выходе softmax не означает, что модель права в девяти случаях из десяти."
-  en: "The function comes from statistical physics: a similar formula describes how particles spread over energy levels at a given temperature. The higher the energy, the less likely the state, and the temperature sets how \"blurred\" the distribution is. That is where the important role of temperature in text generation comes from.\n\nIn machine learning softmax solves a simple problem: turning any set of scores into a set of probabilities that are positive and add up to one. The name reflects a soft version of the \"maximum\" function: it does not just pick a winner but gives it a large share while leaving a little to the others.\n\nIt is used not only in language models but wherever one option must be chosen from many: image classification, the attention mechanism, reinforcement learning. A common misconception is that the output probability reflects real confidence. Neural networks are often overconfident, and 90 percent from a softmax does not mean the model is right nine times out of ten."
+related: [logits, temperature]
+stages: [02-bigram, 03-autograd, 04-attention, 08-bpe, 13-fast-training]
