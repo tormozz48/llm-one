@@ -7,4 +7,18 @@ long:
   ru: 'Сначала проза шести классиков (17 млн символов), затем RusLit целиком плюс шард русской Википедии: 249 млн символов, 76.3 млн BPE-токенов. Состав корпуса меняет loss сильнее, чем кажется.'
   en: 'First the prose of six classics (17M characters), then all of RusLit plus a shard of Russian Wikipedia: 249M characters, 76.3M BPE tokens. The make-up of the corpus changes the loss more than it seems.'
 related: ['train-val-split', 'chinchilla']
-stages: [01-tokenizer, 05-gpt, 08-bpe, 11-gqa, 12-quantization, 14-corpus, 15-bigger, 18-eval-ema, 19-finetune, 21-tuning, 22-shape, 23-long-run]
+stages:
+  [
+    01-tokenizer,
+    05-gpt,
+    08-bpe,
+    11-gqa,
+    12-quantization,
+    14-corpus,
+    15-bigger,
+    18-eval-ema,
+    19-finetune,
+    21-tuning,
+    22-shape,
+    23-long-run,
+  ]

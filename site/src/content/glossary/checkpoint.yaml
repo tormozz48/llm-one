@@ -7,4 +7,14 @@ long:
   ru: 'Сохраняется на каждой оценке; лучший по val loss копируется отдельно. Состояние Adam тоже сохраняется, поэтому --resume продолжает обучение так, как будто его не прерывали.'
   en: 'Saved at every evaluation; the best by val loss is copied separately. Adam state is saved too, so --resume continues exactly as if training had not been interrupted.'
 related: ['adamw']
-stages: [07-training, 11-gqa, 12-quantization, 14-corpus, 18-eval-ema, 19-finetune, 21-tuning, 23-long-run]
+stages:
+  [
+    07-training,
+    11-gqa,
+    12-quantization,
+    14-corpus,
+    18-eval-ema,
+    19-finetune,
+    21-tuning,
+    23-long-run,
+  ]
