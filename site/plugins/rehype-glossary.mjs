@@ -58,7 +58,7 @@ export default function rehypeGlossary({ dir, base }) {
         parts.push({
           type: 'element',
           tagName: 'a',
-          properties: { href: `${base}/${lang}/glossary/#${id}`, className: ['term'] },
+          properties: { href: `${base}/${lang}/glossary/${id}/`, className: ['term'] },
           children: [{ type: 'text', value: full }],
         });
         last = m.index + full.length;

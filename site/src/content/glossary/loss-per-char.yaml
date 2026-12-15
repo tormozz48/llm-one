@@ -8,3 +8,4 @@ long:
   en: 'loss per token / characters per token. Predicting a 3-letter piece is harder than one letter, so loss per token is not comparable.'
 related: ['bpe', 'cross-entropy']
 stages: ['08-bpe', '10-llama']
+diagram: loss-chart

@@ -8,3 +8,4 @@ long:
   en: 'Quality is measured on validation, otherwise we could not tell "learned the language" from "memorised the text". We cut tokens into chunks of 100,000 and give every 10th to validation, so every author is present and neighbouring windows do not leak.'
 related: ['overfitting', 'batch']
 stages: ['01-tokenizer', '02-bigram']
+diagram: overfitting

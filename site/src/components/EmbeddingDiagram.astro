@@ -1,0 +1,22 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { cap: 'Эмбеддинг — это «адрес» слова на карте смыслов. Близкие по смыслу слова получают близкие адреса. На самом деле карта не плоская, а имеет сотни измерений; здесь она упрощена до двух (схематично).' },
+  en: { cap: 'An embedding is the "address" of a word on a map of meaning. Words with similar meaning get nearby addresses. In reality the map has hundreds of dimensions rather than two; here it is simplified (schematic).' },
+}[lang];
+const pts = [['князь', 70, 50, 0], ['граф', 110, 70, 0], ['княжна', 80, 95, 0], ['город', 280, 60, 1], ['деревня', 320, 90, 1], ['шёл', 170, 150, 2], ['бежал', 220, 165, 2]] as const;
+const colors = ['#3b5bdb', '#2f9e44', '#e8590c'];
+---
+<figure class="diagram">
+  <svg viewBox="0 0 400 210" role="img" aria-label={L.cap}>
+    <rect x="1" y="1" width="398" height="208" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.3" />
+    {pts.map(([w, x, y, c]) => (<g><circle cx={x} cy={y} r="6" fill={colors[c]} /><text x={x + 10} y={y + 4} class="ax">{w}</text></g>))}
+  </svg>
+  <figcaption class="muted">{L.cap}</figcaption>
+</figure>
+<style>
+  .diagram svg { width: 100%; max-width: 480px; height: auto; color: var(--fg); }
+  .ax { font-size: 13px; fill: currentColor; }
+</style>

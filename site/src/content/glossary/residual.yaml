@@ -8,3 +8,4 @@ long:
   en: 'The current character reaches the output bypassing attention, and the gradient does not fade (derivative 1 + f′). Without residuals deep networks barely train.'
 related: ['layernorm', 'multi-head']
 stages: ['05-gpt']
+diagram: transformer-block

@@ -8,3 +8,4 @@ long:
   en: 'Attention moves information but hardly computes anything. This layer holds about two thirds of the transformer parameters.'
 related: ['multi-head', 'gelu']
 stages: ['05-gpt']
+diagram: transformer-block

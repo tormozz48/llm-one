@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { title: 'Как текст превращается в числа', chars: 'По символам: каждая буква — свой номер', bpe: 'BPE: частые куски слов — один токен', note: 'Модель видит только номера. Чем крупнее токены, тем больше текста помещается в её «поле зрения».' },
+  en: { title: 'How text becomes numbers', chars: 'By characters: every letter has its own number', bpe: 'BPE: frequent word pieces are one token', note: 'The model sees only numbers. The larger the tokens, the more text fits in its "field of view".' },
+}[lang];
+const chars = [['М', 104], ['о', 135], ['й', 130], ['␣', 2], ['д', 125], ['я', 152], ['д', 125], ['я', 152]];
+const bpe = ['Мой', '␣дя', 'дя', '␣самых', '␣че', 'ст', 'ных', '␣прав', 'ил'];
+---
+<figure class="diagram tok">
+  <figcaption><strong>{L.title}</strong></figcaption>
+  <p class="muted">{L.chars}: «Мой дядя»</p>
+  <div class="row">{chars.map(([c, id]) => (<span class="chip"><b>{c}</b><i>{id}</i></span>))}</div>
+  <p class="muted">{L.bpe}: «Мой дядя самых честных правил»</p>
+  <div class="row">{bpe.map((c) => (<span class="chip wide"><b>{c}</b></span>))}</div>
+  <p class="muted">{L.note}</p>
+</figure>
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .chip { display: inline-flex; flex-direction: column; align-items: center; border: 1px solid var(--accent); border-radius: 6px; padding: 0.15rem 0.5rem; min-width: 1.6rem; }
+  .chip b { font-weight: 500; }
+  .chip i { font-style: normal; font-size: 0.75rem; color: var(--muted); }
+  .chip.wide { background: #3b5bdb22; }
+</style>

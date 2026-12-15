@@ -8,3 +8,10 @@ long:
   en: 'Unlike top-k the size of the set is chosen at every step: 1 token where the model is sure, hundreds where it hesitates. Our defaults are temperature 0.8 and p 0.95.'
 related: ['top-k', 'temperature']
 stages: ['09-inference']
+diagram: softmax-demo
+explain:
+  ru: "Top-p берёт самые вероятные слова по очереди, пока их суммарная вероятность не достигнет p (например, 95%), и отбрасывает остальные. Где модель уверена, остаётся один-два слова. Где сомневается, остаются десятки.\n\nПоэтому top-p умнее, чем top-k: размер выбора подстраивается под ситуацию. Вместе с температурой 0.8 это стандартная настройка для большинства чат-ботов."
+  en: "Top-p takes the most probable words one by one until their total probability reaches p (say 95%) and discards the rest. Where the model is sure, one or two words remain. Where it hesitates, dozens remain.\n\nThat is why top-p is smarter than top-k: the size of the choice adapts to the situation. Together with a temperature of 0.8 it is the standard setting of most chatbots."
+analogy:
+  ru: 'Вы собираете компанию на вечер и приглашаете самых близких друзей по порядку, пока вместе они не покроют, скажем, 95% ваших «надёжных» планов. Список автоматически короче или длиннее в зависимости от вечера.'
+  en: 'You gather company for an evening and invite your closest friends in order until together they cover, say, 95% of your "reliable" plans. The list is automatically shorter or longer depending on the evening.'

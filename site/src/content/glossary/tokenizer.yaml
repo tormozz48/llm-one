@@ -8,3 +8,10 @@ long:
   en: 'The functions encode (text → ids) and decode (ids → text). A character tokenizer is the simplest and never loses a word, but produces long sequences; later we replace it with our own BPE.'
 related: ['token', 'vocabulary', 'unk']
 stages: ['01-tokenizer']
+diagram: tokenize
+explain:
+  ru: "Токенизатор — переводчик между обычным текстом и номерами токенов. Он умеет в одну сторону превратить текст в последовательность номеров (encode), а в другую вернуть номера в текст (decode). Модель сама с буквами не работает: ей нужны только номера.\n\nПо тому, как токенизатор режет текст, зависит многое: сколько текста поместится в «поле зрения» модели и насколько легко ей встречать новые слова."
+  en: "A tokenizer is a translator between ordinary text and token numbers. In one direction it turns text into a sequence of numbers (encode) and in the other it returns numbers to text (decode). The model itself does not work with letters: it only needs numbers.\n\nHow the tokenizer cuts text affects a lot: how much text fits in the model's \"field of view\" and how easily it meets new words."
+analogy:
+  ru: 'Азбука Морзе: правила, по которым буквы превращаются в точки и тире и обратно. Нужно знать правила в обе стороны.'
+  en: 'Morse code: rules by which letters turn into dots and dashes and back. You need to know the rules in both directions.'

@@ -8,3 +8,9 @@ long:
   en: 'Prefill fills the KV cache with the prompt; after that each token computes q, k, v only for itself. The new token sits at the cache length, hence the offset for RoPE and the mask.'
 related: ['kv-cache', 'rope']
 stages: ['09-inference']
+explain:
+  ru: "Генерация идёт в два этапа. Сначала модель один раз «прочитывает» всю затравку целиком и запоминает результат (это и есть prefill). Затем она добавляет по одному токену и для каждого нового считает только новую часть, а всё прочитанное берёт из памяти.\n\nБлагодаря этому длинная затравка стоит один раз, а не при каждом новом слове. Такая память называется KV-кэшем."
+  en: "Generation goes in two stages. First the model \"reads\" the whole prompt once and remembers the result (this is prefill). Then it adds one token at a time and for each new one computes only the new part, taking everything already read from memory.\n\nThanks to this a long prompt costs once rather than at every new word. This memory is called the KV cache."
+analogy:
+  ru: 'Вы читаете длинное письмо один раз, а потом отвечаете на вопросы по нему, не перечитывая с самого начала при каждом вопросе.'
+  en: 'You read a long letter once and then answer questions about it without rereading it from the start at every question.'

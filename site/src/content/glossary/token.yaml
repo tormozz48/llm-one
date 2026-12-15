@@ -8,3 +8,10 @@ long:
   en: 'A neural network only understands numbers, so text is cut into tokens and every token gets an integer id. The model reads and produces sequences of tokens. In the first stages a token is a single character.'
 related: ['tokenizer', 'vocabulary']
 stages: ['01-tokenizer']
+diagram: tokenize
+explain:
+  ru: "Токен — «кирпичик» текста для модели. Это может быть одна буква, часть слова или слово целиком: зависит от того, как мы режем текст. Каждому токену соответствует номер, и именно номера, а не буквы, модель читает и выдаёт.\n\nНа первых этапах токен у нас — одна буква. Позже мы научились склеивать частые кусочки слов, и один токен стал в среднем равен трём буквам."
+  en: "A token is a \"brick\" of text for the model. It can be a single letter, a part of a word or a whole word, depending on how we cut the text. Every token has a number, and it is the numbers, not the letters, that the model reads and produces.\n\nIn the first stages our token is one letter. Later we learned to glue frequent word pieces and one token became equal to three letters on average."
+analogy:
+  ru: 'Конструктор LEGO: из деталей разного размера можно собрать любую модель. Токены — это детали, а текст — собранная из них постройка.'
+  en: 'A LEGO set: from pieces of different sizes any model can be built. Tokens are the pieces and the text is the construction built from them.'

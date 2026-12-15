@@ -1,0 +1,29 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { cap: 'Ошибка на обучающем тексте (синяя) падает всё время, а на тексте, которого модель не видела (оранжевая), в какой-то момент начинает расти: модель зазубрила примеры вместо того, чтобы понять язык.', train: 'обучение (train)', val: 'проверка (val)', x: 'шаги обучения', y: 'ошибка' },
+  en: { cap: 'The error on the training text (blue) keeps falling while on text the model has not seen (orange) it starts to grow at some point: the model memorised examples instead of understanding the language.', train: 'training (train)', val: 'validation (val)', x: 'training steps', y: 'error' },
+}[lang];
+const X = (i: number) => 40 + i * 32;
+const train = Array.from({ length: 11 }, (_, i) => 2.6 * Math.exp(-i * 0.28) + 0.2);
+const val = Array.from({ length: 11 }, (_, i) => 2.6 * Math.exp(-i * 0.25) + 0.45 + Math.max(0, i - 5) ** 2 * 0.03);
+const Y = (v: number) => 20 + (2.8 - v) * 45;
+---
+<figure class="diagram">
+  <svg viewBox="0 0 400 190" role="img" aria-label={L.cap}>
+    <polyline points={train.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke="#3b5bdb" stroke-width="2.5" />
+    <polyline points={val.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke="#e8590c" stroke-width="2.5" />
+    <line x1="30" y1="170" x2="390" y2="170" stroke="currentColor" stroke-opacity="0.5" />
+    <text x="390" y="185" text-anchor="end" class="ax">{L.x}</text>
+    <text x="36" y="14" class="ax">{L.y}</text>
+    <text x="260" y="28" class="ax" fill="#e8590c">{L.val}</text>
+    <text x="260" y="140" class="ax" fill="#3b5bdb">{L.train}</text>
+  </svg>
+  <figcaption class="muted">{L.cap}</figcaption>
+</figure>
+<style>
+  .diagram svg { width: 100%; max-width: 480px; height: auto; color: var(--fg); }
+  .ax { font-size: 12px; fill: var(--muted); }
+</style>

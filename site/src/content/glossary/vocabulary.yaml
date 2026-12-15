@@ -8,3 +8,10 @@ long:
   en: 'The vocabulary size V sets the size of the input and output layers: at every step the model emits V numbers, one for each possible next token. Our character vocabulary has 161 tokens.'
 related: ['token', 'tokenizer', 'unk']
 stages: ['01-tokenizer']
+diagram: tokenize
+explain:
+  ru: "Словарь — набор всех токенов, которые модель знает. Размер словаря задаёт «ширину» модели на входе и на выходе: на каждом шаге она оценивает каждый токен словаря как возможное продолжение.\n\nУ нашего первого словаря 161 токен (буквы, цифры, знаки). У словаря BPE 4000 токенов: буквы, слоги и целые частые слова. Бо́льший словарь короче записывает текст, но делает модель тяжелее."
+  en: "The vocabulary is the set of all tokens the model knows. Its size sets the \"width\" of the model at input and output: at each step it rates every token of the vocabulary as a possible continuation.\n\nOur first vocabulary has 161 tokens (letters, digits, signs). The BPE vocabulary has 4000 tokens: letters, syllables and whole frequent words. A larger vocabulary writes a text shorter but makes the model heavier."
+analogy:
+  ru: 'Набор букв в «Эрудите»: из тех плиток, что есть в мешке, можно составить любые слова. Если бы в наборе были готовые слоги и слова, фразы собирались бы быстрее, но мешок стал бы тяжелее.'
+  en: 'The letter tiles in Scrabble: from the tiles in the bag any words can be made. If the set also had ready syllables and words, phrases would be assembled faster but the bag would be heavier.'

@@ -8,3 +8,4 @@ long:
   en: 'A positive gradient means "decrease the parameter", a negative one "increase it". One backward pass (autograd) yields the gradients of all parameters; the norm of their vector is controlled by clipping.'
 related: ['autograd', 'gradient-descent', 'gradient-clipping']
 stages: ['03-autograd']
+diagram: gradient-descent

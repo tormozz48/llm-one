@@ -8,3 +8,4 @@ long:
   en: 'Too small never reaches a good point, too large causes jumps or divergence. Small models usually take a larger LR than large ones. Our optimum is 4e-3 for 2.5M parameters.'
 related: ['warmup-cosine', 'adamw']
 stages: ['21-tuning']
+diagram: learning-rate

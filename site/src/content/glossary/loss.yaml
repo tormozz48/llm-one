@@ -8,3 +8,4 @@ long:
   en: 'We use cross-entropy averaged over all batch positions. Everything we improve throughout the project (model size, data, settings) is measured as a drop of this value on the val part of the corpus.'
 related: ['cross-entropy', 'loss-per-char', 'train-val-split']
 stages: ['02-bigram', '23-long-run']
+diagram: loss-chart

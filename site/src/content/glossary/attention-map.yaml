@@ -8,3 +8,4 @@ long:
   en: 'A row is the looking position, a cell is the weight. In stage 4 the map showed that the single head mostly looks at itself; in stage 5 the heads split into near and far.'
 related: ['self-attention', 'causal-mask']
 stages: ['04-attention', '05-gpt']
+diagram: attention-demo

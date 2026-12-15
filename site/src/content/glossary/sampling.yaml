@@ -8,3 +8,10 @@ long:
   en: 'It is controlled by temperature, top-k and top-p. Different settings trade coherence against variety; our defaults are T 0.8 and p 0.95.'
 related: ['temperature', 'top-k', 'top-p', 'greedy-decoding']
 stages: ['02-bigram', '09-inference']
+diagram: softmax-demo
+explain:
+  ru: "Сэмплирование — это «бросить кубик» по вероятностям модели. Если после слова «Князь» модель даёт 40% на «Андрей», 25% на «Пьер» и 35% на всё остальное, то мы берём «Андрей» в 40% случаев, «Пьер» в 25% и так далее.\n\nБлагодаря случайности один и тот же вопрос каждый раз даёт разный текст. Чтобы управлять степенью случайности, используют температуру, top-k и top-p."
+  en: "Sampling is \"rolling a die\" weighted by the model's probabilities. If after the word \"Князь\" the model gives 40% to \"Андрей\", 25% to \"Пьер\" and 35% to everything else, we take \"Андрей\" in 40% of cases, \"Пьер\" in 25% and so on.\n\nBecause of randomness the same question gives a different text each time. Temperature, top-k and top-p are used to control the degree of randomness."
+analogy:
+  ru: 'Рулетка, в которой сектора разного размера: чаще выпадает большой сектор, но иногда и маленький. Сектора — это вероятности слов.'
+  en: 'A roulette wheel with sectors of different size: the big sector comes up more often but sometimes a small one does. The sectors are the probabilities of words.'

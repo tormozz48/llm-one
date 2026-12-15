@@ -1,0 +1,34 @@
+---
+import type { Lang } from '../i18n';
+import SoftmaxDemo from './SoftmaxDemo.astro';
+import AttentionDemo from './AttentionDemo.astro';
+import KvCacheCalc from './KvCacheCalc.astro';
+import TransformerBlockDiagram from './TransformerBlockDiagram.astro';
+import GqaDiagram from './GqaDiagram.astro';
+import LossChart from './LossChart.astro';
+import TokenizeDiagram from './TokenizeDiagram.astro';
+import GradientDescentDiagram from './GradientDescentDiagram.astro';
+import LearningRateDiagram from './LearningRateDiagram.astro';
+import OverfittingDiagram from './OverfittingDiagram.astro';
+import QuantizationDiagram from './QuantizationDiagram.astro';
+import EmbeddingDiagram from './EmbeddingDiagram.astro';
+interface Props { id: string; lang: Lang }
+const { id, lang } = Astro.props;
+const registry: Record<string, any> = {
+  'softmax-demo': SoftmaxDemo,
+  'attention-demo': AttentionDemo,
+  'kv-calc': KvCacheCalc,
+  'transformer-block': TransformerBlockDiagram,
+  gqa: GqaDiagram,
+  'loss-chart': LossChart,
+  tokenize: TokenizeDiagram,
+  'gradient-descent': GradientDescentDiagram,
+  'learning-rate': LearningRateDiagram,
+  overfitting: OverfittingDiagram,
+  quantization: QuantizationDiagram,
+  embedding: EmbeddingDiagram,
+};
+const Diagram = registry[id];
+if (!Diagram) throw new Error(`Unknown term diagram "${id}"`);
+---
+<Diagram lang={lang} />
