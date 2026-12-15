@@ -7,4 +7,4 @@ long:
   ru: 'Дообучение на литературе даёт 0.109, но те же шаги на всём корпусе дают 0.025: настоящий эффект 0.084. Без контроля часть выигрыша от «просто учили дольше» легко принять за эффект идеи.'
   en: 'Fine-tuning on literature gives 0.109, but the same steps on the whole corpus give 0.025: the real effect is 0.084. Without a control, part of the gain from "simply trained longer" is easily taken for the effect of the idea.'
 related: ['fine-tuning', 'evaluation']
-stages: ['19-finetune', '20-context']
+stages: [19-finetune, 20-context]

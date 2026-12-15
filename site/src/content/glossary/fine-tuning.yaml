@@ -7,4 +7,4 @@ long:
   ru: 'Общий корпус даёт знание языка, второй этап сдвигает модель к нужному стилю. Так делают все LLM. Всегда нужен контрольный прогон с теми же шагами на общем корпусе: часть выигрыша даёт просто более долгое обучение.'
   en: 'The general corpus gives knowledge of the language, the second stage shifts the model to the target style. All LLMs do this. A control run with the same steps on the general corpus is a must: part of the gain comes simply from longer training.'
 related: ['catastrophic-forgetting', 'ema']
-stages: ['19-finetune', '23-long-run']
+stages: [15-bigger, 18-eval-ema, 19-finetune, 23-long-run]

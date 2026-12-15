@@ -7,4 +7,4 @@ long:
   ru: 'Потоки не делят объекты, поэтому модель описывается простыми данными (ModelSpec), а веса и градиенты пересылаются как Float32Array без копирования (transfer list).'
   en: 'Threads do not share objects, so the model is described by plain data (ModelSpec) and weights and gradients travel as Float32Array without copying (transfer list).'
 related: ['data-parallel', 'webgpu']
-stages: ['05-1-parallel', '05-2-webgpu']
+stages: [05-1-parallel, 05-2-webgpu]

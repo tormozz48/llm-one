@@ -7,4 +7,4 @@ long:
   ru: 'logits = h · Eᵀ. Экономит V×C параметров (у нас −23%) и ускоряет шаг. Маленькие модели его используют, большие отказались.'
   en: 'logits = h · Eᵀ. Saves V×C parameters (−23% for us) and speeds up the step. Small models use it, large ones dropped it.'
 related: ['embedding']
-stages: ['10-llama']
+stages: [10-llama]

@@ -7,4 +7,4 @@ long:
   ru: 'Уверена и права — loss 0, угадывает наугад — ln V (5.08 для 161 токена). Это точка отсчёта: если стартовый loss сильно больше, инициализация сломана. Всё, что мы дальше улучшаем, это эта величина.'
   en: 'Confident and right gives loss 0, guessing at random gives ln V (5.08 for 161 tokens). This is the reference point: if the starting loss is much larger, initialisation is broken. Everything we improve later is this number.'
 related: ['logits', 'perplexity', 'softmax']
-stages: ['02-bigram', '03-autograd']
+stages: [02-bigram, 03-autograd, 13-fast-training]

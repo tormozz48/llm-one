@@ -7,4 +7,4 @@ long:
   ru: 'Шаг с контекстом 256 на 15–20% медленнее при том же числе токенов. Это главное ограничение трансформеров, с ним связаны KV-кэш и все приёмы длинного контекста.'
   en: 'A step with context 256 is 15–20% slower at the same number of tokens. It is the main limitation of transformers and is behind the KV cache and every long-context trick.'
 related: ['context-length', 'kv-cache']
-stages: ['04-attention', '20-context']
+stages: [04-attention, 20-context]

@@ -7,7 +7,7 @@ long:
   ru: 'В отличие от top-k размер набора выбирается на каждом шаге: где модель уверена — 1 токен, где сомневается — сотни. У нас по умолчанию температура 0.8 и p 0.95.'
   en: 'Unlike top-k the size of the set is chosen at every step: 1 token where the model is sure, hundreds where it hesitates. Our defaults are temperature 0.8 and p 0.95.'
 related: ['top-k', 'temperature']
-stages: ['09-inference']
+stages: [09-inference]
 diagram: softmax-demo
 explain:
   ru: "Top-p берёт самые вероятные слова по очереди, пока их суммарная вероятность не достигнет p (например, 95%), и отбрасывает остальные. Где модель уверена, остаётся один-два слова. Где сомневается, остаются десятки.\n\nПоэтому top-p умнее, чем top-k: размер выбора подстраивается под ситуацию. Вместе с температурой 0.8 это стандартная настройка для большинства чат-ботов."

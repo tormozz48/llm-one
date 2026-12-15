@@ -7,4 +7,4 @@ long:
   ru: 'Подбираются прогонами с одним изменением за раз и сравнением на фиксированных батчах. Самый важный — максимальный learning rate (шаг 21).'
   en: 'They are chosen by runs that change one thing at a time and are compared on fixed batches. The most important one is the peak learning rate (stage 21).'
 related: ['learning-rate', 'warmup-cosine']
-stages: ['21-tuning', '22-shape']
+stages: [21-tuning, 22-shape]

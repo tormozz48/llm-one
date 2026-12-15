@@ -7,5 +7,5 @@ long:
   ru: 'loss на токен / символов на токен. Предсказать кусок из 3 букв труднее, чем одну букву, поэтому loss на токен несравним.'
   en: 'loss per token / characters per token. Predicting a 3-letter piece is harder than one letter, so loss per token is not comparable.'
 related: ['bpe', 'cross-entropy']
-stages: ['08-bpe', '10-llama']
+stages: [08-bpe, 10-llama, 18-eval-ema, 19-finetune, 21-tuning, 22-shape]
 diagram: loss-chart

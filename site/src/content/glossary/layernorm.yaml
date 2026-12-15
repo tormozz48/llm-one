@@ -7,5 +7,5 @@ long:
   ru: 'Без неё масштаб активаций гуляет от слоя к слою. Мы ставим её перед вниманием и MLP (pre-norm), как GPT-2.'
   en: 'Without it activation scale drifts from layer to layer. We put it before attention and the MLP (pre-norm), like GPT-2.'
 related: ['residual']
-stages: ['05-gpt']
+stages: [05-gpt, 10-llama]
 diagram: transformer-block

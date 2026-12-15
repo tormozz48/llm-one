@@ -7,5 +7,5 @@ long:
   ru: 'scale = max|w| / 127 (или 7 для int4), q = round(w / scale). Критично, сколько весов делят один scale: группы по 32 делают int4 пригодным (потеря 0.012 вместо 0.164 на символ).'
   en: 'scale = max|w| / 127 (or 7 for int4), q = round(w / scale). What matters is how many weights share one scale: groups of 32 make int4 usable (loss 0.012 instead of 0.164 per character).'
 related: ['kv-cache']
-stages: ['12-quantization']
+stages: [09-inference, 12-quantization]
 diagram: quantization

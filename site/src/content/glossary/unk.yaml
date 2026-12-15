@@ -7,4 +7,4 @@ long:
   ru: 'Символ, встреченный реже 50 раз, нельзя выучить, а место в словаре он занимает. Все такие символы заменяются на <unk> (id 0): в нашем корпусе это 417 символов из 17 миллионов.'
   en: 'A character seen fewer than 50 times cannot be learned, yet it takes a slot in the vocabulary. All such characters are replaced with <unk> (id 0): 417 characters out of 17 million in our corpus.'
 related: ['vocabulary']
-stages: ['01-tokenizer']
+stages: [01-tokenizer]

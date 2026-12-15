@@ -6,7 +6,7 @@ import { parse } from 'yaml';
 const SKIP = new Set(['a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function loadTerms(dir) {
+export function loadTerms(dir) {
   const byLang = { ru: new Map(), en: new Map() };
   for (const f of readdirSync(dir)) {
     if (!f.endsWith('.yaml')) continue;

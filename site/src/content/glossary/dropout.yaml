@@ -7,4 +7,4 @@ long:
   ru: 'Мы его не используем: корпус много больше, чем модель способна запомнить. Регуляризация планируется отдельным шагом 16.'
   en: 'We do not use it: the corpus is much larger than the model can memorise. Regularisation is planned as a separate stage 16.'
 related: ['overfitting', 'weight-decay']
-stages: ['05-gpt']
+stages: [05-gpt]

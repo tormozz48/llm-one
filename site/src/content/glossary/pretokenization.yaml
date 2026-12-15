@@ -7,4 +7,4 @@ long:
   ru: 'Пробел приклеивается к началу слова, цифры и пунктуация отделяются. Слияния не переходят границы слов, поэтому слово всегда кодируется одинаково. Побочный эффект: подсказка с пробелом на конце ломает генерацию.'
   en: 'A space is glued to the start of a word, digits and punctuation are separated. Merges never cross word boundaries, so a word is always encoded the same way. A side effect: a prompt ending with a space breaks generation.'
 related: ['bpe', 'tokenizer']
-stages: ['08-bpe']
+stages: [08-bpe]

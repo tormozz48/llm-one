@@ -7,4 +7,4 @@ long:
   ru: 'Хранит скользящие средние градиента и его квадрата. Стандарт для трансформеров; позже мы заменим его на AdamW.'
   en: 'Keeps moving averages of the gradient and its square. The standard for transformers; later we replace it with AdamW.'
 related: ['gradient-descent']
-stages: ['02-bigram']
+stages: [02-bigram, 05-1-parallel, 05-2-webgpu, 07-training]

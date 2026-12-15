@@ -7,7 +7,25 @@ long:
   ru: 'Размер модели считают в параметрах: биграмма 26 тыс., первый GPT 125 тыс., итоговая 12.2 млн. Параметры хранятся в матрицах (эмбеддинги, проекции внимания, MLP), и именно их меняет оптимизатор.'
   en: 'Model size is counted in parameters: bigram 26K, the first GPT 125K, the final one 12.2M. Parameters are stored in matrices (embeddings, attention projections, MLP) and these are what the optimiser changes.'
 related: ['gradient', 'embedding']
-stages: ['02-bigram', '05-gpt', '15-bigger']
+stages:
+  [
+    02-bigram,
+    03-autograd,
+    04-attention,
+    05-1-parallel,
+    05-2-webgpu,
+    05-gpt,
+    06-rope,
+    08-bpe,
+    10-llama,
+    11-gqa,
+    14-corpus,
+    15-bigger,
+    20-context,
+    21-tuning,
+    22-shape,
+    23-long-run,
+  ]
 explain:
   ru: "Параметры — это «ручки настройки» модели. Модель — это огромная формула, в которой тысячи или миллионы чисел, и именно от них зависит, что она ответит. Перед обучением эти числа случайные, и модель говорит чепуху. Обучение — это постепенная подстройка всех чисел так, чтобы ответы становились лучше.\n\nКогда говорят «модель на 12 миллионов параметров», имеют в виду, сколько таких чисел внутри. Чем их больше, тем больше модель может запомнить и понять, но тем дольше и дороже её обучать."
   en: "Parameters are the model's \"tuning knobs\". A model is one huge formula containing thousands or millions of numbers, and these numbers decide what it answers. Before training they are random and the model talks nonsense. Training is the gradual adjustment of all the numbers so that the answers get better.\n\nWhen people say \"a model with 12 million parameters\" they mean how many such numbers are inside. The more there are, the more the model can remember and understand, but the longer and more expensive it is to train."

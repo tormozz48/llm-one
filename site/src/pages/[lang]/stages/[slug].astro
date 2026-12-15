@@ -18,6 +18,10 @@ export async function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const { d, p } = Astro.props;
 const { Content } = await render(p);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const terms = (await getCollection('glossary'))
+  .filter((x) => x.data.stages.includes(d.id))
+  .toSorted((a, b) => a.data.term[lang].localeCompare(b.data.term[lang], lang));
 ---
 <Base lang={lang} title={p.data.title} altPath={`stages/${d.id}/`} wide>
   <div class="layout">
@@ -32,6 +36,8 @@ const { Content } = await render(p);
   </div>
 </Base>
 <style>
+  .terms ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; }
+  .terms li a { border: 1px solid #8886; border-radius: 999px; padding: 0.1rem 0.7rem; text-decoration: none; font-size: 0.9rem; display: inline-block; }
   .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; }
   article { max-width: 46rem; }
   @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }

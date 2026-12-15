@@ -7,7 +7,21 @@ long:
   ru: 'Нейросеть понимает только числа, поэтому текст режется на токены, и каждому токену соответствует целый id. Модель читает и выдаёт последовательности токенов. На первых этапах токен это один символ.'
   en: 'A neural network only understands numbers, so text is cut into tokens and every token gets an integer id. The model reads and produces sequences of tokens. In the first stages a token is a single character.'
 related: ['tokenizer', 'vocabulary']
-stages: ['01-tokenizer']
+stages:
+  [
+    01-tokenizer,
+    02-bigram,
+    06-rope,
+    08-bpe,
+    09-inference,
+    11-gqa,
+    12-quantization,
+    14-corpus,
+    15-bigger,
+    20-context,
+    21-tuning,
+    23-long-run,
+  ]
 diagram: tokenize
 explain:
   ru: "Токен — «кирпичик» текста для модели. Это может быть одна буква, часть слова или слово целиком: зависит от того, как мы режем текст. Каждому токену соответствует номер, и именно номера, а не буквы, модель читает и выдаёт.\n\nНа первых этапах токен у нас — одна буква. Позже мы научились склеивать частые кусочки слов, и один токен стал в среднем равен трём буквам."

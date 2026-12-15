@@ -7,4 +7,4 @@ long:
   ru: 'Операций меньше, параметров вдвое меньше, качество то же.'
   en: 'Fewer operations, half the parameters, the same quality.'
 related: ['layernorm']
-stages: ['10-llama']
+stages: [10-llama]

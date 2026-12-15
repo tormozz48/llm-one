@@ -7,5 +7,5 @@ long:
   ru: 'w ← w − lr · ∂L/∂w. Если увеличение w увеличивает loss, w надо уменьшать. Градиент даёт autograd.'
   en: 'w ← w − lr · ∂L/∂w. If increasing w increases the loss, w should decrease. The gradient comes from autograd.'
 related: ['autograd', 'adam']
-stages: ['02-bigram', '03-autograd']
+stages: [02-bigram, 03-autograd]
 diagram: gradient-descent

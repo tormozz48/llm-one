@@ -7,4 +7,4 @@ long:
   ru: 'Пары координат поворачиваются на угол m·θ, и в скалярное произведение попадает только разность позиций. Внимание становится относительным, а обучаемой таблицы позиций нет. Используется в Llama, Mistral, Qwen.'
   en: 'Coordinate pairs are rotated by the angle m·θ and only the difference of positions enters the dot product. Attention becomes relative and no learned position table is needed. Used in Llama, Mistral and Qwen.'
 related: ['embedding', 'self-attention']
-stages: ['06-rope']
+stages: [06-rope, 09-inference, 10-llama, 20-context]

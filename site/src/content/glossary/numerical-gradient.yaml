@@ -7,4 +7,4 @@ long:
   ru: 'Требует два прогона модели на каждый параметр, поэтому для обучения не годится, но отлично проверяет autograd: наш, численный и tfjs совпали до шестого знака.'
   en: 'Needs two model runs per parameter, so it is unusable for training but excellent for checking autograd: ours, the numeric one and tfjs agreed to six digits.'
 related: ['autograd', 'gradient']
-stages: ['03-autograd']
+stages: [03-autograd]

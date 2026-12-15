@@ -7,4 +7,4 @@ long:
   ru: 'h голов размера C/h решают независимо, куда смотреть: одна на предыдущую букву, другая на начало слова. Число параметров как у одной большой головы, выразительность выше.'
   en: 'h heads of size C/h decide independently where to look: one at the previous letter, another at the start of the word. The parameter count equals one large head, expressiveness is higher.'
 related: ['self-attention', 'residual']
-stages: ['05-gpt']
+stages: [05-gpt]

@@ -7,7 +7,7 @@ long:
   ru: 'Затравка задаёт стиль: «Князь Андрей» уводит в прозу, «Москва — столица» в энциклопедию. Пробел в конце затравки — известная ловушка BPE.'
   en: 'The prompt sets the style: "Князь Андрей" leads to prose, "Москва — столица" to an encyclopedia. A trailing space in a prompt is a well-known BPE trap.'
 related: ['autoregressive', 'pretokenization']
-stages: ['08-bpe', '23-long-run']
+stages: [08-bpe, 23-long-run]
 explain:
   ru: "Затравка (prompt) — это начало текста, которое вы даёте модели, чтобы она его продолжила. Модель ничего не «отвечает» в человеческом смысле: она дописывает текст так, как бы он мог выглядеть дальше. Поэтому от затравки зависит стиль: «Князь Андрей» уводит в прозу XIX века, «Москва — столица» в энциклопедию.\n\nМелочи тоже важны. Если затравка заканчивается пробелом, модель может получить странный текст с двойными пробелами: так устроена токенизация, и это известная ловушка."
   en: "A prompt is the beginning of a text that you give the model so that it continues it. The model does not \"answer\" in a human sense: it adds text the way it might look further on. That is why the style depends on the prompt: \"Князь Андрей\" leads to nineteenth-century prose, \"Москва — столица\" to an encyclopedia.\n\nSmall details matter too. If the prompt ends with a space the model may produce a strange text with double spaces: this comes from how tokenisation works and is a well-known trap."

@@ -7,7 +7,7 @@ long:
   ru: 'Умножение one-hot вектора на матрицу просто выбирает строку, то есть это и есть эмбеддинг. Позже мы заменили его на gather (чтение по индексу), потому что матрица [позиции × словарь] стоила трети времени на GPU.'
   en: 'Multiplying a one-hot vector by a matrix just selects a row, which is exactly an embedding. Later we replaced it with gather (indexed reads) because a [positions × vocabulary] matrix took a third of GPU time.'
 related: ['embedding']
-stages: ['02-bigram', '13-fast-training']
+stages: [02-bigram, 13-fast-training]
 explain:
   ru: "One-hot вектор — способ записать «номер» числом-переключателем: вместо «токен номер 3» записываем ряд нулей с единицей на третьем месте: 0, 0, 1, 0, 0. Так номер токена становится таблицей чисел, с которой умеет работать модель.\n\nУмножение такого вектора на таблицу просто «выбирает» одну строку этой таблицы. Поэтому это и есть эмбеддинг в простейшем виде: номер токена выбирает его адрес."
   en: "A one-hot vector is a way to write a \"number\" with switches: instead of \"token number 3\" we write a row of zeros with a one in third place: 0, 0, 1, 0, 0. This turns a token number into a table of numbers the model can work with.\n\nMultiplying such a vector by a table simply \"picks\" one row of that table. That is why this is an embedding in its simplest form: the token number picks its address."

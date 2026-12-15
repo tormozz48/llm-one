@@ -7,5 +7,5 @@ long:
   ru: 'Стохастический градиентный спуск без памяти о прошлых шагах. Мы использовали его на своём autograd; в моделях на tfjs его заменили Adam и затем AdamW.'
   en: 'Stochastic gradient descent with no memory of past steps. We used it on our own autograd; in tfjs models it was replaced by Adam and then AdamW.'
 related: ['gradient-descent', 'adam']
-stages: ['03-autograd']
+stages: [03-autograd]
 diagram: gradient-descent

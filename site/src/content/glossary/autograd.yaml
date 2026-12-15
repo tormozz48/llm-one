@@ -7,4 +7,4 @@ long:
   ru: 'Каждая операция запоминает, из чего получена, и знает свою локальную производную. По правилу цепочки градиент передаётся от loss к параметрам за один проход. Мы написали такой на скалярах (~150 строк), а дальше работаем с tfjs.'
   en: 'Every operation remembers its inputs and knows its local derivative. With the chain rule the gradient flows from the loss to the parameters in one pass. We wrote one on scalars (~150 lines) and then switched to tfjs.'
 related: ['chain-rule', 'gradient-descent']
-stages: ['03-autograd']
+stages: [03-autograd]

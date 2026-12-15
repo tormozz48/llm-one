@@ -14,6 +14,14 @@ const d = term.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = await getCollection('glossary');
 const byId = new Map(all.map((x) => [x.id, x]));
+const stageData = await getCollection('stageData');
+const stageProse = (await getCollection('stages')).filter((x) => x.data.lang === lang);
+const stageLabel = (slug: string) => {
+  const step = stageData.find((x) => x.id === slug)?.data.step ?? '';
+  const title = stageProse.find((x) => x.id === `${slug}/${lang}`)?.data.title ?? slug;
+  return `${t(lang, 'step')} ${step}. ${title}`;
+};
+const stageSorted = d.stages.toSorted((a, b) => (stageData.find((x) => x.id === a)?.data.order ?? 0) - (stageData.find((x) => x.id === b)?.data.order ?? 0));
 const paragraphs = (s: string) => s.split(/\n\s*\n/);
 ---
 <Base lang={lang} title={d.term[lang]} altPath={`glossary/${term.id}/`} wide>
@@ -43,8 +51,11 @@ const paragraphs = (s: string) => s.split(/\n\s*\n/);
       {d.related.length > 0 && (
         <p class="muted">{t(lang, 'related')}: {d.related.map((r, i) => (<>{i > 0 && ', '}<a href={`${base}/${lang}/glossary/${r}/`}>{byId.get(r)?.data.term[lang] ?? r}</a></>))}</p>
       )}
-      {d.stages.length > 0 && (
-        <p class="muted">{t(lang, 'usedIn')}: {d.stages.map((s, i) => (<>{i > 0 && ', '}<a href={`${base}/${lang}/stages/${s}/`}>{s}</a></>))}</p>
+      {stageSorted.length > 0 && (
+        <section>
+          <h2>{t(lang, 'whereUsed')}</h2>
+          <ul>{stageSorted.map((sl) => (<li><a href={`${base}/${lang}/stages/${sl}/`}>{stageLabel(sl)}</a></li>))}</ul>
+        </section>
       )}
     </article>
   </div>
