@@ -1,5 +1,7 @@
 # Step 13. Fast training: profiling and bottlenecks
 
+> **Chronology.** This step was done before steps 11 and 12 (the site shows it before them).
+
 ## How it went
 
 I was about to make the model bigger and train it longer, and suddenly realized I had no idea where the time was going right now. The usual advice is to measure first and speed up afterwards. So I built a profiler (a kind of stopwatch that times every part of a training step), fully convinced that copying weights between threads was to blame.

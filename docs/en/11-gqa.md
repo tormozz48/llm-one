@@ -1,5 +1,7 @@
 # Step 11. Grouped-query attention
 
+> **Chronology.** This step was done after steps 13 and 14 (the site shows it after them).
+
 ## How it went
 
 What caught me was a single number. Our model keeps a cache (its notebook of everything it has already read, so it does not recompute it for every new word) of just 768 KB. For Llama 2 70B the same notebook is 10.7 GB per reader, and a server for 16 users holds 170 GB, more than the model itself. I wanted to know how people deal with that.

@@ -1,5 +1,10 @@
 step: '15'
-order: 15
+order: 24 # chronological position: done after step 23, the number stays 15
+note:
+  {
+    ru: 'По номеру в плане стоит в середине, но сделан последним, после этапа 23',
+    en: 'Numbered 15 in the plan but done last, after stage 23',
+  }
 icon: expand
 phase: architecture
 docs: docs/15-bigger.md

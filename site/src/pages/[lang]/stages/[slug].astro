@@ -30,6 +30,7 @@ const terms = (await getCollection('glossary'))
     <aside><StagesSidebar lang={lang} current={d.id} /></aside>
     <article>
   <p class="muted">{t(lang, 'step')} {d.data.step}</p>
+  {d.data.note && <p class="muted">⏱ {d.data.note[lang]}</p>}
   <h1>{d.data.title[lang]}</h1>
   <Content />
   <StageExtras lang={lang} names={d.data.components} />

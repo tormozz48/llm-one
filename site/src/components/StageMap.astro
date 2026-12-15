@@ -24,6 +24,7 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
           <span class="body">
             <span class="meta">{t(lang, 'step')} {s.data.step} · {t(lang, `phase_${s.data.phase}`)}</span>
             <strong>{s.data.title[lang]}</strong>
+            {s.data.note && <span class="note">⏱ {s.data.note[lang]}</span>}
             <span class="sum">{s.data.summary[lang]}</span>
             {s.data.chart && <span class="loss">val loss {s.data.chart.value}</span>}
           </span>
@@ -110,6 +111,7 @@ const phases = ['foundations', 'architecture', 'data', 'training', 'inference'] 
   .badge { flex: none; width: 3rem; height: 3rem; border-radius: 12px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); display: grid; place-items: center; }
   .body { display: grid; gap: 0.15rem; min-width: 0; }
   .meta { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .note { justify-self: start; font-size: 0.78rem; padding: 0 0.5rem; border-radius: 6px; border: 1px dashed var(--c); color: var(--muted); }
   .sum { font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
   .loss { justify-self: start; font-size: 0.8rem; font-variant-numeric: tabular-nums; padding: 0 0.5rem; border-radius: 6px; background: color-mix(in srgb, var(--c) 18%, transparent); }
   @media (prefers-reduced-motion: reduce) { .timeline li, .dot, .card { transition: none !important; animation: none !important; } .timeline::after { filter: none; } }

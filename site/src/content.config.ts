@@ -13,6 +13,7 @@ const stageData = defineCollection({
     icon: z.string(), // key from components/StageIcon.astro
     phase: z.enum(['foundations', 'architecture', 'data', 'training', 'inference']),
     docs: z.string(), // docs/NN-*.md in the repo: Russian text; English is docs/en/NN-*.md
+    note: localized.optional(), // shown next to the stage when its order differs from its number
     title: localized,
     summary: localized,
     components: z.array(z.string()).default([]), // interactive blocks shown under the text, see StageExtras.astro
