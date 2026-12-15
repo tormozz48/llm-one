@@ -1,6 +1,12 @@
 step: '19'
 order: 19
 docs: docs/19-finetune.md
+title: { ru: 'Дообучение на литературе', en: 'Fine-tuning on literature' }
+summary:
+  {
+    ru: 'Короткий второй этап с малым LR сдвигает модель к прозе, но стирает часть Википедии.',
+    en: 'A short second stage with a small LR moves the model to prose but erases part of Wikipedia.',
+  }
 metrics:
   - {
       label: { ru: 'Loss на литературе (на символ)', en: 'Loss on literature (per character)' },

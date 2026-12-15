@@ -9,6 +9,7 @@ long:
 related: ['autograd', 'gradient-descent', 'gradient-clipping']
 stages:
   [
+    01-tokenizer,
     02-bigram,
     03-autograd,
     04-attention,
@@ -16,6 +17,12 @@ stages:
     05-2-webgpu,
     05-gpt,
     07-training,
+    10-llama,
+    11-gqa,
     13-fast-training,
+    15-bigger,
+    18-eval-ema,
+    20-context,
+    21-tuning,
   ]
 diagram: gradient-descent

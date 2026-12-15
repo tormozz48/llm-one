@@ -1,11 +1,7 @@
 ---
 lang: en
-title: 'Self-attention: a single head'
-summary: 'How a position gathers information from previous ones: query, key, value and the causal mask.'
 status: needs-review
 ---
-
-import AttentionDemo from '../../../components/AttentionDemo.astro';
 
 ## Why
 
@@ -31,5 +27,3 @@ Dividing by √H keeps softmax from becoming almost one-hot (which would make ot
 36,992 parameters, context 64. Val loss 2.50 against 2.60 for the bigram: the model profits from context for the first time. The attention map reveals a problem: the head mostly looks at itself, because its output is the only path to the prediction. This points to the next stage: residual connections and several heads.
 
 The price: a `T × T` matrix, so the cost of attention grows quadratically with the context length (~140 ms per step against ~45 for the bigram).
-
-<AttentionDemo lang="en" />

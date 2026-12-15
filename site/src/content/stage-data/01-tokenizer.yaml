@@ -1,6 +1,12 @@
 step: '1'
 order: 1
 docs: docs/01-tokenizer.md
+title: { ru: 'Символьный токенизатор', en: 'Character tokenizer' }
+summary:
+  {
+    ru: 'Как превратить текст в числа и нарезать из него обучающие примеры.',
+    en: 'How to turn text into numbers and cut training examples out of it.',
+  }
 metrics:
   - { label: { ru: Размер словаря (токенов), en: Vocabulary size (tokens) }, value: '161' }
   - {

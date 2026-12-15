@@ -39,9 +39,20 @@ for (const id of terms) {
     errors.push(`glossary/${id}: unknown diagram "${m[1]}"`);
 }
 for (const id of stages) {
-  for (const lang of ['ru', 'en']) {
-    if (!existsSync(join(root, 'stages', id, `${lang}.mdx`)))
-      errors.push(`stages/${id}: missing ${lang}.mdx`);
+  if (!existsSync(join(root, 'stages', id, 'en.mdx'))) errors.push(`stages/${id}: missing en.mdx`);
+  const text = readFileSync(join(root, 'stage-data', `${id}.yaml`), 'utf8');
+  const docs = text.match(/^docs: (\S+)/m)?.[1];
+  if (!docs || !existsSync(join(root, '../../..', docs)))
+    errors.push(`stage-data/${id}: docs file "${docs}" not found`);
+  for (const c of text
+    .match(/^components: \[(.*)\]/m)?.[1]
+    .split(',')
+    .map((s) => s.trim()) ?? []) {
+    const stageExtras = readFileSync(
+      new URL('../src/components/StageExtras.astro', import.meta.url),
+      'utf8',
+    );
+    if (!stageExtras.includes(c)) errors.push(`stage-data/${id}: unknown component "${c}"`);
   }
 }
 for (const dir of readdirSync(join(root, 'stages'))) {

@@ -1,12 +1,7 @@
 ---
 lang: en
-title: 'Grouped-query attention'
-summary: 'Shared keys and values per group of heads: a 3–6× smaller KV cache.'
 status: needs-review
 ---
-
-import GqaDiagram from '../../../components/GqaDiagram.astro';
-import KvCacheCalc from '../../../components/KvCacheCalc.astro';
 
 ## Why
 
@@ -27,6 +22,3 @@ MHA, 6 heads:  q1 q2 q3 q4 q5 q6      GQA, 2 groups:  q1 q2 q3 | q4 q5 q6
 A `kvHeads` parameter: the `qkv` matrix becomes `[C, C + 2·kvHeads·headSize]` and only the k/v heads go into the cache. To avoid copying k/v, the queries of a group are stacked: `q [B, 6, T, hs] → [B, 2, 3·T, hs]`, and every group is multiplied with its k/v head in a single `matMul`. A test checks that GQA with one k/v head equals MHA with identical weights in all heads.
 
 Result: the cache is 3× and 6× smaller (768 → 256 → 128 KB), loss is worse by 0.01–0.02 per character (1.326 → 1.343), speed did not change. Our cache is tiny and the time goes to tfjs overhead, so plain MHA stays the default. GQA is a tool for large models and long contexts.
-
-<GqaDiagram lang="en" />
-<KvCacheCalc lang="en" />

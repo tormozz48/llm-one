@@ -1,6 +1,12 @@
 step: '13'
 order: 13
 docs: docs/13-fast-training.md
+title: { ru: 'Быстрое обучение: профилирование', en: 'Fast training: profiling' }
+summary:
+  {
+    ru: 'Сначала измерить, потом ускорять: шаг 450 → 235 мс, обучение 19.6 → 13.7 минут.',
+    en: 'Measure first, then speed up: a step 450 → 235 ms, training 19.6 → 13.7 minutes.',
+  }
 metrics:
   - {
       label: { ru: Шаг обучения (профиль), en: Training step (profile) },

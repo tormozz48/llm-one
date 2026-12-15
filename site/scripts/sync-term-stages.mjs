@@ -16,7 +16,14 @@ const stageIds = readdirSync(join(root, 'stage-data'))
 const mentioned = new Map(); // term id -> Set(stage)
 for (const stage of stageIds) {
   for (const lang of ['ru', 'en']) {
-    const file = join(root, 'stages', stage, `${lang}.mdx`);
+    const file =
+      lang === 'ru'
+        ? join(
+            root,
+            '../../../',
+            parse(readFileSync(join(root, 'stage-data', `${stage}.yaml`), 'utf8')).docs,
+          )
+        : join(root, 'stages', stage, 'en.mdx');
     let text;
     try {
       text = readFileSync(file, 'utf8');

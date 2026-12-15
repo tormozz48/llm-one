@@ -1,6 +1,12 @@
 step: '15'
 order: 15
 docs: docs/15-bigger.md
+title: { ru: 'Модель побольше', en: 'A bigger model' }
+summary:
+  {
+    ru: '12.2 млн параметров вместо 2.5: loss ниже на 0.10 на символ, предложения читаются целиком.',
+    en: '12.2M parameters instead of 2.5M: loss 0.10 lower per character, sentences read as a whole.',
+  }
 chart: { series: mixed, value: 1.0194 }
 metrics:
   - { label: { ru: Параметров, en: Parameters }, baseline: '2.54M', value: '12.2M' }

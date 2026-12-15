@@ -1,6 +1,12 @@
 step: '23'
 order: 23
 docs: docs/23-long-run.md
+title: { ru: 'Длинное обучение', en: 'The long run' }
+summary:
+  {
+    ru: 'Все лучшие настройки вместе и 20 000 шагов вместо 3000: литература 1.448 → 1.237 без роста модели.',
+    en: 'All the best settings together and 20,000 steps instead of 3,000: literature 1.448 → 1.237 without growing the model.',
+  }
 chart: { series: mixed, value: 1.126 }
 metrics:
   - {

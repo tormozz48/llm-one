@@ -1,6 +1,13 @@
 step: '22'
 order: 22
 docs: docs/22-shape.md
+title:
+  { ru: 'Форма сети при том же числе параметров', en: 'Network shape at the same parameter count' }
+summary:
+  {
+    ru: 'Много тонких слоёв или мало широких: нынешняя форма 4 × 192 оказалась лучшей.',
+    en: 'Many thin layers or few wide ones: the current 4 × 192 shape turned out the best.',
+  }
 metrics:
   - {
       label: { ru: '3 слоя × 208 (общий loss)', en: '3 layers × 208 (overall loss)' },

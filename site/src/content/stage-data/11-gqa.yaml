@@ -1,6 +1,13 @@
 step: '11'
 order: 11
 docs: docs/11-gqa.md
+title: { ru: 'Grouped-query attention', en: 'Grouped-query attention' }
+summary:
+  {
+    ru: 'Общие ключи и значения на группу голов: KV-кэш в 3–6 раз меньше.',
+    en: 'Shared keys and values per group of heads: a 3–6× smaller KV cache.',
+  }
+components: [GqaDiagram, KvCacheCalc]
 metrics:
   - {
       label: { ru: 'KV cache, 6 → 2 k/v-голов', en: 'KV cache, 6 → 2 k/v heads' },

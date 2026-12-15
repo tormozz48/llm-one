@@ -1,6 +1,12 @@
 step: '5.1'
 order: 5.1
 docs: docs/05.1-parallel.md
+title: { ru: 'Обучение на нескольких ядрах', en: 'Training on several cores' }
+summary:
+  {
+    ru: 'Data parallelism на worker_threads: тот же результат в ~3 раза быстрее.',
+    en: 'Data parallelism on worker_threads: the same result about 3× faster.',
+  }
 metrics:
   - {
       label:

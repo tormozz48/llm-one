@@ -1,6 +1,12 @@
 step: '5.2'
 order: 5.2
 docs: docs/05.2-webgpu.md
+title: { ru: 'Обучение на GPU: WebGPU', en: 'Training on the GPU: WebGPU' }
+summary:
+  {
+    ru: 'Градиенты считает встроенный GPU: шаг в 5 раз быстрее, а модель в 15 раз больше.',
+    en: 'The built-in GPU computes the gradients: a step is 5× faster and the model 15× larger.',
+  }
 chart: { series: classics, value: 1.57 }
 metrics:
   - {

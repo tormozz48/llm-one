@@ -1,6 +1,13 @@
 step: '4'
 order: 4
 docs: docs/04-attention.md
+title: { ru: 'Self-attention: одна голова', en: 'Self-attention: a single head' }
+summary:
+  {
+    ru: 'Как позиция собирает информацию с предыдущих: query, key, value и каузальная маска.',
+    en: 'How a position gathers information from previous ones: query, key, value and the causal mask.',
+  }
+components: [AttentionDemo]
 chart: { series: classics, value: 2.5 }
 metrics:
   - { label: { ru: Параметров, en: Parameters }, value: '36 992' }

@@ -17,14 +17,17 @@ stages:
     05-gpt,
     06-rope,
     07-training,
+    08-bpe,
     11-gqa,
     12-quantization,
     13-fast-training,
     14-corpus,
+    15-bigger,
     18-eval-ema,
     19-finetune,
     20-context,
     21-tuning,
+    22-shape,
     23-long-run,
   ]
 diagram: loss-chart

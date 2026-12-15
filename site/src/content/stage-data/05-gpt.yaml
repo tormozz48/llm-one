@@ -1,6 +1,13 @@
 step: '5'
 order: 5
 docs: docs/05-gpt.md
+title: { ru: 'Блок трансформера: маленький GPT', en: 'The transformer block: a tiny GPT' }
+summary:
+  {
+    ru: 'Residual, multi-head, MLP и LayerNorm складываются в блок, а блоки в GPT.',
+    en: 'Residuals, multi-head attention, an MLP and LayerNorm form a block, and blocks form a GPT.',
+  }
+components: [TransformerBlockDiagram]
 chart: { series: classics, value: 2.01 }
 metrics:
   - { label: { ru: Параметров, en: Parameters }, baseline: '36 992', value: '124 961' }

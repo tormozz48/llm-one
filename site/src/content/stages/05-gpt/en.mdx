@@ -1,11 +1,7 @@
 ---
 lang: en
-title: 'The transformer block: a tiny GPT'
-summary: 'Residuals, multi-head attention, an MLP and LayerNorm form a block, and blocks form a GPT.'
 status: needs-review
 ---
-
-import TransformerBlockDiagram from '../../../components/TransformerBlockDiagram.astro';
 
 ## Why
 
@@ -36,5 +32,3 @@ Each class has one job: `Linear`, `LayerNorm`, `MultiHeadAttention`, `FeedForwar
 2 blocks × 4 heads, C = 64, context 64: **124,961 parameters**, 1500 steps. Val loss falls from 2.50 to **2.01**, more than the whole way from the bigram to a single head. Real words and endings appear in the text.
 
 Heads of the first block look 1–2 characters back (local letter combinations), heads of the second look 5–6 characters back (the whole word): this is how a hierarchy forms in a transformer.
-
-<TransformerBlockDiagram lang="en" />

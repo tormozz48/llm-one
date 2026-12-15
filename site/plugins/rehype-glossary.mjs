@@ -38,10 +38,39 @@ export function loadTerms(dir) {
   return out;
 }
 
+const REPO = 'https://github.com/tormozz48/llm-one/blob/main';
+
+// docs/NN-name.md is the Russian source text of a stage: the page renders its own title,
+// so drop the H1 and turn links to sibling docs into links to site stages.
+function adaptDocs(tree, base, lang) {
+  tree.children = tree.children.filter(
+    (n, i, all) => !(n.tagName === 'h1' && all.findIndex((x) => x.tagName === 'h1') === i),
+  );
+  const visit = (node) => {
+    if (node.tagName === 'a' && typeof node.properties?.href === 'string') {
+      const href = node.properties.href;
+      const m = href.match(/^(?:\.\/)?(\d\d(?:\.\d)?-[\w-]+)\.md(#.*)?$/);
+      if (m)
+        node.properties.href = `${base}/${lang}/stages/${m[1].replace('.', '-')}/${m[2] ?? ''}`;
+      else if (!/^([a-z]+:|#|\/)/i.test(href))
+        node.properties.href = `${REPO}/docs/${href.replace(/^\.\//, '')}`;
+    }
+    for (const c of node.children ?? []) visit(c);
+  };
+  visit(tree);
+}
+
 export default function rehypeGlossary({ dir, base }) {
   const terms = loadTerms(dir);
   return (tree, file) => {
-    const lang = file.data?.astro?.frontmatter?.lang;
+    const path = String(file.path ?? '');
+    const isDocs = /\/docs\/[^/]+\.md$/.test(path) || /\/docs\/en\/[^/]+\.md$/.test(path);
+    const lang = isDocs
+      ? path.includes('/docs/en/')
+        ? 'en'
+        : 'ru'
+      : file.data?.astro?.frontmatter?.lang;
+    if (isDocs) adaptDocs(tree, base, lang);
     const t = terms[lang];
     if (!t?.re) return;
     const seen = new Set();

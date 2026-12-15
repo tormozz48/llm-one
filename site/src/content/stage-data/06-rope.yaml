@@ -1,6 +1,12 @@
 step: '6'
 order: 6
 docs: docs/06-rope.md
+title: { ru: 'RoPE: позиции через вращение', en: 'RoPE: positions through rotation' }
+summary:
+  {
+    ru: 'Вместо таблицы позиций векторы query и key поворачиваются на угол, зависящий от позиции.',
+    en: 'Instead of a position table the query and key vectors are rotated by an angle that depends on position.',
+  }
 chart: { series: classics, value: 1.534 }
 metrics:
   - {

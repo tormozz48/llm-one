@@ -1,6 +1,12 @@
 step: '21'
 order: 21
 docs: docs/21-tuning.md
+title: { ru: 'Подбор LR и размера батча', en: 'Tuning the LR and batch size' }
+summary:
+  {
+    ru: 'LR был занижен вдвое: 4e-3 вместо 2e-3 дали −0.010 на символ.',
+    en: 'The LR was half of what it should be: 4e-3 instead of 2e-3 gave −0.010 per character.',
+  }
 chart: { series: mixed, value: 1.3104 }
 metrics:
   - {

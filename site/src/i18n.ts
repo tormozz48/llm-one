@@ -27,6 +27,7 @@ const ui = {
     ru: 'Объяснения терминов, которыми мы пользуемся на всём пути. Выберите термин в меню слева.',
     en: 'Explanations of the terms we use along the way. Pick a term in the menu on the left.',
   },
+  tryIt: { ru: 'Попробуйте сами', en: 'Try it yourself' },
   whereUsed: { ru: 'Где встречается на пути', en: 'Where it appears on the journey' },
   stageTerms: { ru: 'Термины этого этапа', en: 'Terms of this stage' },
   progress: { ru: 'Путь loss', en: 'Loss journey' },

@@ -1,0 +1,18 @@
+---
+import AttentionDemo from './AttentionDemo.astro';
+import GqaDiagram from './GqaDiagram.astro';
+import KvCacheCalc from './KvCacheCalc.astro';
+import SoftmaxDemo from './SoftmaxDemo.astro';
+import TransformerBlockDiagram from './TransformerBlockDiagram.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; names: string[] }
+const { lang, names } = Astro.props;
+const registry: Record<string, any> = { AttentionDemo, GqaDiagram, KvCacheCalc, SoftmaxDemo, TransformerBlockDiagram };
+const items = names.map((n) => registry[n]).filter(Boolean);
+---
+{items.length > 0 && (
+  <section class="extras">
+    <h2>{t(lang, 'tryIt')}</h2>
+    {items.map((C) => <C lang={lang} />)}
+  </section>
+)}

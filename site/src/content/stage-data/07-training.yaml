@@ -1,6 +1,16 @@
 step: '7'
 order: 7
 docs: docs/07-training.md
+title:
+  {
+    ru: 'Обучение всерьёз: AdamW, расписание LR, clipping',
+    en: 'Training seriously: AdamW, LR schedule, clipping',
+  }
+summary:
+  {
+    ru: 'Те же модель и данные, но обучены как современная LLM: val loss 1.534 → 1.453.',
+    en: 'The same model and data, trained like a modern LLM: val loss 1.534 → 1.453.',
+  }
 chart: { series: classics, value: 1.453 }
 metrics:
   - { label: { ru: 'Лучший val loss', en: 'Best val loss' }, baseline: '1.534', value: '1.453' }

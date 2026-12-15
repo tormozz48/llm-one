@@ -1,6 +1,12 @@
 step: '18'
 order: 18
 docs: docs/18-eval-ema.md
+title: { ru: 'Честная оценка и EMA весов', en: 'Honest evaluation and weight EMA' }
+summary:
+  {
+    ru: 'Надёжная линейка для следующих шагов и усреднение весов.',
+    en: 'A reliable ruler for the next stages and weight averaging.',
+  }
 chart: { series: mixed, value: 1.3184 }
 metrics:
   - {

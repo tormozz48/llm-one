@@ -11,15 +11,21 @@ stages:
   [
     01-tokenizer,
     02-bigram,
+    03-autograd,
     06-rope,
     08-bpe,
     09-inference,
+    10-llama,
     11-gqa,
     12-quantization,
+    13-fast-training,
     14-corpus,
     15-bigger,
+    18-eval-ema,
+    19-finetune,
     20-context,
     21-tuning,
+    22-shape,
     23-long-run,
   ]
 diagram: tokenize
