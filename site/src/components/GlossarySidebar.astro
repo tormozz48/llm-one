@@ -1,16 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
 import { CATEGORIES, categoryNames, t, type Lang } from '../i18n';
+import { getTerms } from '../lib/glossary';
 interface Props { lang: Lang; current?: string }
 const { lang, current } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const all = await getCollection('glossary');
+const all = await getTerms(lang);
 const groups = CATEGORIES.map((c) => ({
   id: c,
   name: categoryNames[c][lang],
-  terms: all.filter((x) => x.data.category === c).toSorted((a, b) => a.data.term[lang].localeCompare(b.data.term[lang], lang)),
+  terms: all.filter((x) => x.category === c).toSorted((a, b) => a.term.localeCompare(b.term, lang)),
 }));
-const currentCat = all.find((x) => x.id === current)?.data.category;
+const currentCat = all.find((x) => x.id === current)?.category;
 ---
 <nav class="gl-nav" aria-label={t(lang, 'glossary')}>
   <a class="all" href={`${base}/${lang}/glossary/`}>{t(lang, 'allTerms')}</a>
@@ -19,7 +19,7 @@ const currentCat = all.find((x) => x.id === current)?.data.category;
       <summary>{g.name} <span class="muted">{g.terms.length}</span></summary>
       <ul>
         {g.terms.map((x) => (
-          <li><a href={`${base}/${lang}/glossary/${x.id}/`} aria-current={x.id === current ? 'page' : undefined}>{x.data.term[lang]}</a></li>
+          <li><a href={`${base}/${lang}/glossary/${x.id}/`} aria-current={x.id === current ? 'page' : undefined}>{x.term}</a></li>
         ))}
       </ul>
     </details>

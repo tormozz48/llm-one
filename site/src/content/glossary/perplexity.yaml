@@ -1,19 +1,3 @@
 category: metrics
-term: { ru: 'Perplexity', en: 'Perplexity' }
-short:
-  ru: 'e в степени loss: «из скольких вариантов модель выбирает».'
-  en: 'e to the power of the loss: "how many options the model picks from".'
-long:
-  ru: 'При loss 2.6 perplexity около 13.5: модель в среднем колеблется между 13 символами вместо 161.'
-  en: 'At loss 2.6 perplexity is about 13.5: the model hesitates between 13 characters instead of 161.'
-related: ['cross-entropy']
+related: [cross-entropy]
 stages: [02-bigram]
-explain:
-  ru: "Perplexity — это та же самая ошибка модели, но пересказанная более понятными словами. Она отвечает на вопрос: «Среди скольких равновозможных вариантов модель в среднем колеблется, выбирая следующее слово?»\n\nЕсли perplexity равна 1, модель всегда абсолютно уверена и права. Если равна 1000, она в среднем как будто тычет пальцем в небо среди тысячи вариантов. Чем меньше число, тем увереннее и точнее модель."
-  en: "Perplexity is the same model error, just retold in friendlier words. It answers the question: \"Among how many equally likely options is the model, on average, hesitating when it picks the next word?\"\n\nIf perplexity is 1, the model is always completely sure and right. If it is 1000, the model is on average like someone pointing a finger at random among a thousand options. The smaller the number, the more confident and accurate the model."
-analogy:
-  ru: 'Вы играете в «угадай слово» с подсказкой в виде списка. Если список из двух слов, угадать легко. Если из тысячи, почти невозможно. Perplexity — это длина такого списка, который в среднем остаётся у модели.'
-  en: 'You play "guess the word" with a hint in the form of a list. If the list has two words, guessing is easy. If it has a thousand, it is almost impossible. Perplexity is the length of the list that the model is effectively left with, on average.'
-background:
-  ru: "Термин пришёл из теории информации и исследований по распознаванию речи в 1970-1980-х годах, где им сравнивали языковые модели, угадывающие следующее слово. Интуиция красивая: если у модели perplexity равна 10, она так же неуверена, как человек, который выбирает наугад из десяти равновероятных вариантов.\n\nДесятилетиями это была главная «витринная» цифра языковых моделей, и в работах по переводу и распознаванию речи её упоминают до сих пор. Она превращает абстрактную «среднюю ошибку» (кросс-энтропию) во что-то, что человек может себе представить: эффективное число вариантов.\n\nЗаблуждения: меньшая perplexity не означает автоматически, что модель полезнее или правдивее; а у двух моделей её можно сравнивать, только если они одинаково режут текст и проверены на одних данных."
-  en: "The term comes from information theory and speech recognition research of the 1970s and 1980s, where it was used to compare language models that guess the next word. The intuition is nice: if a model has perplexity 10, it is as uncertain as someone choosing at random among ten equally likely options.\n\nFor decades it was the standard headline number for language models, and papers on translation and speech recognition still mention it. It converts the abstract \"average error\" (cross-entropy) into something a person can picture: an effective number of choices.\n\nMisconceptions: a lower perplexity does not automatically mean a model is more useful or truthful, and perplexities of two models are comparable only if they split text the same way and are measured on the same data."

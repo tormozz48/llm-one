@@ -1,19 +1,3 @@
 category: optimization
-term: { ru: 'Закон Амдала', en: "Amdahl's law" }
-short:
-  ru: 'Последовательная доля работы ограничивает ускорение от параллелизма.'
-  en: 'The sequential share of work caps the speedup from parallelism.'
-long:
-  ru: 'Если доля s работы последовательна, ускорение не превысит 1/s, сколько ядер ни добавляй. У нас копирование весов, усреднение и шаг Adam остаются в главном потоке, поэтому больше 4 воркеров не помогает.'
-  en: 'If a share s of the work is sequential, the speedup cannot exceed 1/s however many cores you add. Copying weights, averaging and the Adam step stay in the main thread, so more than 4 workers do not help.'
-related: ['data-parallel']
+related: [data-parallel]
 stages: [05-1-parallel]
-explain:
-  ru: "Закон Амдала говорит простую вещь: если какую-то часть работы нельзя разделить на куски, то сколько помощников ни зови, быстрее чем эта часть не получится. Допустим, четверть работы приходится делать строго по очереди. Тогда даже с бесконечным числом помощников вы ускоритесь максимум в четыре раза.\n\nДля обучения модели это значит: сначала нужно найти то, что нельзя ускорить параллельностью, и понять, как много его."
-  en: "Amdahl's law says something simple: if some part of the work cannot be split into pieces, then no matter how many helpers you call, you cannot get faster than that part allows. Suppose a quarter of the work must be done strictly one step at a time. Then even with an infinite number of helpers you will speed up at most four times.\n\nFor training a model this means: first find what cannot be sped up by parallelism and understand how big it is."
-analogy:
-  ru: 'На кухне десять поваров могут одновременно резать овощи, но суп всё равно варится сорок минут. Сколько поваров ни нанимай, ужин не будет готов раньше.'
-  en: 'In a kitchen ten cooks can chop vegetables at the same time, but the soup still takes forty minutes to cook. However many cooks you hire, dinner will not be ready sooner.'
-background:
-  ru: "Закон сформулировал инженер Джин Амдал в 1960-х годах, когда обсуждали, выгодно ли строить компьютеры со многими процессорами. Его вывод остаётся полезным: если часть работы нельзя разделить между исполнителями, она задаёт потолок для ускорения, сколько бы исполнителей вы ни добавили.\n\nЭто касается не только компьютеров. Любой процесс с обязательными последовательными шагами, будь то стройка, где нужно сперва залить фундамент, или кухня ресторана, упирается в такие «узкие горлышки». Поэтому опытные инженеры сначала измеряют, где узкое место, а потом уже добавляют мощность.\n\nЧастое заблуждение: «добавим в десять раз больше процессоров, будет в десять раз быстрее». На деле выигрыш обычно сильно меньше, особенно если исполнителям ещё и приходится обмениваться данными."
-  en: "The law was formulated by the engineer Gene Amdahl in the 1960s, when people were discussing whether it was worth building computers with many processors. His conclusion remains useful: if part of the work cannot be split between workers, it sets a ceiling on the speedup, no matter how many workers you add.\n\nThis applies beyond computers. Any process with mandatory sequential steps, whether a building site where the foundation must be poured first or a restaurant kitchen, runs into such \"bottlenecks\". That is why experienced engineers first measure where the bottleneck is and only then add power.\n\nA common misconception: \"if we add ten times more processors, it will be ten times faster\". In reality the gain is usually much smaller, especially when the workers also have to exchange data."

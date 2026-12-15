@@ -1,19 +1,3 @@
 category: basics
-term: { ru: 'MLP (многослойный перцептрон)', en: 'MLP (multilayer perceptron)' }
-short:
-  ru: 'Слои нейронов подряд: взвешенная сумма и нелинейность.'
-  en: 'Layers of neurons in a row: a weighted sum and a nonlinearity.'
-long:
-  ru: 'Нейрон считает tanh(w·x + b). В шаге 3 мы собрали MLP из скалярных узлов своего autograd; в трансформере то же самое называется feed-forward и применяется к каждой позиции отдельно.'
-  en: 'A neuron computes tanh(w·x + b). In stage 3 we built an MLP from the scalar nodes of our own autograd; in the transformer the same thing is called feed-forward and is applied to each position separately.'
-related: ['ffn', 'activation']
+related: [ffn, activation]
 stages: [03-autograd, 05-gpt, 10-llama]
-explain:
-  ru: "MLP (многослойный перцептрон) — самая простая «нейросеть»: несколько слоёв «нейронов». Каждый нейрон берёт числа, умножает их на свои веса, складывает и пропускает через функцию активации. Слои идут друг за другом, и выход одного — вход следующего.\n\nВ трансформере такая сеть работает «внутри каждого слова» после внимания: внимание собирает информацию от соседей, а MLP её обдумывает. Именно здесь хранится большая часть «знаний» модели."
-  en: "An MLP (multilayer perceptron) is the simplest \"neural network\": several layers of \"neurons\". Each neuron takes numbers, multiplies them by its weights, sums them and passes the result through an activation function. Layers follow each other and one layer's output is the next layer's input.\n\nIn a transformer such a network works \"inside every word\" after attention: attention gathers information from neighbours and the MLP thinks it over. This is where most of the model's \"knowledge\" is stored."
-analogy:
-  ru: 'Конвейер на заводе: на каждой станции деталь немного обрабатывают, и после нескольких станций из заготовки получается готовое изделие.'
-  en: 'An assembly line in a factory: at each station the part is processed a little and after several stations a blank becomes a finished product.'
-background:
-  ru: "Многослойный перцептрон — один из самых старых и важных видов нейронных сетей. Первые перцептроны появились в 1950-х годах, и простые из них, без скрытых слоёв, не умели даже решать некоторые элементарные задачи, что на время охладило интерес к нейросетям.\n\nПозже поняли, что если добавить между входом и выходом промежуточные слои с нелинейностью, сеть способна приближать практически любую функцию. Это даже доказывается математически, и результат часто называют теоремой об универсальной аппроксимации. Метод обратного распространения ошибки сделал обучение таких сетей практичным.\n\nСегодня MLP встречается повсюду: как самостоятельная модель для таблиц и простых прогнозов, и как строительный блок внутри сложных сетей, включая трансформеры. Частое заблуждение, что в трансформере вся работа происходит в механизме внимания. На деле значительная часть параметров и вычислений приходится именно на такие блоки, и считается, что в них хранится много выученных знаний."
-  en: "The multilayer perceptron is one of the oldest and most important kinds of neural network. The first perceptrons appeared in the 1950s, and the simplest ones, without hidden layers, could not even solve some elementary problems, which for a time cooled interest in neural networks.\n\nLater it was understood that if you add intermediate layers with a nonlinearity between input and output, the network can approximate almost any function. This is even proved mathematically, and the result is often called the universal approximation theorem. The backpropagation method made training such networks practical.\n\nToday MLPs are everywhere: as standalone models for tables and simple forecasts, and as building blocks inside complex networks, including transformers. A common misconception is that in a transformer all the work happens in the attention mechanism. In fact a large share of the parameters and computation sits in these blocks, and they are believed to store a lot of the learned knowledge."

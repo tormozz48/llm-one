@@ -1,19 +1,3 @@
 category: training
-term: { ru: 'Дообучение', en: 'Fine-tuning' }
-short:
-  ru: 'Второй этап: продолжить обучение на небольшом нужном корпусе с малым LR.'
-  en: 'A second stage: continue training on a small target corpus with a small LR.'
-long:
-  ru: 'Общий корпус даёт знание языка, второй этап сдвигает модель к нужному стилю. Так делают все LLM. Всегда нужен контрольный прогон с теми же шагами на общем корпусе: часть выигрыша даёт просто более долгое обучение.'
-  en: 'The general corpus gives knowledge of the language, the second stage shifts the model to the target style. All LLMs do this. A control run with the same steps on the general corpus is a must: part of the gain comes simply from longer training.'
-related: ['catastrophic-forgetting', 'ema']
+related: [catastrophic-forgetting, ema]
 stages: [15-bigger, 18-eval-ema, 19-finetune, 20-context, 23-long-run]
-explain:
-  ru: "Сначала модель долго учат на большом разнообразном тексте, и она осваивает язык в целом. Это дорогой этап. Дообучение — второй, более короткий этап: модели показывают небольшой набор примеров, нужных именно вам, и аккуратно подправляют её числа.\n\nСкорость обучения при этом делают маленькой, чтобы не разрушить уже накопленное. Модель сохраняет общие знания о языке, но начинает лучше подходить для вашей задачи."
-  en: "First the model is trained for a long time on large, varied text and learns language in general. That is the expensive stage. Fine-tuning is a second, shorter stage: the model is shown a small set of examples that matter for your purpose, and its numbers are carefully adjusted.\n\nThe learning rate is kept small so that what has already been learned is not destroyed. The model keeps its general knowledge of language but becomes better suited to your task."
-analogy:
-  ru: 'Это как врач, который окончил медицинский вуз, а потом проходит ординатуру по кардиологии. Общие знания у него уже есть, и ему нужно лишь углубиться в узкую область.'
-  en: 'It is like a doctor who has finished medical school and then does a residency in cardiology. The general knowledge is already there, and they only need to go deeper into a narrow field.'
-background:
-  ru: "Идея переиспользовать уже обученную модель для новой задачи появилась ещё в эпоху сверточных сетей для изображений: сеть, научившаяся различать тысячи предметов, оказывалась хорошей отправной точкой для узких задач, например для медицинских снимков, где данных мало. Это называют переносом обучения (transfer learning). В языковых моделях идея стала главной: сначала долго предобучают модель на огромном количестве текста, а потом дообучают на небольшом наборе под конкретную цель.\n\nСегодня дообучение используют, чтобы научить модель отвечать в виде диалога, следовать инструкциям, писать в нужном стиле или разбираться в узкой области вроде юриспруденции. Есть и лёгкие варианты, когда меняют лишь небольшую добавку к модели, а не все числа.\n\nЗаблуждения: что дообучение «добавляет знания» так же надёжно, как предобучение, и что оно бесплатно. Новые факты усваиваются плохо, а слишком сильное дообучение может привести к забыванию прежних умений."
-  en: "The idea of reusing an already trained model for a new task appeared back in the era of convolutional networks for images: a network that had learned to tell thousands of objects apart turned out to be a good starting point for narrow tasks, such as medical scans where data is scarce. This is called transfer learning. In language models the idea became central: first pretrain a model for a long time on a huge amount of text, then fine-tune it on a small set for a specific goal.\n\nToday fine-tuning is used to teach a model to answer as a dialogue, follow instructions, write in a particular style, or work in a narrow field such as law. There are also lightweight variants where only a small add-on to the model is changed instead of all the numbers.\n\nMisconceptions: that fine-tuning adds knowledge as reliably as pretraining does, and that it is free. New facts are absorbed poorly, and too much fine-tuning can cause the model to forget earlier skills."

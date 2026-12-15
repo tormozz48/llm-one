@@ -1,20 +1,4 @@
 category: architecture
-term: { ru: 'Feed-forward (MLP)', en: 'Feed-forward (MLP)' }
-short:
-  ru: 'Вычисления внутри каждой позиции: C → 4C → C с GELU.'
-  en: 'Per-position computation: C → 4C → C with GELU.'
-long:
-  ru: 'Внимание перемещает информацию, но почти ничего не вычисляет. В этом слое около двух третей параметров трансформера.'
-  en: 'Attention moves information but hardly computes anything. This layer holds about two thirds of the transformer parameters.'
-related: ['multi-head', 'gelu']
-stages: [05-gpt]
 diagram: transformer-block
-explain:
-  ru: "Внимание собирает информацию со всех слов, а этот блок потом «обдумывает» её для каждого слова отдельно. Он берёт числа, описывающие слово, раздувает их до большего набора (больше места для размышлений), пропускает через нелинейный фильтр и сжимает обратно до прежнего размера.\n\nНелинейный фильтр здесь ключевой: без него несколько слоёв подряд были бы эквивалентны одному простому действию. Именно он позволяет модели улавливать сложные закономерности, а не только складывать и умножать."
-  en: "Attention gathers information from all the words, and this block then 'thinks it over' for each word separately. It takes the numbers describing a word, expands them into a bigger set (more room to think), passes them through a non-linear filter and squeezes them back to the original size.\n\nThe non-linear filter is the key part: without it several layers in a row would be equivalent to one simple operation. It is what lets the model pick up complex patterns instead of merely adding and multiplying."
-analogy:
-  ru: 'Представьте повара, который сначала раскладывает продукты на большом столе, чтобы удобнее было с ними работать, что-то выбрасывает, что-то перемешивает, а затем собирает готовое блюдо обратно в одну тарелку.'
-  en: 'Picture a cook who first spreads the ingredients over a big table so they are easier to work with, discards some, mixes others, and then gathers the finished dish back onto a single plate.'
-background:
-  ru: "Прямое сочетание «линейное преобразование, затем нелинейность, затем ещё одно линейное преобразование» — это классический многослойный перцептрон, один из старейших видов нейросетей. Идеи таких сетей возникли в середине XX века, а в 1980-х появились удобные способы их обучать. Теория говорит, что даже такая простая сеть с достаточным числом нейронов может приблизить очень разные функции.\n\nВ других областях тот же приём стоит внутри свёрточных сетей для картинок, моделей для рекомендаций, систем управления роботами. Везде он играет роль «обработчика признаков».\n\nВ трансформерах долго считали, что главное — внимание, а этот блок вторичен. Затем исследователи обнаружили, что он хранит значительную часть знаний модели, а по числу параметров занимает около двух третей слоя. Поэтому сегодня его изучают как своего рода «память» модели, хотя точный механизм до конца не ясен."
-  en: "The pattern 'linear step, then a non-linearity, then another linear step' is the classic multilayer perceptron, one of the oldest kinds of neural network. Such networks appeared in the middle of the twentieth century, and in the 1980s convenient ways to train them were found. Theory says that even this simple network, given enough neurons, can approximate a very wide range of functions.\n\nIn other fields the same trick sits inside convolutional networks for images, recommendation systems and robot controllers. Everywhere it plays the role of a 'feature processor'.\n\nFor a long time people thought that in transformers attention was the main thing and this block was secondary. Then researchers found that it stores a large part of the model's knowledge, and it takes roughly two thirds of the parameters in a layer. Today it is studied as a kind of model 'memory', although the exact mechanism is still not fully understood."
+related: [multi-head, gelu]
+stages: [05-gpt]

@@ -28,10 +28,28 @@ for (const id of terms) {
   for (const s of list(text, 'stages'))
     if (!stages.has(s)) errors.push(`glossary/${id}: unknown stage "${s}"`);
 }
+// Term text lives in docs/<lang>/glossary/<id>.md: front matter plus the four standard sections.
+const docsRoot = join(root, '../../..', 'docs');
 for (const id of terms) {
-  const text = readFileSync(join(root, 'glossary', `${id}.yaml`), 'utf8');
-  for (const key of ['explain', 'analogy', 'background'])
-    if (!new RegExp(`^${key}:`, 'm').test(text)) errors.push(`glossary/${id}: missing "${key}"`);
+  for (const lang of ['ru', 'en']) {
+    const file = join(docsRoot, lang, 'glossary', `${id}.md`);
+    if (!existsSync(file)) {
+      errors.push(`glossary/${id}: missing docs/${lang}/glossary/${id}.md`);
+      continue;
+    }
+    const text = readFileSync(file, 'utf8');
+    if (!/^---\nterm: .+\nshort: .+\n/.test(text))
+      errors.push(`docs/${lang}/glossary/${id}.md: front matter needs term and short`);
+    if ((text.match(/^## /gm) ?? []).length !== 4)
+      errors.push(
+        `docs/${lang}/glossary/${id}.md: expected 4 sections (plain words, example, technical, background)`,
+      );
+  }
+}
+for (const lang of ['ru', 'en']) {
+  for (const f of readdirSync(join(docsRoot, lang, 'glossary')))
+    if (!terms.has(f.replace(/\.md$/, '')))
+      errors.push(`docs/${lang}/glossary/${f}: no glossary/${f.replace(/\.md$/, '')}.yaml`);
 }
 const registry = readFileSync(
   new URL('../src/components/TermDiagram.astro', import.meta.url),

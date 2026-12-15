@@ -1,19 +1,3 @@
 category: training
-term: { ru: 'Гиперпараметр', en: 'Hyperparameter' }
-short:
-  ru: 'Настройка обучения, которая не учится сама: LR, размер батча, число слоёв.'
-  en: 'A training setting that does not learn by itself: LR, batch size, number of layers.'
-long:
-  ru: 'Подбираются прогонами с одним изменением за раз и сравнением на фиксированных батчах. Самый важный — максимальный learning rate (шаг 21).'
-  en: 'They are chosen by runs that change one thing at a time and are compared on fixed batches. The most important one is the peak learning rate (stage 21).'
-related: ['learning-rate', 'warmup-cosine']
+related: [learning-rate, warmup-cosine]
 stages: [21-tuning, 22-shape]
-explain:
-  ru: "У модели есть два вида чисел. Одни она подбирает сама во время обучения — это параметры. Другие мы задаём заранее, до начала обучения, и модель их сама не меняет. Это и есть гиперпараметры: например, как большими шагами учиться или сколько слоёв должно быть в модели.\n\nПравильные значения заранее неизвестны, поэтому их находят опытным путём: запускают обучение с разными настройками и смотрят, что получилось лучше."
-  en: "A model has two kinds of numbers. Some it tunes itself during training: these are the parameters. Others we choose in advance, before training starts, and the model never changes them. These are hyperparameters: for example, how big the learning steps are or how many layers the model has.\n\nThe right values are not known beforehand, so they are found by trial: run training with different settings and see which works best."
-analogy:
-  ru: 'Когда вы печёте хлеб, тесто «само» поднимается и превращается в мякиш, но температуру духовки и время выпечки выбираете вы. Духовка — это гиперпараметры: вы подбираете их по опыту, пробуя несколько буханок.'
-  en: 'When you bake bread, the dough rises and turns into crumb on its own, but you choose the oven temperature and the baking time. Those are the hyperparameters: you find them by experience, trying a few loaves.'
-background:
-  ru: "Различие между тем, что модель учит сама, и тем, что задаёт человек, появилось задолго до нейросетей. В классической статистике и машинном обучении всегда были «настройки метода»: сколько признаков брать, насколько сильно штрафовать сложность, какой взять размер окна. Их и стали называть гиперпараметрами, то есть параметрами более высокого уровня.\n\nКак их подбирают, сильно менялось. Сначала перебирали значения по сетке, затем выяснилось, что случайный перебор часто работает не хуже, а иногда лучше. Появились и более умные методы, которые учатся на результатах прошлых запусков. Для самых больших моделей перебор слишком дорог, поэтому настройки переносят из маленьких экспериментов на большие по эмпирическим правилам.\n\nРаспространённое заблуждение: что есть универсальные правильные значения. На деле лучшие настройки зависят от данных, размера модели и даже от того, какие другие настройки выбраны, поэтому их приходится проверять опытом."
-  en: "The distinction between what a model learns by itself and what a person sets existed long before neural networks. Classical statistics and machine learning always had \"method settings\": how many features to use, how strongly to penalise complexity, what window size to take. These came to be called hyperparameters, that is, parameters of a higher level.\n\nHow they are chosen has changed a lot. First people tried values on a grid, then it turned out that random search often works just as well, sometimes better. Smarter methods appeared that learn from the results of earlier runs. For the largest models searching is too expensive, so settings are carried over from small experiments to big ones using empirical rules.\n\nA common misconception is that there are universally correct values. In reality the best settings depend on the data, the model size and even on which other settings were chosen, so they have to be checked by experiment."

@@ -1,20 +1,4 @@
 category: training
-term: { ru: 'Градиентный спуск', en: 'Gradient descent' }
-short:
-  ru: 'Сдвиг параметров против градиента loss.'
-  en: 'Moving parameters against the gradient of the loss.'
-long:
-  ru: 'w ← w − lr · ∂L/∂w. Если увеличение w увеличивает loss, w надо уменьшать. Градиент даёт autograd.'
-  en: 'w ← w − lr · ∂L/∂w. If increasing w increases the loss, w should decrease. The gradient comes from autograd.'
-related: ['autograd', 'adam']
-stages: [02-bigram, 03-autograd]
 diagram: gradient-descent
-explain:
-  ru: "Представьте, что у модели есть «показатель ошибки»: чем он меньше, тем лучше она предсказывает. Градиентный спуск — это способ уменьшать его. Мы смотрим, в какую сторону каждое число модели нужно слегка сдвинуть, чтобы ошибка стала меньше, и сдвигаем.\n\nПотом повторяем это много-много раз. Каждый шаг крошечный, но тысячи шагов превращают случайные числа в рабочую модель."
-  en: "Imagine the model has an \"error score\": the lower it is, the better the model predicts. Gradient descent is a way to push that score down. We look at which way each number in the model should be nudged slightly to make the error smaller, and we nudge it.\n\nThen we repeat this over and over. Every step is tiny, but thousands of steps turn random numbers into a working model."
-analogy:
-  ru: 'Вы стоите в густом тумане на склоне холма и хотите спуститься в долину. Видно только землю под ногами, поэтому вы ощупываете, где склон идёт вниз, делаете шаг в ту сторону и повторяете. Так, шаг за шагом, вы доходите до низины.'
-  en: 'You are standing on a hillside in thick fog and want to get down to the valley. You can only see the ground at your feet, so you feel which way the slope goes down, take a step that way, and repeat. Step by step you reach the bottom.'
-background:
-  ru: "Идея шагать вниз по склону очень старая: математики XIX века уже использовали её, чтобы искать минимумы функций. В машинном обучении она стала главным рабочим инструментом: почти любая нейросеть, от распознавания лиц до больших языковых моделей, учится именно так. Помимо ИИ, похожие методы применяют в статистике, физике, экономике и инженерных расчётах, когда нужно найти наилучшее значение чего-либо.\n\nДолгое время считалось, что у такого метода есть серьёзная слабость: он может застрять в «ямке», которая не самая глубокая. Для огромных нейросетей на практике оказалось, что это беспокоит гораздо меньше, чем думали: хороших мест для остановки там очень много. Выросло и понимание, что результат сильно зависит от размера шага и от того, как именно считается направление.\n\nЧастое заблуждение: будто спуск «знает», где находится лучшая точка. На самом деле он видит только наклон прямо под ногами и просто делает много маленьких шагов подряд."
-  en: "The idea of walking downhill is very old: nineteenth-century mathematicians already used it to look for the lowest points of functions. In machine learning it became the main workhorse: almost every neural network, from face recognition to large language models, learns this way. Beyond AI, similar methods are used in statistics, physics, economics and engineering whenever you need to find the best value of something.\n\nFor a long time people worried that the method could get stuck in a small dip that is not the deepest one. In practice, for huge neural networks this turned out to matter much less than expected, because there are very many good places to stop. We also learned that the result depends heavily on the step size and on how exactly the direction is computed.\n\nA common misconception is that descent \"knows\" where the best point is. In reality it only sees the slope right under its feet and simply takes many small steps in a row."
+related: [autograd, adam]
+stages: [02-bigram, 03-autograd]

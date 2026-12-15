@@ -1,19 +1,3 @@
 category: optimization
-term: { ru: 'WASM-бэкенд', en: 'WASM backend' }
-short:
-  ru: 'Выполнение tfjs на CPU через WebAssembly, один поток.'
-  en: 'Running tfjs on the CPU through WebAssembly, single thread.'
-long:
-  ru: 'Многопоточная сборка в Node не запускается, поэтому на CPU всё идёт в одном потоке; отсюда data parallelism на воркерах. Главный поток остаётся на WASM даже когда воркер считает на GPU.'
-  en: 'The multithreaded build does not start in Node, so everything on the CPU runs in one thread, which led to data parallelism on workers. The main thread stays on WASM even when the worker computes on the GPU.'
-related: ['data-parallel', 'webgpu']
+related: [data-parallel, webgpu]
 stages: [05-1-parallel, 05-gpt]
-explain:
-  ru: "WASM (WebAssembly) — это компактный «машинный» язык, который понимают браузеры и Node.js. Программы на нём работают намного быстрее обычного JavaScript. Для нейросетей это значит, что вычисления выполняет обычный процессор компьютера, а не видеокарта.\n\nОн работает везде, где есть браузер, и не требует особого оборудования, но в простом режиме использует только одно ядро процессора, поэтому для больших нагрузок бывает медленным."
-  en: "WASM (WebAssembly) is a compact \"machine-like\" language that browsers and Node.js understand. Programs in it run much faster than ordinary JavaScript. For neural networks this means that the calculations are performed by the computer's ordinary processor, not the graphics card.\n\nIt works wherever there is a browser and needs no special hardware, but in its simple mode it uses only one processor core, so for big workloads it can be slow."
-analogy:
-  ru: 'Это как переводчик, который хорошо знает один язык и справляется везде, где есть он. Не самый быстрый специалист, но с ним можно работать в любой стране.'
-  en: 'It is like an interpreter who knows one language well and copes everywhere it is spoken. Not the fastest specialist, but you can work with them in any country.'
-background:
-  ru: "WebAssembly появился в 2010-х годах как способ запускать в браузере программы, написанные не на JavaScript, почти с той же скоростью, с какой они работают как обычные приложения. До этого браузер был не слишком быстрой средой для тяжёлых вычислений.\n\nТеперь на WebAssembly переносят игровые движки, редакторы графики и видео, научные библиотеки. Для машинного обучения он важен тем, что позволяет выполнять нейросеть прямо на устройстве пользователя, без отправки данных на сервер, что удобно для приватности.\n\nОсобенность: по умолчанию он использует процессор, а не видеокарту, и в простом виде выполняется в одном потоке, поэтому для тяжёлых моделей он заметно уступает видеокартам."
-  en: "WebAssembly appeared in the 2010s as a way to run programs written in languages other than JavaScript inside the browser at nearly the speed at which they run as ordinary apps. Before that the browser was not a very fast environment for heavy computation.\n\nNow game engines, graphics and video editors and scientific libraries are ported to WebAssembly. For machine learning it matters because it lets a neural network run right on the user's device, without sending data to a server, which is good for privacy.\n\nA peculiarity: by default it uses the processor, not the graphics card, and in its simple form runs in a single thread, so for heavy models it falls well behind graphics cards."

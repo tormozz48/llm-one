@@ -1,19 +1,3 @@
 category: architecture
-term: { ru: 'RMSNorm', en: 'RMSNorm' }
-short:
-  ru: 'LayerNorm без центрирования и сдвига: только деление на среднюю длину.'
-  en: 'LayerNorm without centring and shift: only division by the root mean square.'
-long:
-  ru: 'Операций меньше, параметров вдвое меньше, качество то же.'
-  en: 'Fewer operations, half the parameters, the same quality.'
-related: ['layernorm']
+related: [layernorm]
 stages: [10-llama]
-explain:
-  ru: "Задача нормировки — не дать числам внутри модели вырасти слишком большими или стать слишком малыми. RMSNorm делает это самым простым способом: считает, какого «типичного размера» числа в наборе, и делит на этот размер.\n\nОт более сложной нормировки он отличается тем, что не сдвигает числа к нулю. Операций меньше, а результат для обучения почти такой же полезный."
-  en: "The job of normalisation is to stop the numbers inside the model from growing too large or shrinking too small. RMSNorm does it in the simplest way: it works out the 'typical size' of the numbers in a set and divides by that size.\n\nIt differs from the more elaborate normalisation in that it does not shift the numbers towards zero. There are fewer operations, and the result is almost as useful for training."
-analogy:
-  ru: 'Это как уменьшить или увеличить фотографию так, чтобы она подошла под рамку: вы меняете только размер, но не двигаете изображение внутри рамки.'
-  en: 'It is like scaling a photograph up or down to fit a frame: you change only the size, without shifting the picture inside the frame.'
-background:
-  ru: "RMS расшифровывается как «среднеквадратичное значение» (root mean square). Это давняя величина из физики и инженерии: именно так, например, измеряют эффективное напряжение переменного тока или громкость сигнала. Она показывает типичный размер набора чисел независимо от знака.\n\nИдея RMSNorm в том, что у LayerNorm две операции, центрирование и масштабирование, и исследователи предположили, что важна в основном вторая. Если убрать вычитание среднего, получается чуть меньше вычислений, а качество в экспериментах остаётся сопоставимым. Это небольшая экономия, но в огромных моделях она накапливается.\n\nЭтот вариант стал популярен в больших открытых языковых моделях. Он хорошо иллюстрирует общую тенденцию: многие усложнения в нейросетях на проверку оказываются необязательными, и упрощённая версия работает не хуже. Но каждое упрощение приходится проверять экспериментом, а не принимать на веру."
-  en: "RMS stands for 'root mean square'. It is an old quantity from physics and engineering: it is how, for example, the effective voltage of alternating current or the loudness of a signal is measured. It shows the typical size of a set of numbers regardless of sign.\n\nThe idea behind RMSNorm is that LayerNorm performs two operations, centring and scaling, and researchers suspected that mainly the second one matters. Without subtracting the mean there is slightly less computation, while quality in experiments stays comparable. It is a small saving, but in huge models it adds up.\n\nThis variant became popular in large open language models. It illustrates a general trend well: many complications in neural networks turn out on inspection to be unnecessary, and a simplified version works just as well. But every simplification must be checked by experiment rather than taken on faith."

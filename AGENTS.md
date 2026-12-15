@@ -8,7 +8,7 @@ so code stays simple and every step is explained.
 
 - `docs/PLAN.md`: step plan, status of each step, agreed decisions. Read first.
 - `docs/CHANGELOG.md`: what was done, newest first. Read to resume work.
-- `docs/ru/NN-*.md`: per-step explanations in Russian, `docs/en/NN-*.md`: the same in English (same file names); the site renders them, so they are the source of truth for stage text. Keep both in sync.
+- `docs/ru/NN-*.md`: per-step explanations in Russian, `docs/en/NN-*.md`: the same in English (same file names); the site renders them, so they are the source of truth for stage text. Glossary term texts live in `docs/{ru,en}/glossary/<id>.md`. Keep both in sync.
 - `site/`: bilingual Astro site for GitHub Pages; content rules in `site/README.md`.
 - `.claude/skills/`: detailed how-tos. `implement-step` (workflow for a plan step),
   `tfjs-wasm` (tensor library gotchas).

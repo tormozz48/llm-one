@@ -1,19 +1,3 @@
 category: metrics
-term: { ru: 'Контрольный прогон', en: 'Control run' }
-short:
-  ru: 'Тот же эксперимент без проверяемого изменения.'
-  en: 'The same experiment without the change under test.'
-long:
-  ru: 'Дообучение на литературе даёт 0.109, но те же шаги на всём корпусе дают 0.025: настоящий эффект 0.084. Без контроля часть выигрыша от «просто учили дольше» легко принять за эффект идеи.'
-  en: 'Fine-tuning on literature gives 0.109, but the same steps on the whole corpus give 0.025: the real effect is 0.084. Without a control, part of the gain from "simply trained longer" is easily taken for the effect of the idea.'
-related: ['fine-tuning', 'evaluation']
+related: [fine-tuning, evaluation]
 stages: [19-finetune, 20-context]
-explain:
-  ru: "Контрольный прогон — это повтор эксперимента, в котором мы специально ничего не меняем. Допустим, вы хотите проверить, помогает ли новая идея улучшить модель. Вы обучаете модель с идеей и без неё и сравниваете. Та версия, где идеи нет, и есть контрольная.\n\nОн нужен, чтобы отличить настоящее улучшение от случайного везения. Обучение модели всегда немного случайно, и два одинаковых запуска могут дать чуть разные результаты."
-  en: "A control run is a repeat of an experiment in which we deliberately change nothing. Say you want to check whether a new idea makes the model better. You train the model with the idea and without it, and compare. The version without the idea is the control.\n\nIt is needed to tell a real improvement from plain luck. Training a model is always a bit random, and two identical runs can give slightly different results."
-analogy:
-  ru: 'Вы пробуете новое удобрение на грядке с помидорами. Чтобы понять, сработало ли оно, рядом нужна точно такая же грядка без удобрения. Без неё вы не узнаете, виновато удобрение или просто лето было тёплым.'
-  en: 'You try a new fertiliser on a bed of tomatoes. To know whether it worked, you need an identical bed next to it without the fertiliser. Without it you cannot tell whether the fertiliser did the job or the summer was simply warm.'
-background:
-  ru: "Идея контрольной группы появилась в медицине и биологии: чтобы понять, помогает ли лекарство, одной группе его дают, а другой нет, и сравнивают. Без сравнения легко принять за эффект просто случайность или посторонний фактор.\n\nВ машинном обучении всё то же самое, только сложнее: результат обучения зависит от случайной начальной настройки, порядка примеров и множества мелких деталей. Поэтому исследователи повторяют эксперименты, меняют зерно случайности и смотрят, насколько результат вообще разбросан. Если улучшение меньше этого разброса, оно ничего не доказывает.\n\nТипичная ошибка: сравнить новый запуск с «памятью» о старом результате или с цифрой из другой конфигурации. Честное сравнение требует, чтобы контрольный и новый запуск различались ровно одним параметром."
-  en: "The idea of a control group comes from medicine and biology: to find out whether a drug helps, one group gets it, another does not, and the two are compared. Without a comparison it is easy to mistake plain chance or an outside factor for a real effect.\n\nMachine learning works the same way, only it is trickier: the outcome of training depends on a random starting setup, the order of examples and many small details. That is why researchers repeat experiments, change the random seed (the starting number for randomness) and look at how widely the results scatter. If an improvement is smaller than that scatter, it proves nothing.\n\nA typical mistake is to compare a new run against a remembered old result or a number from a different configuration. A fair comparison needs the control run and the new run to differ in exactly one thing."

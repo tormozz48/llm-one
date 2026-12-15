@@ -51,6 +51,7 @@ const docs = defineCollection({
   }),
 });
 
+// Language-neutral glossary metadata; the text of a term lives in docs/<lang>/glossary/<id>.md.
 const glossary = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/glossary' }),
   schema: z.object({
@@ -64,18 +65,23 @@ const glossary = defineCollection({
       'generation',
     ]),
     diagram: z.string().optional(), // id from components/TermDiagram.astro
-    term: localized,
-    short: localized,
-    long: localized,
-    explain: localized.optional(), // plain-language explanation for a non-specialist (paragraphs split by a blank line)
-    analogy: localized.optional(),
-    background: localized.optional(), // the idea in science and AI in general, plain language // an example from real life
-    aliases: z
-      .object({ ru: z.array(z.string()).default([]), en: z.array(z.string()).default([]) })
-      .optional(),
     related: z.array(z.string()).default([]),
     stages: z.array(z.string()).default([]),
   }),
 });
 
-export const collections = { stageData, glossary, docs };
+// Localized glossary text: docs/ru/glossary/<id>.md and docs/en/glossary/<id>.md.
+const glossaryText = defineCollection({
+  loader: glob({
+    pattern: ['ru/glossary/*.md', 'en/glossary/*.md'],
+    base: '../docs',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    term: z.string(),
+    short: z.string(),
+    aliases: z.array(z.string()).default([]), // other spellings that get auto-linked in stage texts
+  }),
+});
+
+export const collections = { stageData, glossary, glossaryText, docs };

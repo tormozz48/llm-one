@@ -1,20 +1,4 @@
 category: generation
-term: { ru: 'Сэмплирование', en: 'Sampling' }
-short:
-  ru: 'Случайный выбор токена из распределения вероятностей модели.'
-  en: "Random choice of a token from the model's probability distribution."
-long:
-  ru: 'Управляется температурой, top-k и top-p. Разные настройки дают разный баланс между связностью и разнообразием; по умолчанию у нас T 0.8 и p 0.95.'
-  en: 'It is controlled by temperature, top-k and top-p. Different settings trade coherence against variety; our defaults are T 0.8 and p 0.95.'
-related: ['temperature', 'top-k', 'top-p', 'greedy-decoding']
-stages: [02-bigram, 09-inference]
 diagram: softmax-demo
-explain:
-  ru: "Сэмплирование — это «бросить кубик» по вероятностям модели. Если после слова «Князь» модель даёт 40% на «Андрей», 25% на «Пьер» и 35% на всё остальное, то мы берём «Андрей» в 40% случаев, «Пьер» в 25% и так далее.\n\nБлагодаря случайности один и тот же вопрос каждый раз даёт разный текст. Чтобы управлять степенью случайности, используют температуру, top-k и top-p."
-  en: "Sampling is \"rolling a die\" weighted by the model's probabilities. If after the word \"Князь\" the model gives 40% to \"Андрей\", 25% to \"Пьер\" and 35% to everything else, we take \"Андрей\" in 40% of cases, \"Пьер\" in 25% and so on.\n\nBecause of randomness the same question gives a different text each time. Temperature, top-k and top-p are used to control the degree of randomness."
-analogy:
-  ru: 'Рулетка, в которой сектора разного размера: чаще выпадает большой сектор, но иногда и маленький. Сектора — это вероятности слов.'
-  en: 'A roulette wheel with sectors of different size: the big sector comes up more often but sometimes a small one does. The sectors are the probabilities of words.'
-background:
-  ru: "Случайная выборка — одна из главных идей статистики: чтобы понять большой набор, достаточно взять из него случайные элементы. В компьютерных науках на этом основаны методы Монте-Карло, названные в честь казино: когда задачу трудно решить формулой, её решают многократными случайными пробами.\n\nВ языковых моделях модель выдаёт не готовое слово, а распределение вероятностей по всем возможным словам, и дальше слово можно либо выбрать самое вероятное, либо вытянуть случайно с учётом этих вероятностей. Второй способ даёт разнообразие: один и тот же вопрос может приводить к разным, но всё равно разумным ответам.\n\nЭто даёт творчество, но и риск: случайность иногда выбирает редкое слово, и текст уходит в сторону. Поэтому придумали способы ограничить выбор. Частое заблуждение: что «случайный» означает «бессмысленный». Выбор остаётся взвешенным: вероятные слова выпадают гораздо чаще, чем странные."
-  en: "Random sampling is one of the central ideas in statistics: to understand a large collection, it is enough to take random elements from it. In computer science, Monte Carlo methods, named after the casino, are built on this: when a problem is hard to solve with a formula, you solve it with many random trials.\n\nIn language models the model produces not a finished word but a probability distribution over all possible words, and then you can either pick the most probable word or draw one at random according to those probabilities. The second way gives variety: the same question can lead to different yet still sensible answers.\n\nThis brings creativity but also risk: randomness sometimes picks a rare word and the text wanders off. That is why ways of limiting the choice were invented. A common misconception is that \"random\" means \"meaningless\". The choice stays weighted: likely words come up far more often than strange ones."
+related: [temperature, top-k, top-p, greedy-decoding]
+stages: [02-bigram, 09-inference]

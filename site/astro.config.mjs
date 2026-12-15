@@ -9,11 +9,9 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: {
     processor: unified({
+      smartypants: false, // keep `--flag` and straight quotes exactly as written in docs/
       rehypePlugins: [
-        [
-          rehypeGlossary,
-          { dir: new URL('./src/content/glossary', import.meta.url).pathname, base: '/llm-one' },
-        ],
+        [rehypeGlossary, { dir: new URL('../docs', import.meta.url).pathname, base: '/llm-one' }],
       ],
     }),
   },

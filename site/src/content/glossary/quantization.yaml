@@ -1,20 +1,4 @@
 category: optimization
-term: { ru: 'Квантование', en: 'Quantization' }
-short:
-  ru: 'Замена float32 на маленькие целые с общим множителем.'
-  en: 'Replacing float32 with small integers sharing a scale.'
-long:
-  ru: 'scale = max|w| / 127 (или 7 для int4), q = round(w / scale). Критично, сколько весов делят один scale: группы по 32 делают int4 пригодным (потеря 0.012 вместо 0.164 на символ).'
-  en: 'scale = max|w| / 127 (or 7 for int4), q = round(w / scale). What matters is how many weights share one scale: groups of 32 make int4 usable (loss 0.012 instead of 0.164 per character).'
-related: ['kv-cache']
-stages: [09-inference, 12-quantization]
 diagram: quantization
-explain:
-  ru: "Квантование — это «упрощение» чисел модели. Вместо того чтобы хранить каждое число с большой точностью, мы округляем его до ближайшего из небольшого набора значений и запоминаем общий множитель. Файл модели становится в несколько раз меньше и быстрее загружается.\n\nЗа это приходится платить небольшой потерей точности, поэтому важно проверить, что модель после упрощения всё ещё работает хорошо."
-  en: "Quantisation is a \"simplification\" of the model's numbers. Instead of storing each number with high precision, we round it to the nearest of a small set of values and remember a shared multiplier. The model file becomes several times smaller and loads faster.\n\nThe price is a small loss of precision, so it is important to check that the model still works well after the simplification."
-analogy:
-  ru: 'Это как сохранить фотографию в меньшем количестве цветов. Картинка весит гораздо меньше, и для большинства целей её вид почти не отличается от оригинала.'
-  en: 'It is like saving a photograph with fewer colours. The picture takes much less space, and for most purposes it looks almost the same as the original.'
-background:
-  ru: "Слово пришло из физики и обработки сигналов, где «квантовать» значит заменять плавно меняющуюся величину набором дискретных ступеней. Так аналоговый звук превращается в цифровой, а фотография сохраняется в ограниченном числе оттенков.\n\nВ нейросетях идея в том, чтобы хранить числа внутри модели с меньшим числом бит. Модели обычно устойчивы к небольшим округлениям, поэтому квантование часто уменьшает размер в два-восемь раз при малой потере качества. Благодаря этому крупные модели запускают на обычных ноутбуках и телефонах.\n\nНюансы: сильное сжатие может заметно портить результат, особенно у маленьких моделей, где каждое число важнее. Поэтому качество после квантования всегда нужно проверять, а не принимать на веру."
-  en: "The word comes from physics and signal processing, where \"to quantise\" means to replace a smoothly changing quantity with a set of discrete steps. This is how analogue sound is turned into digital, and a photograph is saved with a limited number of shades.\n\nIn neural networks the idea is to store the numbers inside the model with fewer bits. Models are usually robust to small roundings, so quantisation often reduces size two to eight times with little loss of quality. Thanks to this, large models can run on ordinary laptops and phones.\n\nCaveats: strong compression can noticeably hurt the result, especially in small models, where every number matters more. That is why quality after quantisation should always be checked rather than taken on trust."
+related: [kv-cache]
+stages: [09-inference, 12-quantization]

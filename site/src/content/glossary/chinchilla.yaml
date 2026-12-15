@@ -1,19 +1,3 @@
 category: metrics
-term: { ru: 'Ориентир Chinchilla', en: 'Chinchilla rule' }
-short:
-  ru: 'Около 20 обучающих токенов на каждый параметр модели.'
-  en: 'About 20 training tokens per model parameter.'
-long:
-  ru: 'Модели на 20 млн параметров нужно ~400 млн токенов. Если данных меньше, модель недообучена (или запоминает текст при нескольких проходах).'
-  en: 'A 20M-parameter model needs ~400M tokens. With less data the model is undertrained (or memorises the text over several passes).'
-related: ['overfitting']
+related: [overfitting]
 stages: [14-corpus, 15-bigger, 23-long-run]
-explain:
-  ru: "Ориентир Chinchilla отвечает на вопрос: сколько текста нужно показать модели, чтобы она не осталась «недоучкой» и при этом вы не тратили время впустую. Токен — это кусочек текста, примерно слог или короткое слово. Правило говорит: на каждое «число-ручку» внутри модели полезно показать около двадцати таких кусочков.\n\nЕсли текста слишком мало, модель начинает просто заучивать его наизусть. Если текста очень много, а модель крошечная, она не сможет всё усвоить. Правило помогает найти разумную середину."
-  en: "The Chinchilla rule answers the question: how much text should you show a model so that it does not stay half-educated, but you also do not waste time? A token is a small piece of text, roughly a syllable or a short word. The rule says that for every \"tuning knob\" number inside the model it is useful to show about twenty such pieces.\n\nIf there is too little text, the model starts to simply memorise it. If there is a huge amount of text and the model is tiny, it cannot absorb it all. The rule helps you find a sensible middle."
-analogy:
-  ru: 'Это как с учеником: дать ему один учебник на год мало, а запихнуть библиотеку в одну неделю бесполезно. Есть разумное количество чтения на каждого ученика, и правило подсказывает его.'
-  en: 'It is like teaching a student: one single textbook for a whole year is too little, and cramming a whole library into one week is useless. There is a sensible amount of reading per student, and the rule gives you a hint of it.'
-background:
-  ru: "Название пришло из статьи 2022 года, где исследователи обучили много языковых моделей разного размера и сравнили их. Оказалось, что многие крупные модели того времени были «недокормлены»: их делали огромными, а текста для обучения давали сравнительно мало. Модель по имени Chinchilla была заметно меньше соперников, но видела больше данных и работала не хуже.\n\nС тех пор в индустрии привыкли смотреть не только на размер модели, но и на баланс между размером и объёмом данных при фиксированном бюджете вычислений. Правило «около 20 токенов на параметр» — это грубый ориентир, а не закон природы.\n\nЧастое заблуждение: что по этому правилу нужно останавливаться. На практике многие современные модели намеренно учат на гораздо большем количестве данных, потому что маленькую модель дешевле потом запускать у пользователей."
-  en: "The name comes from a 2022 paper in which researchers trained many language models of different sizes and compared them. They found that many large models of the time were \"underfed\": they were made huge but shown relatively little text. The model called Chinchilla was noticeably smaller than its rivals, yet it saw more data and performed just as well or better.\n\nSince then, people in the field look not only at model size but at the balance between size and amount of data for a fixed compute budget. The rule of \"about 20 tokens per parameter\" is a rough guideline, not a law of nature.\n\nA common misconception is that you must stop training once you hit that ratio. In practice, many modern models are deliberately trained on far more data than that, because a small model is cheaper to run for every user afterwards."

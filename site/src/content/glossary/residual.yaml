@@ -1,20 +1,4 @@
 category: architecture
-term: { ru: 'Residual-связь', en: 'Residual connection' }
-short:
-  ru: 'x = x + f(x): слой только прибавляет поправку к потоку.'
-  en: 'x = x + f(x): a layer only adds a correction to the stream.'
-long:
-  ru: 'Текущий символ идёт к выходу в обход внимания, а градиент не затухает (производная 1 + f′). Без residual глубокие сети почти не обучаются.'
-  en: 'The current character reaches the output bypassing attention, and the gradient does not fade (derivative 1 + f′). Without residuals deep networks barely train.'
-related: ['layernorm', 'multi-head']
-stages: [04-attention, 05-gpt]
 diagram: transformer-block
-explain:
-  ru: "Обычно слой полностью заменяет свой вход новым результатом. Residual-связь устроена иначе: слой вычисляет лишь небольшую поправку и прибавляет её к тому, что уже было. Исходная информация не теряется, а только уточняется.\n\nПоэтому глубокую модель проще обучать: если какой-то слой пока ничего полезного не умеет, он может выдавать почти ноль, и сигнал спокойно идёт дальше."
-  en: "Normally a layer fully replaces its input with a new result. A residual connection works differently: the layer computes only a small correction and adds it to what was already there. The original information is not lost, only refined.\n\nThat makes a deep model easier to train: if some layer cannot yet do anything useful, it can output nearly zero and the signal simply carries on."
-analogy:
-  ru: 'Представьте, что вы редактируете общий документ в режиме правок: вы не переписываете текст целиком, а вносите пометки поверх него. Даже если пометки слабые, основной текст остаётся на месте.'
-  en: 'Imagine editing a shared document in suggestion mode: you do not rewrite the text entirely, you add notes on top of it. Even if the notes are weak, the main text stays where it was.'
-background:
-  ru: "Остаточные связи появились в 2015 году в сетях для распознавания изображений. Исследователи столкнулись с парадоксом: более глубокие сети, которые теоретически должны быть не хуже мелких, обучались хуже. Решение оказалось простым: пусть каждый слой учит не новый результат, а лишь поправку к входу, а вход передаётся дальше напрямую.\n\nЭто позволило обучать сети в сотни слоёв, и приём быстро распространился: он стоит в моделях для изображений, звука, белков и, конечно, в трансформерах. Одно из объяснений его успеха связано с градиентами, то есть подсказками, как менять числа: по прямой дорожке они доходят до ранних слоёв без затухания.\n\nСейчас на residual-поток смотрят и как на общую «шину», через которую слои обмениваются информацией. Исследователи, изучающие устройство моделей изнутри, часто рассматривают его как общее рабочее пространство, куда каждый слой что-то записывает и откуда что-то читает."
-  en: "Residual connections appeared in 2015 in networks for image recognition. Researchers faced a paradox: deeper networks, which in theory should be no worse than shallow ones, trained worse. The solution turned out to be simple: let each layer learn not a brand-new result but only a correction to its input, while the input is passed on directly.\n\nThis made it possible to train networks hundreds of layers deep, and the trick spread fast: it sits in models for images, sound, proteins and, of course, transformers. One explanation for its success concerns gradients, the hints about how to change the numbers: along the direct path they reach the early layers without fading away.\n\nToday the residual stream is also seen as a shared 'bus' through which layers exchange information. Researchers who study models from the inside often treat it as a common workspace that each layer writes something to and reads something from."
+related: [layernorm, multi-head]
+stages: [04-attention, 05-gpt]

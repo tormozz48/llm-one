@@ -1,18 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { getTerms } from '../../../lib/glossary';
 import { LANGS, categoryNames, t, type Lang } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import GlossarySidebar from '../../../components/GlossarySidebar.astro';
 import TermDiagram from '../../../components/TermDiagram.astro';
 export async function getStaticPaths() {
-  const all = await getCollection('glossary');
-  return LANGS.flatMap((lang) => all.map((term) => ({ params: { lang, id: term.id }, props: { term } })));
+  return (
+    await Promise.all(
+      LANGS.map(async (lang) =>
+        (await getTerms(lang)).map((term) => ({ params: { lang, id: term.id }, props: { term } })),
+      ),
+    )
+  ).flat();
 }
 const lang = Astro.params.lang as Lang;
 const { term } = Astro.props;
-const d = term.data;
+const d = term;
+const { Content } = await render(term.entry);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const all = await getCollection('glossary');
+const all = await getTerms(lang);
 const byId = new Map(all.map((x) => [x.id, x]));
 const stageData = await getCollection('stageData');
 const stageLabel = (slug: string) => {
@@ -21,40 +28,18 @@ const stageLabel = (slug: string) => {
   return `${t(lang, 'step')} ${step}. ${title}`;
 };
 const stageSorted = d.stages.toSorted((a, b) => (stageData.find((x) => x.id === a)?.data.order ?? 0) - (stageData.find((x) => x.id === b)?.data.order ?? 0));
-const paragraphs = (s: string) => s.split(/\n\s*\n/);
 ---
-<Base lang={lang} title={d.term[lang]} altPath={`glossary/${term.id}/`} wide>
+<Base lang={lang} title={d.term} altPath={`glossary/${term.id}/`} wide>
   <div class="layout">
     <aside><GlossarySidebar lang={lang} current={term.id} /></aside>
     <article>
       <p class="muted cat">{categoryNames[d.category][lang]}</p>
-      <h1>{d.term[lang]}</h1>
-      <p class="lead">{d.short[lang]}</p>
-      {d.explain && (
-        <section>
-          <h2>{t(lang, 'plain')}</h2>
-          {paragraphs(d.explain[lang]).map((p) => <p>{p}</p>)}
-        </section>
-      )}
-      {d.analogy && (
-        <section class="analogy">
-          <h2>{t(lang, 'analogy')}</h2>
-          {paragraphs(d.analogy[lang]).map((p) => <p>{p}</p>)}
-        </section>
-      )}
-      {d.diagram && <TermDiagram id={d.diagram} lang={lang} />}
-      <section>
-        <h2>{t(lang, 'technical')}</h2>
-        <p>{d.long[lang]}</p>
-      </section>
-      {d.background && (
-        <section>
-          <h2>{t(lang, 'background')}</h2>
-          {paragraphs(d.background[lang]).map((p) => <p>{p}</p>)}
-        </section>
-      )}
+      <h1>{d.term}</h1>
+      <p class="lead">{d.short}</p>
+      <Content />
+      {d.diagram && <div class="diagram-src"><TermDiagram id={d.diagram} lang={lang} /></div>}
       {d.related.length > 0 && (
-        <p class="muted">{t(lang, 'related')}: {d.related.map((r, i) => (<>{i > 0 && ', '}<a href={`${base}/${lang}/glossary/${r}/`}>{byId.get(r)?.data.term[lang] ?? r}</a></>))}</p>
+        <p class="muted">{t(lang, 'related')}: {d.related.map((r, i) => (<>{i > 0 && ', '}<a href={`${base}/${lang}/glossary/${r}/`}>{byId.get(r)?.term ?? r}</a></>))}</p>
       )}
       {stageSorted.length > 0 && (
         <section>
@@ -65,6 +50,12 @@ const paragraphs = (s: string) => s.split(/\n\s*\n/);
     </article>
   </div>
 </Base>
+<script>
+  // The plugin leaves a slot before the "Technically" section; put the diagram there.
+  const slot = document.querySelector('[data-diagram-slot]');
+  const src = document.querySelector('.diagram-src');
+  if (slot && src) slot.replaceWith(src);
+</script>
 <style>
   .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; }
   .cat { margin: 0; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }

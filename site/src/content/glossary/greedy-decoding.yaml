@@ -1,19 +1,3 @@
 category: generation
-term: { ru: 'Жадный выбор (argmax)', en: 'Greedy decoding (argmax)' }
-short:
-  ru: 'Всегда брать самый вероятный токен.'
-  en: 'Always take the most likely token.'
-long:
-  ru: 'Детерминированно, но быстро зацикливается: «что я не могу сказать, что я не могу сказать…». Поэтому токен выбирают случайно по вероятностям, с температурой и top-p.'
-  en: 'Deterministic but quickly loops: "что я не могу сказать, что я не могу сказать…". That is why the token is sampled by probabilities, with temperature and top-p.'
-related: ['temperature', 'top-p', 'autoregressive']
+related: [temperature, top-p, autoregressive]
 stages: [02-bigram, 09-inference]
-explain:
-  ru: "Жадный выбор — всегда брать самое вероятное слово и никогда не рисковать. Идея соблазнительная, но на практике текст быстро зацикливается: «я не могу сказать, что я не могу сказать, что я не могу…». Самое вероятное продолжение часто повторяет только что сказанное.\n\nПоэтому для генерации обычно берут случайный выбор по вероятностям с температурой и top-p, а жадный выбор оставляют для случаев, где нужен строго один воспроизводимый ответ."
-  en: "Greedy decoding means always taking the most probable word and never taking a risk. The idea is tempting but in practice the text quickly loops: \"я не могу сказать, что я не могу сказать, что я не могу…\". The most probable continuation often repeats what was just said.\n\nThat is why generation normally uses random choice by probabilities with temperature and top-p, and keeps greedy decoding for cases that need one strictly reproducible answer."
-analogy:
-  ru: 'Навигатор, который на каждом перекрёстке выбирает самый короткий путь прямо сейчас, и в итоге водит вас кругами по одному и тому же кварталу.'
-  en: 'A satnav that picks the shortest path right now at every junction and ends up leading you in circles round the same block.'
-background:
-  ru: "Жадные алгоритмы известны в информатике давно: это стратегия, при которой на каждом шаге выбирается самый выгодный вариант прямо сейчас, без раздумий о будущем. Иногда она даёт лучший результат, а иногда заводит в тупик, как путник, который всё время идёт в гору и застревает на ближайшем холме вместо высочайшей вершины.\n\nВ задачах перевода и распознавания речи это понимали давно, поэтому там распространён лучевой поиск: он держит несколько лучших вариантов одновременно и выбирает цепочку, у которой выше общая вероятность. Жадный выбор — его самый простой частный случай с одним вариантом.\n\nУ жадной генерации известная слабость: она детерминирована и склонна к повторам. Модель находит удобную фразу и ходит по кругу. Но у неё есть и сильные стороны: воспроизводимость и скорость. Для задач, где нужен один точный ответ, например в извлечении данных или решении примеров, её часто предпочитают более «творческим» способам."
-  en: "Greedy algorithms have long been known in computer science: it is a strategy in which, at each step, you pick the option that looks best right now without thinking about the future. Sometimes it gives the best result, and sometimes it leads to a dead end, like a hiker who always walks uphill and gets stuck on the nearest hill instead of the highest peak.\n\nIn translation and speech recognition this has long been understood, so beam search is common there: it keeps several best candidates at once and picks the chain with the highest overall probability. Greedy choice is its simplest special case with a single candidate.\n\nGreedy generation has a known weakness: it is deterministic and prone to repetition. The model finds a comfortable phrase and goes round in circles. But it also has strengths: reproducibility and speed. For tasks where one precise answer is needed, such as extracting data or solving arithmetic, it is often preferred over more \"creative\" methods."

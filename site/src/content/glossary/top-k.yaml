@@ -1,20 +1,4 @@
 category: generation
-term: { ru: 'top-k', en: 'top-k' }
-short:
-  ru: 'Оставляет k самых вероятных токенов при выборе.'
-  en: 'Keeps only the k most likely tokens when sampling.'
-long:
-  ru: 'Остальным вероятность обнуляется. Отсекает длинный хвост маловероятного мусора.'
-  en: 'All others get probability 0. Cuts off the long tail of unlikely junk.'
-related: ['temperature']
-stages: [02-bigram, 09-inference]
 diagram: softmax-demo
-explain:
-  ru: "Top-k говорит: рассматривай только k самых вероятных вариантов, остальные вычеркни. Если в словаре тысячи токенов, то у «хвоста» из маловероятных слов вместе набирается заметная доля, и иногда из него вылетает нелепость. Обрезка хвоста защищает от этого.\n\nНедостаток: число k одно и то же всегда. Иногда разумных вариантов три, иногда сорок, и фиксированное k то отрежет хорошее, то оставит мусор. Эту проблему решает top-p."
-  en: "Top-k says: consider only the k most probable options and strike out the rest. If the vocabulary has thousands of tokens, the \"tail\" of improbable words together holds a noticeable share and sometimes a piece of nonsense pops out of it. Cutting off the tail protects against that.\n\nThe drawback: k is always the same. Sometimes there are three sensible options and sometimes forty, and a fixed k either cuts off something good or keeps junk. Top-p solves this problem."
-analogy:
-  ru: 'В меню ресторана вы смотрите только первые пять блюд из раздела «популярное», остальные не читаете.'
-  en: 'In a restaurant menu you look only at the first five dishes of the "popular" section and do not read the rest.'
-background:
-  ru: "Приём возник из практической проблемы: когда слова выбираются случайно по вероятностям, у распределения есть «длинный хвост» из тысяч очень маловероятных слов. Каждое из них почти не шансово, но вместе они набирают заметную долю, и время от времени случайность вытаскивает какое-нибудь нелепое слово, после чего текст теряет нить.\n\nПростое решение: оставить только k самых вероятных вариантов, остальные отбросить и выбирать среди оставшихся. Метод известен по работам о генерации текста нейросетями в конце 2010-х годов и быстро стал стандартным. Похожая идея, обрезать хвост, встречается и в других областях, например при отборе кандидатов в поиске.\n\nСлабость метода в том, что k фиксировано. Иногда у модели есть ровно один очевидный вариант и обрезать нужно почти всё, а иногда разумных вариантов десятки и жёсткий предел отсекает хорошие. Именно эту слабость решает отбор по накопленной вероятности. Поэтому часто их используют вместе."
-  en: "The technique arose from a practical problem: when words are chosen randomly by probability, the distribution has a \"long tail\" of thousands of very unlikely words. Each has almost no chance, but together they add up to a noticeable share, and every so often randomness pulls out some absurd word, after which the text loses its thread.\n\nThe simple fix: keep only the k most probable options, discard the rest and choose among those left. The method is known from work on neural text generation in the late 2010s and quickly became standard. A similar idea, cutting off the tail, appears in other fields too, for instance when selecting candidates in search.\n\nThe method's weakness is that k is fixed. Sometimes the model has exactly one obvious option and almost everything should be cut, and sometimes there are dozens of reasonable options and a hard limit discards good ones. This is exactly the weakness that selection by cumulative probability addresses, so the two are often used together."
+related: [temperature]
+stages: [02-bigram, 09-inference]

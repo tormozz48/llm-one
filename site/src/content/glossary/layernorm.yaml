@@ -1,20 +1,4 @@
 category: architecture
-term: { ru: 'LayerNorm', en: 'LayerNorm' }
-short:
-  ru: 'Нормирует вектор каждой позиции к среднему 0 и дисперсии 1.'
-  en: 'Normalises each position vector to mean 0 and variance 1.'
-long:
-  ru: 'Без неё масштаб активаций гуляет от слоя к слою. Мы ставим её перед вниманием и MLP (pre-norm), как GPT-2.'
-  en: 'Without it activation scale drifts from layer to layer. We put it before attention and the MLP (pre-norm), like GPT-2.'
-related: ['residual']
-stages: [05-gpt, 07-training, 10-llama]
 diagram: transformer-block
-explain:
-  ru: "Внутри модели числа проходят много слоёв, и от слоя к слою они могут вырасти до огромных значений или, наоборот, стать крошечными. Тогда обучение идёт плохо. LayerNorm берёт набор чисел одного слова и приводит его к удобному виду: среднее становится нулём, а разброс единицей.\n\nПосле этого у модели есть пара настраиваемых чисел, которые могут вернуть нужный масштаб, если это окажется полезным. Так мы получаем стабильность, но не теряем гибкость."
-  en: "Inside a model the numbers pass through many layers and from layer to layer they can grow huge or shrink to almost nothing. Then training goes badly. LayerNorm takes the set of numbers for one word and brings it to a convenient form: the average becomes zero and the spread becomes one.\n\nAfterwards the model has a couple of adjustable numbers that can restore a useful scale if needed. So we get stability without losing flexibility."
-analogy:
-  ru: 'Это как настроить громкость перед разговором: если один собеседник кричит, а другой шепчет, вы выравниваете их до одного уровня, и всех становится удобно слушать.'
-  en: 'It is like levelling the volume before a conversation: if one person shouts and another whispers, you bring them to the same level so everyone is comfortable to listen to.'
-background:
-  ru: "Нормализация данных — старый приём статистики: чтобы сравнивать величины в разных единицах, их приводят к одному масштабу, например вычитают среднее и делят на разброс. В нейросетях эта идея вернулась в 2010-х, когда выяснилось, что обучение глубоких сетей идёт быстрее и стабильнее, если числа внутри слоёв не уезжают в слишком большие или слишком малые значения.\n\nСначала появилась пакетная нормализация, которая считала средние по группе примеров. Для текстовых моделей она оказалась неудобной, и придумали LayerNorm, которая нормирует каждый пример по отдельности. Благодаря этому она хорошо работает в трансформерах и рекуррентных сетях.\n\nЧастое заблуждение: нормализация якобы просто «чистит данные». На самом деле она меняет сам ландшафт обучения, делая его более гладким, и учёные до сих пор спорят о точных причинах, почему она так сильно помогает."
-  en: "Normalising data is an old statistical trick: to compare quantities in different units you bring them to a common scale, for example by subtracting the mean and dividing by the spread. In neural networks the idea returned in the 2010s, when it turned out that deep networks train faster and more stably if the numbers inside the layers do not drift to values that are too large or too small.\n\nBatch normalisation came first, computing averages across a group of examples. It proved awkward for text models, so LayerNorm was devised, normalising each example on its own. That is why it works well in transformers and recurrent networks.\n\nA common misconception is that normalisation merely 'cleans the data'. In fact it changes the very landscape that training moves through, making it smoother, and scientists still debate the exact reasons why it helps so much."
+related: [residual]
+stages: [05-gpt, 07-training, 10-llama]

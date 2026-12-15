@@ -1,19 +1,3 @@
 category: basics
-term: { ru: 'One-hot вектор', en: 'One-hot vector' }
-short:
-  ru: 'Вектор из нулей с единицей на месте номера токена.'
-  en: 'A vector of zeros with a one at the token number.'
-long:
-  ru: 'Умножение one-hot вектора на матрицу просто выбирает строку, то есть это и есть эмбеддинг. Позже мы заменили его на gather (чтение по индексу), потому что матрица [позиции × словарь] стоила трети времени на GPU.'
-  en: 'Multiplying a one-hot vector by a matrix just selects a row, which is exactly an embedding. Later we replaced it with gather (indexed reads) because a [positions × vocabulary] matrix took a third of GPU time.'
-related: ['embedding']
+related: [embedding]
 stages: [02-bigram, 13-fast-training]
-explain:
-  ru: "One-hot вектор — способ записать «номер» числом-переключателем: вместо «токен номер 3» записываем ряд нулей с единицей на третьем месте: 0, 0, 1, 0, 0. Так номер токена становится таблицей чисел, с которой умеет работать модель.\n\nУмножение такого вектора на таблицу просто «выбирает» одну строку этой таблицы. Поэтому это и есть эмбеддинг в простейшем виде: номер токена выбирает его адрес."
-  en: "A one-hot vector is a way to write a \"number\" with switches: instead of \"token number 3\" we write a row of zeros with a one in third place: 0, 0, 1, 0, 0. This turns a token number into a table of numbers the model can work with.\n\nMultiplying such a vector by a table simply \"picks\" one row of that table. That is why this is an embedding in its simplest form: the token number picks its address."
-analogy:
-  ru: 'Лифт с кнопками этажей: нажата одна кнопка из пяти, остальные нет. По набору «горит / не горит» однозначно понятно, какой этаж выбран.'
-  en: 'A lift with floor buttons: one of five buttons is pressed, the others are not. The pattern "lit / not lit" makes it unambiguous which floor is selected.'
-background:
-  ru: "Название пришло из электроники: в цифровых схемах так называют код, где из многих проводов горит ровно один. В машинном обучении тот же приём используют для категорий: если у вас три варианта, например «красный», «зелёный», «синий», то их записывают как 100, 010, 001.\n\nЗачем это нужно? Если просто пронумеровать категории числами 1, 2, 3, алгоритм решит, что «синий» в три раза больше «красного» или что «зелёный» находится ровно между ними. Кодирование «один из многих» не навязывает такого порядка: все варианты одинаково далеки друг от друга.\n\nПрием широко применяют в статистике, рекомендательных системах и классификации. Минус виден, когда категорий очень много: вектор из сотен тысяч нулей с единственной единицей расточителен и ничего не говорит о сходстве категорий. Поэтому для слов в современных моделях такой вектор обычно служит лишь отправной точкой, а затем его заменяют компактным встраиванием, где похожие вещи оказываются рядом."
-  en: "The name comes from electronics: in digital circuits it denotes a code in which exactly one wire out of many is switched on. In machine learning the same trick is used for categories: if you have three options, say \"red\", \"green\", \"blue\", you write them as 100, 010, 001.\n\nWhy bother? If you simply number the categories 1, 2, 3, the algorithm will decide that \"blue\" is three times \"red\" or that \"green\" sits exactly between them. \"One of many\" encoding imposes no such order: all options are equally far from each other.\n\nThe trick is widely used in statistics, recommender systems and classification. The downside shows when there are very many categories: a vector of hundreds of thousands of zeros with a single one is wasteful and says nothing about how similar categories are. That is why for words in modern models such a vector usually serves only as a starting point and is then replaced by a compact embedding, where similar things end up close together."

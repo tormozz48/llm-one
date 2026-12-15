@@ -1,19 +1,3 @@
 category: basics
-term: { ru: 'Функция активации', en: 'Activation function' }
-short:
-  ru: 'Нелинейность после линейного слоя: tanh, ReLU, GELU, SiLU.'
-  en: 'The nonlinearity after a linear layer: tanh, ReLU, GELU, SiLU.'
-long:
-  ru: 'Композиция линейных слоёв снова линейна, поэтому без нелинейности два слоя были бы не сильнее одного. В мини-MLP из шага 3 это tanh, в GPT — GELU, затем SiLU внутри SwiGLU.'
-  en: 'A composition of linear layers is linear again, so without a nonlinearity two layers would be no stronger than one. In the mini MLP of stage 3 it is tanh, in GPT GELU, later SiLU inside SwiGLU.'
-related: ['gelu', 'swiglu', 'mlp']
+related: [gelu, swiglu, mlp]
 stages: [03-autograd, 05-gpt, 10-llama]
-explain:
-  ru: "Функция активации — маленький «выключатель с оттенками» после каждого слоя нейронов. Без неё сколько слоёв ни складывай, получится всё та же простая пропорция, а не умение распознавать сложное. Нелинейность позволяет сети складывать из простых деталей сложные закономерности.\n\nПримеры: tanh «зажимает» значения между −1 и 1, ReLU обнуляет отрицательные, GELU и SiLU делают это плавно. В нашей модели использовались GELU, затем SiLU."
-  en: "An activation function is a small \"switch with shades\" after every layer of neurons. Without it, however many layers are stacked, the result stays the same simple proportion rather than an ability to recognise complex things. The nonlinearity lets the network assemble complex patterns from simple parts.\n\nExamples: tanh \"squeezes\" values between −1 and 1, ReLU zeroes negatives, GELU and SiLU do it smoothly. Our model used GELU and later SiLU."
-analogy:
-  ru: 'Регулятор яркости с «порогом»: пока сигнал слабый, лампа не горит, а при достаточном начинает светить. Ответ не просто пропорционален нажатию.'
-  en: 'A dimmer with a "threshold": while the signal is weak the lamp stays off, and once it is strong enough it begins to glow. The response is not merely proportional to the push.'
-background:
-  ru: "Идея «включения» нейрона пришла из биологии: настоящая нервная клетка молчит, пока сигналы от соседей не достигнут порога, и только тогда посылает импульс дальше. Первые математические модели нейронов в середине XX века копировали именно это поведение: сумма входов, а потом резкое «да или нет».\n\nПозже выяснилось, что для обучения нужны плавные функции, у которых можно посчитать наклон, и появились сигмоида и гиперболический тангенс. Затем исследователи обнаружили, что очень простая функция «отрицательное обнулить, положительное оставить» (ReLU) обучает глубокие сети быстрее и надёжнее. В современных языковых моделях часто используют её более гладких родственников.\n\nГлавное, что стоит запомнить: без такой нелинейности сколько слоёв ни складывай, вся сеть сводится к одному простому умножению матриц и не может учить ничего сложного. Активация — это тот изгиб, который даёт глубине смысл. Её используют везде, от распознавания лиц до рекомендаций в магазинах."
-  en: "The idea of a neuron \"switching on\" comes from biology: a real nerve cell stays quiet until the signals from its neighbours reach a threshold, and only then fires an impulse onward. The first mathematical neuron models in the middle of the twentieth century copied exactly this behaviour: add up the inputs, then give a sharp yes-or-no.\n\nLater it turned out that learning needs smooth functions whose slope can be computed, so the sigmoid and the hyperbolic tangent appeared. Then researchers found that a very simple rule, \"zero out the negatives and keep the positives\" (ReLU), trains deep networks faster and more reliably. Modern language models often use smoother relatives of it.\n\nThe key thing to remember: without such a nonlinearity, no matter how many layers you stack, the whole network collapses into a single plain matrix multiplication and cannot learn anything complicated. The activation is the bend that gives depth its meaning. It is used everywhere, from face recognition to shop recommendations."

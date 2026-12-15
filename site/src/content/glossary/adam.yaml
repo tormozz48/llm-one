@@ -1,19 +1,3 @@
 category: training
-term: { ru: 'Adam', en: 'Adam' }
-short:
-  ru: 'Оптимизатор с отдельным размером шага для каждого параметра.'
-  en: 'An optimiser with a separate step size for every parameter.'
-long:
-  ru: 'Хранит скользящие средние градиента и его квадрата. Стандарт для трансформеров; позже мы заменим его на AdamW.'
-  en: 'Keeps moving averages of the gradient and its square. The standard for transformers; later we replace it with AdamW.'
-related: ['gradient-descent']
+related: [gradient-descent]
 stages: [02-bigram, 03-autograd, 05-1-parallel, 05-2-webgpu, 05-gpt, 07-training]
-explain:
-  ru: "Обучение модели — это серия маленьких шагов: на каждом шаге мы смотрим, в какую сторону надо чуть-чуть поменять числа модели, чтобы ошибка уменьшилась. Простейший способ — делать для всех чисел шаг одного и того же размера. Но у разных чисел разный характер: одни меняются резко и нервно, другие почти не двигаются.\n\nAdam запоминает историю для каждого числа отдельно. Если число всё время получает похожие подсказки, шаг для него смелее, а если подсказки скачут туда-сюда, шаг осторожнее. Поэтому обучение идёт ровнее и быстрее."
-  en: "Training a model is a series of small steps: at each step we check which way to nudge the model's numbers so the error shrinks. The simplest recipe is to take a step of the same size for every number. But different numbers behave differently: some jump around nervously, others hardly move.\n\nAdam keeps a short history for every number separately. If a number keeps getting similar hints, its step is bolder; if the hints swing back and forth, the step is more careful. That makes training smoother and faster."
-analogy:
-  ru: 'Представьте водителя, который едет по горной дороге. На прямых участках он смело давит на газ, а на серпантине сбавляет скорость. Adam так и делает, только для каждого параметра отдельно.'
-  en: 'Think of a driver on a mountain road. On straight stretches they press the gas confidently, and on hairpin bends they slow down. Adam does the same, but separately for every parameter.'
-background:
-  ru: "Adam появился в середине 2010-х как способ сделать обучение нейросетей менее капризным. Он вырос из более старых идей оптимизации: простого градиентного спуска (идти вниз по склону ошибки) и «импульса», когда к шагу добавляется память о прошлых шагах, как у катящегося шара. Название происходит от слов adaptive moment estimation, то есть «адаптивная оценка моментов»: оптимизатор следит за средним направлением градиента и за тем, насколько сильно он обычно колеблется.\n\nСегодня Adam и его потомки стали стандартом почти везде: в моделях для картинок, речи, рекомендаций и, конечно, в больших языковых моделях. Его любят за то, что он хорошо работает «из коробки» и не требует долго подбирать скорость обучения для каждой задачи.\n\nЧастое заблуждение: что Adam всегда лучше простого градиентного спуска. На некоторых задачах, например в классическом компьютерном зрении, обычный спуск с импульсом всё ещё догоняет или обгоняет его. Просто у Adam меньше шансов пойти совсем не так."
-  en: "Adam appeared in the mid-2010s as a way to make neural network training less finicky. It grew out of older optimisation ideas: plain gradient descent (walk downhill on the error surface) and momentum, where each step also remembers the previous ones, like a rolling ball. The name comes from adaptive moment estimation: the optimiser tracks the average direction of the gradient and how much it usually jumps around.\n\nToday Adam and its descendants are the default almost everywhere: in models for images, speech, recommendations and, of course, large language models. People like it because it works well out of the box and does not need long tuning of the learning rate for each new task.\n\nA common misconception is that Adam is always better than plain gradient descent. On some problems, such as classic computer vision, ordinary descent with momentum can still match or beat it. Adam simply has fewer ways to go badly wrong."

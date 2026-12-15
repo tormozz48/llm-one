@@ -1,19 +1,3 @@
 category: data
-term: { ru: 'Предразбиение на слова', en: 'Pre-tokenisation' }
-short:
-  ru: 'Перед BPE текст режется на «слова» регулярным выражением.'
-  en: 'Before BPE the text is cut into "words" by a regular expression.'
-long:
-  ru: 'Пробел приклеивается к началу слова, цифры и пунктуация отделяются. Слияния не переходят границы слов, поэтому слово всегда кодируется одинаково. Побочный эффект: подсказка с пробелом на конце ломает генерацию.'
-  en: 'A space is glued to the start of a word, digits and punctuation are separated. Merges never cross word boundaries, so a word is always encoded the same way. A side effect: a prompt ending with a space breaks generation.'
-related: ['bpe', 'tokenizer']
+related: [bpe, tokenizer]
 stages: [08-bpe]
-explain:
-  ru: "Предразбиение — это грубая нарезка текста на «слова» до того, как токенизатор начнёт работать. Простое правило отделяет слова друг от друга, числа и знаки препинания от букв.\n\nЗачем это нужно: чтобы токены не склеивались из кусков разных слов. Тогда «дом» всегда выглядит одинаково, а граница слова остаётся границей токена."
-  en: "Pre-tokenisation is a rough cut of the text into words before the tokenizer starts working. A simple rule separates words from each other, and numbers and punctuation from letters.\n\nWhy bother: so that tokens are not glued from pieces of different words. Then a word like house always looks the same, and a word boundary stays a token boundary."
-analogy:
-  ru: 'Перед тем как делить торт на маленькие кусочки, его сначала режут на порции по числу гостей. Потом каждую порцию делят отдельно, и кусочки разных порций не перемешиваются.'
-  en: 'Before cutting a cake into small slivers you first cut it into portions for each guest. Then each portion is divided separately, and slivers of different portions do not get mixed.'
-background:
-  ru: "Разбиение текста на слова кажется простым, но в лингвистике это всегда было непростой задачей. В английском слова разделены пробелами, но есть сокращения вроде «don't», дефисы и числа. В китайском и японском пробелов между словами нет вовсе. Для компьютерной обработки текста люди давно пользуются регулярными выражениями: короткими шаблонами, которые описывают, как искать и резать строки.\n\nВ современных токенизаторах предварительное разбиение решает сразу две задачи. Во-первых, оно не даёт методу вроде BPE склеивать куски из разных слов и знаков препинания в нелепые токены. Во-вторых, ускоряет работу: слова можно обрабатывать независимо и кэшировать результат. Разные модели используют разные шаблоны, и это одна из причин, почему токенизаторы не взаимозаменяемы.\n\nЧастое заблуждение: что токенизация нейтральна. На деле мелкие решения, например приклеивать ли пробел к слову или как резать числа, заметно влияют на то, как модель считает, пишет код и работает с разными языками."
-  en: "Splitting text into words seems simple, but in linguistics it has always been a tricky task. English words are separated by spaces, yet there are contractions like don't, hyphens and numbers. Chinese and Japanese have no spaces between words at all. For computer text processing people have long used regular expressions: short patterns that describe how to find and cut strings.\n\nIn modern tokenizers a pre-splitting step solves two problems at once. First, it stops a method like BPE from gluing pieces of different words and punctuation into absurd tokens. Second, it speeds things up: words can be processed independently and the results cached. Different models use different patterns, which is one reason tokenizers are not interchangeable.\n\nA common misconception is that tokenization is neutral. In fact small decisions, such as whether to attach the space to a word or how to cut numbers, noticeably affect how a model does arithmetic, writes code and handles different languages."
