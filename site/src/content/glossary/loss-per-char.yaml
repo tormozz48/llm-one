@@ -1,0 +1,9 @@
+term: { ru: 'Loss на символ', en: 'Loss per character' }
+short:
+  ru: 'Честная мера для сравнения моделей с разными токенизаторами.'
+  en: 'The fair measure for comparing models with different tokenizers.'
+long:
+  ru: 'loss на токен / символов на токен. Предсказать кусок из 3 букв труднее, чем одну букву, поэтому loss на токен несравним.'
+  en: 'loss per token / characters per token. Predicting a 3-letter piece is harder than one letter, so loss per token is not comparable.'
+related: ['bpe', 'cross-entropy']
+stages: ['08-bpe', '10-llama']

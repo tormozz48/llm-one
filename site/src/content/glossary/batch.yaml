@@ -1,0 +1,9 @@
+term: { ru: 'Батч', en: 'Batch' }
+short:
+  ru: 'Несколько обучающих окон, обрабатываемых за один проход.'
+  en: 'Several training windows processed in one pass.'
+long:
+  ru: 'Из текста берут случайные окна длины blockSize+1 и сдвигают цель на один токен. Одно окно даёт blockSize примеров «предскажи следующий». Батч быстрее считается и усредняет шум градиента.'
+  en: 'Random windows of length blockSize+1 are taken from the text and the target is shifted by one token. One window yields blockSize "predict the next one" examples. A batch is faster to compute and averages out gradient noise.'
+related: ['context-length', 'train-val-split']
+stages: ['01-tokenizer']

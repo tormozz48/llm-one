@@ -1,0 +1,9 @@
+term: { ru: 'Data parallelism', en: 'Data parallelism' }
+short:
+  ru: 'Батч режут на части, градиенты считают одновременно и усредняют.'
+  en: 'The batch is cut into parts, gradients are computed simultaneously and averaged.'
+long:
+  ru: 'Градиент батча равен среднему градиентов по его частям, поэтому результат тот же, что в одном потоке. Так обучают и большие модели: каждый GPU получает свою часть, градиенты усредняются (all-reduce). У нас вместо GPU потоки CPU.'
+  en: 'The gradient of a batch is the average of the gradients of its parts, so the result equals single-threaded training. Large models are trained the same way: each GPU gets its part and gradients are averaged (all-reduce). We use CPU threads instead of GPUs.'
+related: ['amdahl', 'webgpu']
+stages: ['05-1-parallel']

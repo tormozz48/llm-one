@@ -1,0 +1,33 @@
+---
+lang: en
+title: 'Our own BPE tokenizer'
+summary: 'Tokens larger than a letter: a 3× longer context, loss per character 1.453 → 1.266.'
+status: needs-review
+---
+
+## Why
+
+A context of 128 tokens made of letters is one sentence. If a token covers 3 characters on average, the same context sees a paragraph. And frequent words (" самых", " князь") become a single token with a ready embedding. Whole words do not work as tokens: Russian has hundreds of thousands of word forms.
+
+## The idea
+
+**BPE** (byte-pair encoding) merges pairs greedily:
+
+1. Start from the alphabet: every character is a token.
+2. Count all pairs of neighbouring tokens.
+3. Turn the most frequent pair into a new token and remember the merge rule.
+4. Replace the pair in the text and repeat until the vocabulary reaches 4000.
+
+The first rules: `" с" " н" " п" " в" "то" "ал"`, the last ones are already whole words: `" большие" " возле"`. There are no unknown words; only characters can be unknown.
+
+## How it is built
+
+Before BPE the text is split into "words" by a regular expression (the space is glued to the start of a word) and merges never cross word boundaries. Training takes 15 seconds instead of hours: we count unique words (about 190 thousand) with frequencies, update pair counters incrementally and take the most frequent pair from a heap. Encoding applies the rules in the order they were learned and caches the result per word.
+
+```
+"М" "о" "й" " дя" "дя" " самых" " че" "ст" "ных" " прав" "ил"
+```
+
+Result: 3.13 characters per token, 5M training tokens instead of 15.4M. Only **loss per character** is a fair comparison: **1.266** against 1.453. But the model grew to 3.3M parameters (embeddings 4000 × 192), a step is slower (~390 ms), and with the same number of steps the model sees three times more text. The text became more coherent and the model writes whole words.
+
+A trap: a prompt ending with a space ("Князь ") produces text with double spaces, because the lone `" "` token appears in training only before a second space.

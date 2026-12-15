@@ -1,0 +1,9 @@
+term: { ru: 'Градиентный спуск', en: 'Gradient descent' }
+short:
+  ru: 'Сдвиг параметров против градиента loss.'
+  en: 'Moving parameters against the gradient of the loss.'
+long:
+  ru: 'w ← w − lr · ∂L/∂w. Если увеличение w увеличивает loss, w надо уменьшать. Градиент даёт autograd.'
+  en: 'w ← w − lr · ∂L/∂w. If increasing w increases the loss, w should decrease. The gradient comes from autograd.'
+related: ['autograd', 'adam']
+stages: ['02-bigram', '03-autograd']

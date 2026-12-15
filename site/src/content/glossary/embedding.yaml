@@ -1,0 +1,9 @@
+term: { ru: 'Эмбеддинг', en: 'Embedding' }
+short:
+  ru: 'Обучаемый вектор для токена (или позиции).'
+  en: 'A learned vector for a token (or a position).'
+long:
+  ru: 'Таблица строк: id выбирает строку. К эмбеддингу символа прибавляется эмбеддинг позиции, потому что внимание само не знает порядка. Позже вместо него будет RoPE.'
+  en: 'A table of rows: an id selects a row. A position embedding is added to the character embedding because attention alone does not know order. Later it is replaced by RoPE.'
+related: ['self-attention']
+stages: ['02-bigram', '04-attention']

@@ -1,0 +1,9 @@
+term: { ru: 'Каузальная маска', en: 'Causal mask' }
+short:
+  ru: 'Запрещает позиции смотреть в будущее.'
+  en: 'Forbids a position to look into the future.'
+long:
+  ru: 'При обучении модель предсказывает символ t+1; если бы она его видела, задача стала бы тривиальной. Над диагональю прибавляется −10⁹, и после softmax там 0.'
+  en: 'During training the model predicts character t+1; if it could see it the task would be trivial. −10⁹ is added above the diagonal so softmax gives 0 there.'
+related: ['self-attention']
+stages: ['04-attention']

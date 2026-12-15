@@ -1,0 +1,25 @@
+step: '11'
+order: 11
+docs: docs/11-gqa.md
+metrics:
+  - {
+      label: { ru: 'KV cache, 6 → 2 k/v-голов', en: 'KV cache, 6 → 2 k/v heads' },
+      baseline: '768 KB',
+      value: '256 KB',
+    }
+  - {
+      label: { ru: 'KV cache, 6 → 1 k/v-голова (MQA)', en: 'KV cache, 6 → 1 k/v head (MQA)' },
+      baseline: '768 KB',
+      value: '128 KB',
+    }
+  - {
+      label: { ru: 'Val на символ (MHA → GQA)', en: 'Val per character (MHA → GQA)' },
+      baseline: '1.326',
+      value: '1.343',
+    }
+  - {
+      label: { ru: Параметров (MHA → GQA), en: Parameters (MHA → GQA) },
+      baseline: '2 542 272',
+      value: '2 344 640',
+    }
+samples: []

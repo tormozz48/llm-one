@@ -1,0 +1,28 @@
+---
+lang: en
+title: 'A bigger model'
+summary: '12.2M parameters instead of 2.5M: loss 0.10 lower per character, sentences read as a whole.'
+status: needs-review
+---
+
+## Why
+
+Stages 18–23 squeezed almost everything out of the 2.5M-parameter model: words became real, but there is no meaning and no link between sentences. That is a capacity limit, not a training one. Let us see what a model 5× larger gives with the same recipe and the same data.
+
+## The idea
+
+We take the shape **6 layers × 384, 6 heads** (head size 64, like GPT-2): **12.2M parameters**, a step of ~0.9 s against 0.25 s. The LR is 2e-3 instead of 4e-3 following the μP heuristic: the LR of hidden matrices is inversely proportional to width, 4e-3 · 192/384.
+
+## How it is built
+
+No new code is needed: the stage was done with CLI arguments and the same recipe as stage 23.
+
+```bash
+npm run train-gpt -- steps=20000 layers=6 embed=384 heads=6 lr=2e-3 minlr=2e-4
+npm run finetune -- source=all ctx=256 steps=1000 from=...
+npm run finetune -- ctx=256 from=...
+```
+
+Result: the larger model is better by 0.10–0.11 per character at every stage (literature 1.2369 → **1.1472**, overall before fine-tuning 1.1260 → 1.0194), more than stages 18–22 gave together. Forgetting of Wikipedia during literature fine-tuning is weaker. By step 7000 the large model is already better than the small one at the end.
+
+The text moved from "real words" to "plausible sentences": "сказал он, нахмурясь", replies with forms of address, an article-style paragraph that holds its topic. There are still no facts ("Moscow is the capital of the Novgorod state"), and sentences link only by topic, not by meaning. Coherent text needs even more parameters and tokens: this model saw a third of the recommended amount.

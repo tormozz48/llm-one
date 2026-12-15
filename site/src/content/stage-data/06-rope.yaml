@@ -1,0 +1,21 @@
+step: '6'
+order: 6
+docs: docs/06-rope.md
+metrics:
+  - {
+      label: { ru: 'Val loss на шаге 500', en: 'Val loss at step 500' },
+      baseline: '2.200',
+      value: '1.974',
+    }
+  - {
+      label: { ru: 'Val loss на шаге 3000', en: 'Val loss at step 3000' },
+      baseline: '1.573',
+      value: '1.534',
+    }
+  - { label: { ru: Параметров, en: Parameters }, baseline: '1 866 401', value: '1 841 825' }
+  - { label: { ru: Время шага, en: Step time }, baseline: '~240 ms', value: '~280 ms' }
+samples:
+  - prompt: 'Князь'
+    temperature: 0.5
+    caption: { ru: 'RoPE, затравка', en: 'RoPE, prompt' }
+    text: ' Андрей Петрович по предании мальчика в политической последнее и присутствие. Совершения этого поставило он лет дома, и на продолжали в гостиную и отвечали на меня...'

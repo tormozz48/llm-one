@@ -1,0 +1,9 @@
+term: { ru: 'BPE', en: 'BPE' }
+short:
+  ru: 'Токенизатор, который жадно склеивает самые частые пары в новые токены.'
+  en: 'A tokenizer that greedily merges the most frequent pairs into new tokens.'
+long:
+  ru: 'Начинаем с символов, находим самую частую пару, делаем её токеном и повторяем до словаря 4000. Частые слова становятся одним токеном, редкие делятся на части. У нас 3.13 символа на токен.'
+  en: 'Start from characters, find the most frequent pair, make it a token and repeat until the vocabulary has 4000 entries. Frequent words become one token, rare ones are split. We get 3.13 characters per token.'
+related: ['tokenizer', 'loss-per-char']
+stages: ['08-bpe']
