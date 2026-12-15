@@ -82,8 +82,8 @@ export const config = {
     steps: 3000,
     batchSize: 32,
     blockSize: 128,
-    /** Linear warmup to `max`, cosine decay to `min` at the last step. */
-    learningRate: { max: 2e-3, min: 2e-4, warmupSteps: 200 },
+    /** Linear warmup to `max`, cosine decay to `min` at the last step (tuned in step 21). */
+    learningRate: { max: 4e-3, min: 4e-4, warmupSteps: 200 },
     adamW: { beta1: 0.9, beta2: 0.95, epsilon: 1e-8, weightDecay: 0.1 },
     clipNorm: 1,
     /** Step 18: average of the weights saved to `<dir>-ema`; undefined turns it off. */
@@ -104,6 +104,16 @@ export const config = {
     learningRate: 1.0,
     evalInterval: 200,
     evalBatches: 30,
+  },
+  /**
+   * Step 19: npm run finetune continues the best GPT on one source of the corpus with a
+   * small learning rate (`-- steps=N`, `-- lr=X` override).
+   */
+  finetune: {
+    source: 'RusLit',
+    steps: 1500,
+    learningRate: { max: 3e-4, minRatio: 0.1, warmupSteps: 50 },
+    evalInterval: 100,
   },
   /** Steps 18–23: npm run evaluate, val loss per source on fixed batches. */
   evaluation: { batches: 40, batchSize: 16, seed: 7 },

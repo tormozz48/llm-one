@@ -15,15 +15,44 @@ import { TensorBackend } from '../infrastructure/tensor/TensorBackend.js';
 import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokenizerRepository.js';
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 
-// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- kv=N] [-- --resume]
+// Usage: npm run train-gpt [-- bpe|char] [-- rope|learned] [-- gpt2|untied] [-- kv=N] [-- ctx=N batch=N]
+//   [-- steps=N lr=X minlr=X warmup=N] [-- layers=N embed=N heads=N] [-- --resume]
 const args = process.argv.slice(2);
 const resume = args.includes('--resume');
-const { backend: wanted, workers: workersPerBackend, ...settings } = config.gpt;
+const { backend: wanted, workers: workersPerBackend, ...defaults } = config.gpt;
+const numberArg = (name: string) => {
+  const found = args.find((a) => a.startsWith(`${name}=`));
+  return found ? Number(found.slice(name.length + 1)) : undefined;
+};
+// Step 20: ctx=N trains on windows of N tokens with a context of N.
+const context = numberArg('ctx') ?? defaults.contextSize;
+const settings = {
+  ...defaults,
+  contextSize: context,
+  blockSize: context,
+  batchSize: numberArg('batch') ?? defaults.batchSize,
+  // Step 22: the shape of the network.
+  layers: numberArg('layers') ?? defaults.layers,
+  embedSize: numberArg('embed') ?? defaults.embedSize,
+  heads: numberArg('heads') ?? defaults.heads,
+  // Step 21: the schedule for tuning runs.
+  steps: numberArg('steps') ?? defaults.steps,
+  learningRate: {
+    max: numberArg('lr') ?? defaults.learningRate.max,
+    min: numberArg('minlr') ?? defaults.learningRate.min,
+    warmupSteps: numberArg('warmup') ?? defaults.learningRate.warmupSteps,
+  },
+};
 const tokenizerKind = pickArg(args, ['bpe', 'char'], settings.tokenizer);
 const positional = pickArg(args, ['rope', 'learned'], settings.positional);
 const style = pickArg(args, ['gpt2', 'untied', 'llama'], 'llama');
 const kvArg = args.find((a) => a.startsWith('kv='));
-const kvHeads = kvArg ? Number(kvArg.slice(3)) : settings.kvHeads;
+// Ordinary multi-head attention by default, also when heads= changes the number of heads.
+const kvHeads = kvArg
+  ? Number(kvArg.slice(3))
+  : defaults.kvHeads === defaults.heads
+    ? settings.heads
+    : settings.kvHeads;
 const { seed } = config.dataset;
 const { tokenizerFile, checkpointDir } = gptFiles(tokenizerKind);
 

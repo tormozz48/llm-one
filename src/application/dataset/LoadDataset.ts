@@ -4,15 +4,16 @@ import type { TokenizerRepository } from '../../domain/tokenizer/ports.js';
 import type { TokenIds } from '../../domain/tokenizer/Tokenizer.js';
 import type { DatasetSettings, PreparedDataset } from './PrepareDataset.js';
 
-/** The validation tokens of one source of the corpus (e.g. literature or Wikipedia). */
-export interface SourceValidation {
+/** The train and validation tokens of one source of the corpus (e.g. literature or Wikipedia). */
+export interface SourceSplit {
   name: string;
+  train: TokenDataset;
   val: TokenDataset;
   charsPerToken: number;
 }
 
 export type LoadedDataset = Omit<PreparedDataset, 'unknownTokens'> & {
-  sources: SourceValidation[];
+  sources: SourceSplit[];
 };
 
 /** Use case: load the saved tokenizer, encode the corpus and split it into train/val. */
@@ -34,12 +35,12 @@ export class LoadDataset {
     const all = new TokenDataset(concat(parts));
     const { train, val } = all.split(chunkSize, valEvery);
     let offset = 0;
-    const sourceSets = ranges.map((r, i): SourceValidation => {
+    const sourceSets = ranges.map((r, i): SourceSplit => {
       const from = offset;
       offset += parts[i].length;
       return {
         name: r.name,
-        val: all.valPart(chunkSize, valEvery, from, offset),
+        ...all.splitRange(chunkSize, valEvery, from, offset),
         charsPerToken: (r.end - r.start) / parts[i].length,
       };
     });

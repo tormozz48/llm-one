@@ -98,10 +98,10 @@ describe('PrepareDataset and LoadDataset', () => {
     ).execute();
     // Validation chunks are tokens [120, 150) and [270, 300): one in each source.
     assert.deepEqual(
-      result.sources.map((s) => [s.name, s.val.length, s.charsPerToken]),
+      result.sources.map((s) => [s.name, s.train.length, s.val.length, s.charsPerToken]),
       [
-        ['A', 30, 1],
-        ['B', 30, 1],
+        ['A', 170, 30, 1],
+        ['B', 71, 30, 1],
       ],
     );
     assert.deepEqual([...result.sources[1].val.tokens], [...result.val.tokens.subarray(30)]);

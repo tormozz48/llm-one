@@ -27,18 +27,24 @@ export class TokenDataset {
   }
 
   /**
-   * The validation tokens of [from, to): the part of the chunks that split() sends to
-   * validation which lies in that range. Used to evaluate one source of the corpus.
+   * split() restricted to tokens [from, to): the train and validation parts of the same
+   * chunks that lie in that range. Used to train on or evaluate one source of the corpus.
    */
-  valPart(chunkSize: number, valEvery: number, from: number, to: number): TokenDataset {
-    const parts: TokenIds[] = [];
+  splitRange(
+    chunkSize: number,
+    valEvery: number,
+    from: number,
+    to: number,
+  ): { train: TokenDataset; val: TokenDataset } {
+    const train: TokenIds[] = [];
+    const val: TokenIds[] = [];
     for (let start = 0, i = 0; start < to; start += chunkSize, i++) {
-      if (i % valEvery !== valEvery - 1) continue;
       const begin = Math.max(start, from);
       const end = Math.min(start + chunkSize, to);
-      if (begin < end) parts.push(this.tokens.subarray(begin, end));
+      if (begin >= end) continue;
+      (i % valEvery === valEvery - 1 ? val : train).push(this.tokens.subarray(begin, end));
     }
-    return TokenDataset.concat(parts);
+    return { train: TokenDataset.concat(train), val: TokenDataset.concat(val) };
   }
 
   /** Random windows of `blockSize + 1` tokens: inputs are the first T, targets the last T. */

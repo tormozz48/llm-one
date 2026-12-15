@@ -9,12 +9,13 @@ import { FileTokenizerRepository } from '../infrastructure/tokenizer/FileTokeniz
 import { FileCheckpointRepository } from '../infrastructure/training/FileCheckpointRepository.js';
 import { gptFiles } from './gptFiles.js';
 
-// Usage: npm run evaluate [-- checkpoint-dir ...]   (default: the best and the EMA checkpoint)
+// Usage: npm run evaluate [-- checkpoint-dir ...] [-- ctx=N]   (default: the best and the EMA checkpoint)
 // Val loss per character of each source of the corpus, on the same fixed batches for
 // every checkpoint, so that runs of steps 18–23 can be compared.
 const kind = config.gpt.tokenizer;
 const { checkpointDir, tokenizerFile } = gptFiles(kind);
-const args = process.argv.slice(2);
+const args = process.argv.slice(2).filter((a) => !a.startsWith('ctx='));
+const ctxArg = process.argv.slice(2).find((a) => a.startsWith('ctx='));
 const dirs = args.length > 0 ? args : [`${checkpointDir}-best`, `${checkpointDir}-ema`];
 const { batches, batchSize, seed } = config.evaluation;
 
@@ -39,8 +40,10 @@ for (const dir of dirs) {
   const model = createModel(checkpoint.model as ModelSpec);
   model.setWeights(checkpoint.weights);
   // Windows as long as the model's context: a longer context (step 20) is part of its gain.
+  // ctx=N evaluates on shorter windows, to compare models at the same context.
   const { contextSize } = (checkpoint.model as { settings: { contextSize: number } }).settings;
-  const estimator = new LossEstimator(batches, batchSize, contextSize);
+  const window = Math.min(contextSize, ctxArg ? Number(ctxArg.slice(4)) : contextSize);
+  const estimator = new LossEstimator(batches, batchSize, window);
   const perChar = sources.map(
     (s) => estimator.estimate(model, s.val, new Random(seed)) / s.charsPerToken,
   );
