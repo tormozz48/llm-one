@@ -2,16 +2,30 @@ step: '23'
 order: 23
 docs: docs/23-long-run.md
 metrics:
-  - label: { ru: Loss на литературе (на символ), en: Loss on literature (per character) }
-    baseline: '1.4478'
-    value: '1.2369'
-  - label:
-      { ru: Loss на всём корпусе до дообучения, en: Loss on the whole corpus before fine-tuning }
-    baseline: '1.3184'
-    value: '1.1260'
-  - label: { ru: Доля настоящих слов в генерации, en: Share of real words in generated text }
-    baseline: '84.6%'
-    value: '96.7%'
+  - {
+      label: { ru: 'Loss на литературе (на символ)', en: 'Loss on literature (per character)' },
+      baseline: '1.4478',
+      value: '1.2369',
+    }
+  - {
+      label:
+        {
+          ru: 'Loss на всём корпусе до дообучения',
+          en: 'Loss on the whole corpus before fine-tuning',
+        },
+      baseline: '1.3184',
+      value: '1.1260',
+    }
+  - {
+      label: { ru: 'Доля настоящих слов в генерации', en: 'Share of real words in generated text' },
+      baseline: '84.6%',
+      value: '96.7%',
+    }
+  - {
+      label:
+        { ru: 'Время главного прогона (20 000 шагов)', en: 'Time of the main run (20,000 steps)' },
+      value: '~85 min',
+    }
 samples:
   - prompt: 'Князь Андрей'
     seed: 1

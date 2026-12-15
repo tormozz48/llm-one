@@ -1,0 +1,9 @@
+term: { ru: 'Катастрофическое забывание', en: 'Catastrophic forgetting' }
+short:
+  ru: 'Модель быстро забывает то, на чём её больше не учат.'
+  en: 'The model quickly forgets what it is no longer trained on.'
+long:
+  ru: 'После дообучения на литературе loss на Википедии вырос с 1.29 до 1.48. Чем больше LR, тем сильнее забывание. Лекарство: малый LR или примесь общего корпуса. У большой модели забывание слабее.'
+  en: 'After fine-tuning on literature the loss on Wikipedia rose from 1.29 to 1.48. The larger the LR, the stronger the forgetting. Remedies: a small LR or a mix of the general corpus. A larger model forgets less.'
+related: ['fine-tuning']
+stages: ['19-finetune', '15-bigger']

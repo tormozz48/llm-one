@@ -1,0 +1,28 @@
+step: '18'
+order: 18
+docs: docs/18-eval-ema.md
+metrics:
+  - {
+      label:
+        {
+          ru: 'Шум прежней оценки val (5 случайных батчей)',
+          en: 'Noise of the old val estimate (5 random batches)',
+        },
+      value: '±0.01–0.02',
+    }
+  - {
+      label:
+        { ru: 'Loss общий: веса → EMA, шаг 3000', en: 'Overall loss: weights → EMA, step 3000' },
+      baseline: '1.3184',
+      value: '1.3168',
+    }
+  - {
+      label:
+        {
+          ru: 'Выигрыш EMA пока LR велик (шаг 1000)',
+          en: 'EMA gain while the LR is large (step 1000)',
+        },
+      baseline: '1.490',
+      value: '1.459',
+    }
+samples: []

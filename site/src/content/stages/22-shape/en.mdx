@@ -1,0 +1,27 @@
+---
+lang: en
+title: 'Network shape at the same parameter count'
+summary: 'Many thin layers or few wide ones: the current 4 × 192 shape turned out the best.'
+status: needs-review
+---
+
+## Why
+
+The same ~2.5M parameters can be arranged in different ways. A block costs ~12·C² parameters and the embedding table V·C: with a vocabulary of 4000 and C = 192 that is 768 thousand, almost a third of the model. Scaling laws (Kaplan et al., 2020) say shape matters little, but more for very small models.
+
+## The idea
+
+We vary the number of layers and the width while keeping parameters almost equal and the head size around 32. The rest is as in stage 21: 3000 steps, LR 4e-3.
+
+## How it is built
+
+`train-gpt -- layers= embed= heads=`. Result (overall loss per character):
+
+| shape              | parameters | ms/step | overall    |
+| ------------------ | ---------- | ------- | ---------- |
+| 3 layers × 208     | 2.43M      | 239     | 1.3153     |
+| **4 layers × 192** | 2.54M      | 240     | **1.3104** |
+| 6 layers × 160     | 2.55M      | 278     | 1.3166     |
+| 8 layers × 144     | 2.57M      | 383     | 1.3225     |
+
+Deeper and narrower is worse and slower: layers run sequentially, small matrices load the GPU badly, and a deep network needs more steps. Wider and shallower (3 layers) is 0.005 worse: three processing steps are too few. A smaller vocabulary was not tested since it needs a new tokenizer. We keep 4 × 192 and look for gains in training length.
