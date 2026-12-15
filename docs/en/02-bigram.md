@@ -85,12 +85,12 @@ a feature vector that the following layers process.
 
 ### Training loop (`TrainModel` + `TfjsTrainer`)
 
-```
-repeat:
-  1. take a random batch (x, y)                  32 windows × 64 characters
-  2. forward:  logits = model(x), loss = CE(logits, y)
-  3. backward: ∂loss/∂W for each parameter       tfjs autograd
-  4. update:   W ← W − lr · (optimizer step)
+```mermaid
+flowchart TD
+    A["1. Take a random batch (x, y)<br/>32 windows × 64 characters"] --> B["2. forward: logits = model(x)<br/>loss = CE(logits, y)"]
+    B --> C["3. backward: ∂loss/∂W for each parameter<br/>(tfjs autograd)"]
+    C --> D["4. update: W ← W − lr · optimizer step"]
+    D -->|repeat| A
 ```
 
 Step 3 is done by autograd: tfjs records all the forward operations and walks through them in
@@ -126,8 +126,9 @@ Train and val loss are almost equal: the model is too small to memorize the text
 Generation is **autoregressive**: the model outputs a distribution over the next token, we
 pick a token, append it to the context, and repeat.
 
-```
-"Князь " → logits → softmax → picked "н" → "Князь н" → ...
+```mermaid
+flowchart LR
+    P["“Князь ”"] --> L[logits] --> S[softmax] --> C["picked “н”"] --> N["“Князь н”"] -->|next| L
 ```
 
 How to pick a token:

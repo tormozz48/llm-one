@@ -36,15 +36,17 @@ per step. Autograd computes all the derivatives in **one** backward pass.
 Each operation creates a new `Value` node and remembers what it was computed from. For a neuron
 `o = tanh(x1·w1 + x2·w2 + b)`:
 
-```
-x1 ─┐
-    (*)─┐
-w1 ─┘   │
-       (+)─┐
-x2 ─┐   │  │
-    (*)─┘  (+)── n ──(tanh)── o
-w2 ─┘      │
-b  ────────┘
+```mermaid
+flowchart LR
+    x1((x1)) --> m1["(*)"]
+    w1((w1)) --> m1
+    x2((x2)) --> m2["(*)"]
+    w2((w2)) --> m2
+    m1 --> a1["(+)"]
+    m2 --> a1
+    a1 --> a2["(+)"]
+    b((b)) --> a2
+    a2 -->|n| t["tanh"] --> o((o))
 ```
 
 **The chain rule**: if `o` depends on `n`, and `n` on `w`, then

@@ -22,5 +22,8 @@ npm run build    # validates all content against the schemas in src/content.conf
   `related` (term ids) and `stages` (stage slugs, kept in sync by `npm run sync:terms`).
 - `src/i18n.ts`: UI strings. `src/components/`: shared components.
 
+Diagrams in docs are ` ```mermaid ` blocks (GitHub renders them natively; the site renders them lazily in the
+browser, see `MermaidRenderer.astro`). Do not draw diagrams as ASCII art.
+
 To add a stage: write `docs/ru/NN-name.md` and `docs/en/NN-name.md`, then copy `stage-data/23-long-run.yaml`
 and point `docs` at the new file. A missing field or doc file fails the build.

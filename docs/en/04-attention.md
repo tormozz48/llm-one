@@ -87,13 +87,13 @@ as in Llama.
 
 ## The whole model
 
-```
-ids [B, T]
- → x = embed(ids) + pos               [B, T, C]   C = 64
- → q, k, v = x·Wq, x·Wk, x·Wv         [B, T, H]   H = 64
- → weights = softmax(q·kᵀ/√H + mask)  [B, T, T]
- → out = weights · v                  [B, T, H]
- → logits = out · Wout                [B, T, V]
+```mermaid
+flowchart TD
+    ids["ids [B, T]"] --> E["x = embed(ids) + pos<br/>[B, T, C], C = 64"]
+    E --> QKV["q, k, v = x·Wq, x·Wk, x·Wv<br/>[B, T, H], H = 64"]
+    QKV --> W["weights = softmax(q·kᵀ/√H + mask)<br/>[B, T, T]"]
+    W --> O["out = weights · v<br/>[B, T, H]"]
+    O --> LG["logits = out · Wout<br/>[B, T, V]"]
 ```
 
 36,992 parameters, context of 64 characters. The loss, training, and generation are taken entirely from

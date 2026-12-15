@@ -85,12 +85,12 @@ loss   = crossEntropy(softmax(logits), y)
 
 ### Цикл обучения (`TrainModel` + `TfjsTrainer`)
 
-```
-повторять:
-  1. взять случайный батч (x, y)                 32 окна × 64 символа
-  2. forward:  logits = model(x), loss = CE(logits, y)
-  3. backward: ∂loss/∂W для каждого параметра    autograd tfjs
-  4. update:   W ← W − lr · (шаг оптимизатора)
+```mermaid
+flowchart TD
+    A["1. Взять случайный батч (x, y)<br/>32 окна × 64 символа"] --> B["2. forward: logits = model(x)<br/>loss = CE(logits, y)"]
+    B --> C["3. backward: ∂loss/∂W для каждого параметра<br/>(autograd tfjs)"]
+    C --> D["4. update: W ← W − lr · шаг оптимизатора"]
+    D -->|повторять| A
 ```
 
 Шаг 3 делает autograd: tfjs записывает все операции forward и проходит по ним в
@@ -126,8 +126,9 @@ Train и val loss почти равны: модель слишком мала, �
 Генерация **авторегрессионная**: модель выдаёт распределение следующего токена, мы
 выбираем токен, дописываем его в контекст и повторяем.
 
-```
-"Князь " → logits → softmax → выбрали "н" → "Князь н" → ...
+```mermaid
+flowchart LR
+    P["«Князь »"] --> L[logits] --> S[softmax] --> C["выбрали «н»"] --> N["«Князь н»"] -->|дальше| L
 ```
 
 Как выбирать токен:

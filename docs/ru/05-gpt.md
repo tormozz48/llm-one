@@ -88,10 +88,11 @@ LayerNorm стоит после последнего блока, перед вы
 
 ## Модель целиком
 
-```
-ids → tokenEmbedding + positionEmbedding           [B, T, C]
-    → Block × N                                     [B, T, C]
-    → LayerNorm → Linear(C → V)                     [B, T, V]
+```mermaid
+flowchart TD
+    ids[ids] --> E["tokenEmbedding + positionEmbedding<br/>[B, T, C]"]
+    E --> B["Block × N<br/>[B, T, C]"]
+    B --> L["LayerNorm → Linear(C → V)<br/>[B, T, V]"]
 ```
 
 Код разложен по слоям, каждый класс отвечает за одно:

@@ -1,0 +1,63 @@
+---
+// Renders ```mermaid blocks from docs/ lazily: the library is only downloaded when a diagram scrolls into view.
+---
+<script>
+  const blocks = [...document.querySelectorAll<HTMLElement>('pre > code.language-mermaid')].map((c) => c.parentElement as HTMLPreElement);
+  if (blocks.length > 0) {
+    let lib: Promise<typeof import('mermaid').default> | undefined;
+    const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const load = () =>
+      (lib ??= import('mermaid').then((m) => {
+        m.default.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'strict',
+          fontFamily: 'system-ui, sans-serif',
+          flowchart: { wrappingWidth: 420, nodeSpacing: 30, rankSpacing: 36, padding: 10 },
+          themeVariables: {
+            background: 'transparent',
+            primaryColor: css('--card'),
+            primaryTextColor: css('--fg'),
+            primaryBorderColor: css('--accent'),
+            lineColor: css('--muted'),
+            secondaryColor: css('--code'),
+            tertiaryColor: css('--card'),
+            noteBkgColor: css('--code'),
+            actorBkg: css('--card'),
+            actorBorder: css('--accent'),
+            actorTextColor: css('--fg'),
+            signalColor: css('--fg'),
+            signalTextColor: css('--fg'),
+            xyChart: { plotColorPalette: css('--accent') },
+          },
+        });
+        return m.default;
+      }));
+    let n = 0;
+    const io = new IntersectionObserver(
+      async (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          const pre = e.target as HTMLPreElement;
+          try {
+            const mermaid = await load();
+            const { svg } = await mermaid.render(`mmd-${n++}`, pre.textContent ?? '');
+            const box = document.createElement('figure');
+            box.className = 'mermaid-box';
+            box.innerHTML = svg;
+            pre.replaceWith(box);
+          } catch (err) {
+            console.warn('mermaid render failed, showing source', err);
+          }
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    for (const b of blocks) io.observe(b);
+  }
+</script>
+<style is:global>
+  .mermaid-box { margin: 1.2rem 0; padding: 1rem; overflow-x: auto; text-align: center; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .mermaid-box svg { max-width: 100%; height: auto; }
+</style>

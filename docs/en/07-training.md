@@ -40,15 +40,12 @@ faster, more stable at large LR), `λ = 0.1`.
 
 ## 2. Warmup + cosine decay
 
-```
-lr
- max ┤    ╭──╮
-     │   ╱    ╲╮
-     │  ╱       ╲
-     │ ╱          ╲
- min ┤╱             ╲─────
-     └─────────────────── step
-      warmup   cosine
+```mermaid
+xychart-beta
+    title "Learning rate: warmup and cosine"
+    x-axis "step (% of training)" ["0", "5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80", "85", "90", "95", "100"]
+    y-axis "lr / lr max" 0 --> 1
+    line [0.0, 0.5, 1.0, 0.99, 0.97, 0.94, 0.89, 0.84, 0.78, 0.7, 0.63, 0.55, 0.47, 0.4, 0.33, 0.26, 0.21, 0.16, 0.13, 0.11, 0.1]
 ```
 
 - **Warmup** (200 steps): LR grows linearly from 0. At the start the weights are random
