@@ -17,7 +17,7 @@ const mentioned = new Map(); // term id -> Set(stage)
 for (const stage of stageIds) {
   for (const lang of ['ru', 'en']) {
     const doc = parse(readFileSync(join(root, 'stage-data', `${stage}.yaml`), 'utf8')).docs;
-    const file = join(root, '../../..', lang === 'ru' ? doc : doc.replace('docs/', 'docs/en/'));
+    const file = join(root, '../../..', lang === 'ru' ? doc : doc.replace('docs/ru/', 'docs/en/'));
     let text;
     try {
       text = readFileSync(file, 'utf8');

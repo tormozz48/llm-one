@@ -54,7 +54,7 @@ for (const id of stages) {
     )
   )
     errors.push(`stage-data/${id}: unknown icon "${icon}"`);
-  for (const file of [docs, docs?.replace('docs/', 'docs/en/')])
+  for (const file of [docs, docs?.replace('docs/ru/', 'docs/en/')])
     if (!file || !existsSync(join(root, '../../..', file)))
       errors.push(`stage-data/${id}: docs file "${file}" not found`);
   for (const c of text

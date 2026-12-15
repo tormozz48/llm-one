@@ -12,7 +12,7 @@ const stageData = defineCollection({
     order: z.number(),
     icon: z.string(), // key from components/StageIcon.astro
     phase: z.enum(['foundations', 'architecture', 'data', 'training', 'inference']),
-    docs: z.string(), // docs/NN-*.md in the repo: Russian text; English is docs/en/NN-*.md
+    docs: z.string(), // docs/ru/NN-*.md in the repo: Russian text; English is docs/en/NN-*.md
     note: localized.optional(), // shown next to the stage when its order differs from its number
     title: localized,
     summary: localized,
@@ -42,10 +42,10 @@ const stageData = defineCollection({
   }),
 });
 
-// Stage descriptions live in the repository docs/ folder (Russian) and docs/en/ (English): the single source of truth.
+// Stage descriptions live in the repository: docs/ru/ (Russian) and docs/en/ (English): the single source of truth.
 const docs = defineCollection({
   loader: glob({
-    pattern: ['[0-9]*.md', 'en/[0-9]*.md'],
+    pattern: ['ru/[0-9]*.md', 'en/[0-9]*.md'],
     base: '../docs',
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),

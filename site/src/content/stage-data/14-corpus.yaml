@@ -3,7 +3,7 @@ order: 10.2 # chronological position (see the note)
 note: { ru: 'Сделан раньше этапов 11 и 12', en: 'Done before stages 11 and 12' }
 icon: book
 phase: data
-docs: docs/14-corpus.md
+docs: docs/ru/14-corpus.md
 title: { ru: 'Больше данных: литература и Википедия', en: 'More data: literature and Wikipedia' }
 summary:
   {

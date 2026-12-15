@@ -2,7 +2,7 @@ step: '21'
 order: 21
 icon: dial
 phase: training
-docs: docs/21-tuning.md
+docs: docs/ru/21-tuning.md
 title: { ru: 'Подбор LR и размера батча', en: 'Tuning the LR and batch size' }
 summary:
   {

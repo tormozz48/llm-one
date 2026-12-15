@@ -2,7 +2,7 @@ step: '10'
 order: 10
 icon: building
 phase: architecture
-docs: docs/10-llama.md
+docs: docs/ru/10-llama.md
 title: { ru: 'Детали как в Llama', en: 'Llama-style details' }
 summary:
   {

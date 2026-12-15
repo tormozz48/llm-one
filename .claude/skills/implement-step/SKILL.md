@@ -20,7 +20,7 @@ description: Workflow for implementing the next step of the llm-one plan (branch
    Add tests (`node:test` + `node:assert/strict`) for every new domain class, use case
    (with fakes from `src/testing/fakes.ts`) and tfjs model (shapes, initial loss ln V,
    loss decreases on a learnable pattern, no tensor leaks).
-5. Write `docs/NN-<name>.md` in Russian: what was built, the concept explained from first
+5. Write `docs/ru/NN-<name>.md` in Russian (and the English `docs/en/NN-<name>.md`): what was built, the concept explained from first
    principles (formulas where useful), how to run it, what output to expect. Link it from
    `README.md`.
 6. Mark the step done in `docs/PLAN.md` (oxfmt pads the table columns, so edit the row

@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const docs = await getCollection('docs');
   return LANGS.flatMap((lang) =>
     data.flatMap((d) => {
-      const want = lang === 'ru' ? d.data.docs : d.data.docs.replace('docs/', 'docs/en/');
+      const want = lang === 'ru' ? d.data.docs : d.data.docs.replace('docs/ru/', 'docs/en/');
       const entry = docs.find((x) => `docs/${x.id}.md` === want);
       return entry ? [{ params: { lang, slug: d.id }, props: { d, p: entry } }] : [];
     }),
