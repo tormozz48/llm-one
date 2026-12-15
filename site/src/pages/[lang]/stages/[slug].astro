@@ -8,14 +8,11 @@ import Samples from '../../../components/Samples.astro';
 import StageExtras from '../../../components/StageExtras.astro';
 export async function getStaticPaths() {
   const data = await getCollection('stageData');
-  const prose = await getCollection('stages');
   const docs = await getCollection('docs');
   return LANGS.flatMap((lang) =>
     data.flatMap((d) => {
-      const entry =
-        lang === 'ru'
-          ? docs.find((x) => `docs/${x.id}.md` === d.data.docs)
-          : prose.find((s) => s.id === `${d.id}/${lang}`);
+      const want = lang === 'ru' ? d.data.docs : d.data.docs.replace('docs/', 'docs/en/');
+      const entry = docs.find((x) => `docs/${x.id}.md` === want);
       return entry ? [{ params: { lang, slug: d.id }, props: { d, p: entry } }] : [];
     }),
   );
