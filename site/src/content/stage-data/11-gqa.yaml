@@ -1,5 +1,6 @@
 step: '11'
-order: 11
+order: 10.3 # chronological position (see the note)
+note: { ru: 'Сделан после этапов 13 и 14', en: 'Done after stages 13 and 14' }
 icon: group
 phase: architecture
 docs: docs/11-gqa.md

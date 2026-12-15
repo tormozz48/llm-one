@@ -1,5 +1,7 @@
 # Step 15. A bigger model
 
+> **Chronology.** By number this step sits in the middle of the plan, but it was done last, after steps 18–23 (it was postponed until everything had been squeezed out of the small model). That is why the site shows stage 15 after 23, and why it is the newest entry in the changelog.
+
 ## How it went
 
 By this point I had squeezed almost everything out of the small model. Its words were real, but there was no meaning between sentences, and I suspected the problem was no longer training but cramped space: the model simply had too few "neurons" (parameters) to hold more. Testing that was easy: take a model five times larger and train it the same way on the same data.

@@ -1,5 +1,7 @@
 # Step 14. More data: literature and Wikipedia
 
+> **Chronology.** This step was done before steps 11 and 12 (the site shows it before them).
+
 ## How it went
 
 My model had been learning from the prose of six classic authors, and the numbers showed it had started simply memorizing the texts: it did visibly better on the training part than on the held-out part. I decided to give it a lot more to read and added a piece of the Russian Wikipedia. The corpus grew from 17 to 249 million characters, about 15 times.

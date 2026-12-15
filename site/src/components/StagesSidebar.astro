@@ -5,13 +5,13 @@ interface Props { lang: Lang; current?: string }
 const { lang, current } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const data = (await getCollection('stageData')).toSorted((a, b) => a.data.order - b.data.order);
-const items = data.map((d) => ({ id: d.id, step: d.data.step, title: d.data.title[lang] }));
+const items = data.map((d) => ({ id: d.id, step: d.data.step, title: d.data.title[lang], note: d.data.note?.[lang] }));
 ---
 <nav class="st-nav" aria-label={t(lang, 'stages')}>
   <a class="all" href={`${base}/${lang}/stages/`}>{t(lang, 'stages')}</a>
   <ol>
     {items.map((x) => (
-      <li><a href={`${base}/${lang}/stages/${x.id}/`} aria-current={x.id === current ? 'page' : undefined}><span class="n">{x.step}</span> {x.title}</a></li>
+      <li><a href={`${base}/${lang}/stages/${x.id}/`} aria-current={x.id === current ? 'page' : undefined}><span class="n">{x.step}</span> {x.title}{x.note && <span class="ord" title={x.note}> ⏱</span>}</a></li>
     ))}
   </ol>
 </nav>

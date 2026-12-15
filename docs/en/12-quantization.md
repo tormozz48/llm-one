@@ -1,5 +1,7 @@
 # Step 12. int8 and int4 quantization
 
+> **Chronology.** This step was done after steps 13 and 14 (the site shows it after them).
+
 ## How it went
 
 At some point I caught myself wondering: Llama 3 8B weighs 32 GB in its usual form, yet people run it on laptops in about five. How? The answer is quantization: instead of exact decimal numbers, store small whole numbers plus one shared multiplier per group. It is like swapping a precise ruler for a coarser one with a clearly labelled scale.
