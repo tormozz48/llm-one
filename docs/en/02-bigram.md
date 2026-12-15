@@ -70,18 +70,63 @@ our text: **val loss 2.602**. There is no tfjs here, it is pure domain code.
 
 ## Model 2: the same bigram via gradient descent (`BigramModel`)
 
-Now we do not count the parameters, we **learn** them. The model is a table of logits `W` of size
-`V × V` (25,921 numbers). Row `a` contains the logits of all tokens that can come
-after `a`:
+This is the same "what comes after what" table as in model 1, except that the numbers
+are no longer taken from counting, they are **fitted**. We create a matrix `W` of size
+`V × V` (25,921 numbers) and fill it with small random numbers at the start. Row `a`
+holds the scores (logits) for all tokens that can come after `a`. These numbers
+are the model's parameters: training will change them.
 
 ```
 logits = oneHot(x) · W      // [B·T, V] · [V, V] = [B·T, V]
 loss   = crossEntropy(softmax(logits), y)
 ```
 
-Multiplying a one-hot vector by a matrix simply selects a row. This is an **embedding**
-lookup, except that here the row serves directly as the logits. In GPT the row will be
-a feature vector that the following layers process.
+### Why multiply by a one-hot vector
+
+The token `x` is a number (an index), and we need its row in `W`. A **one-hot vector**
+is a row of zeros with a single one at the token's index. Multiplying such a vector by a
+matrix simply selects one row:
+
+```
+oneHot(b) = [0, 1, 0]
+
+            ⎡ 0.2  1.0 -0.5 ⎤   ← row a
+[0, 1, 0] · ⎢ 1.5  0.1  0.3 ⎥ = [1.5, 0.1, 0.3]   ← row b
+            ⎣-0.4  0.8  0.0 ⎦   ← row c
+```
+
+So this is an ordinary table lookup written as a multiplication. Why write it that way?
+Because matrix multiplication is differentiable: a gradient can flow through it and tell
+us how to change `W`. In practice frameworks do a fast lookup by index and compute its
+gradient themselves, with the same result. This is an **embedding** lookup, except that
+here the row serves directly as the logits. In GPT the row will become a feature vector
+that the following layers process.
+
+### A tiny example: a vocabulary of 3 tokens
+
+Say the tokens are `a`, `b`, `c`, and in the text `a` is followed by `b`. At the start,
+row `a` of `W` is `[0, 0, 0]`:
+
+| step                                     | what we get                            |
+| ---------------------------------------- | -------------------------------------- |
+| logits of row `a`                        | `[0, 0, 0]`                            |
+| softmax                                  | `[1/3, 1/3, 1/3]`                      |
+| loss for the correct `b`                 | −ln(1/3) = 1.10                        |
+| gradient w.r.t. logits (`p − oneHot(y)`) | `[0.33, −0.67, 0.33]`                  |
+| step `W ← W − lr·grad` (lr = 1)          | row `a` becomes `[−0.33, 0.67, −0.33]` |
+
+The logit of the correct `b` went up, the others went down. Recomputing softmax, `b`
+now has probability 0.58 and the loss is 0.54. Over many steps across the whole text,
+each row adapts to what actually follows its token.
+
+### Where training ends up
+
+If in the text `a` is followed by `a`, `b`, `c` in the proportion 1 : 6 : 3, row `a`
+converges to roughly `[0, 1.79, 1.10]`, the logarithms of the counts (ln 1, ln 6, ln 3)
+up to a common constant. Softmax turns them back into probabilities 0.1, 0.6, 0.3,
+exactly what model 1 would give. That is why gradient descent reaches the same ceiling
+of 2.60: **model 2 is model 1 found by training instead of counting**. The payoff comes
+later: the same method keeps working when a table can no longer be counted.
 
 ### Training loop (`TrainModel` + `TfjsTrainer`)
 
