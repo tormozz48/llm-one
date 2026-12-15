@@ -1,0 +1,9 @@
+term: { ru: 'Корпус', en: 'Corpus' }
+short:
+  ru: 'Весь текст, на котором учится модель.'
+  en: 'All the text the model is trained on.'
+long:
+  ru: 'Сначала проза шести классиков (17 млн символов), затем RusLit целиком плюс шард русской Википедии: 249 млн символов, 76.3 млн BPE-токенов. Состав корпуса меняет loss сильнее, чем кажется.'
+  en: 'First the prose of six classics (17M characters), then all of RusLit plus a shard of Russian Wikipedia: 249M characters, 76.3M BPE tokens. The make-up of the corpus changes the loss more than it seems.'
+related: ['train-val-split', 'chinchilla']
+stages: ['01-tokenizer', '14-corpus']

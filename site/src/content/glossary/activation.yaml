@@ -1,0 +1,9 @@
+term: { ru: 'Функция активации', en: 'Activation function' }
+short:
+  ru: 'Нелинейность после линейного слоя: tanh, ReLU, GELU, SiLU.'
+  en: 'The nonlinearity after a linear layer: tanh, ReLU, GELU, SiLU.'
+long:
+  ru: 'Композиция линейных слоёв снова линейна, поэтому без нелинейности два слоя были бы не сильнее одного. В мини-MLP из шага 3 это tanh, в GPT — GELU, затем SiLU внутри SwiGLU.'
+  en: 'A composition of linear layers is linear again, so without a nonlinearity two layers would be no stronger than one. In the mini MLP of stage 3 it is tanh, in GPT GELU, later SiLU inside SwiGLU.'
+related: ['gelu', 'swiglu', 'mlp']
+stages: ['03-autograd', '05-gpt', '10-llama']

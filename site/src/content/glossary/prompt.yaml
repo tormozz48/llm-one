@@ -1,0 +1,9 @@
+term: { ru: 'Затравка (prompt)', en: 'Prompt' }
+short:
+  ru: 'Начало текста, которое модель продолжает.'
+  en: 'The beginning of a text that the model continues.'
+long:
+  ru: 'Затравка задаёт стиль: «Князь Андрей» уводит в прозу, «Москва — столица» в энциклопедию. Пробел в конце затравки — известная ловушка BPE.'
+  en: 'The prompt sets the style: "Князь Андрей" leads to prose, "Москва — столица" to an encyclopedia. A trailing space in a prompt is a well-known BPE trap.'
+related: ['autoregressive', 'pretokenization']
+stages: ['08-bpe', '23-long-run']

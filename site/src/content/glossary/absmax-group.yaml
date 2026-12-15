@@ -1,0 +1,9 @@
+term: { ru: 'Группы и absmax-масштаб', en: 'Groups and the absmax scale' }
+short:
+  ru: 'Один множитель scale на группу из 32 весов.'
+  en: 'One scale multiplier per group of 32 weights.'
+long:
+  ru: 'scale = max|w| / 127 (или / 7 для int4). Один scale на всю матрицу подбирается под самый большой вес и ломает маленькие; группы по 32 стоят +1 бит на вес.'
+  en: 'scale = max|w| / 127 (or / 7 for int4). One scale per matrix is tuned to the largest weight and crushes the small ones; groups of 32 cost +1 bit per weight.'
+related: ['quantization']
+stages: ['12-quantization']

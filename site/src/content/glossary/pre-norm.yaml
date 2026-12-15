@@ -1,0 +1,9 @@
+term: { ru: 'Pre-norm', en: 'Pre-norm' }
+short:
+  ru: 'Нормировка перед вниманием и MLP, внутри residual-ветки.'
+  en: 'Normalisation before attention and the MLP, inside the residual branch.'
+long:
+  ru: 'GPT-2 и все современные модели так делают; post-norm из оригинального трансформера 2017 года хуже обучается при большой глубине. Ещё одна норма стоит после последнего блока.'
+  en: 'GPT-2 and every modern model do this; the post-norm of the original 2017 transformer trains worse at large depth. One more norm sits after the last block.'
+related: ['layernorm', 'residual']
+stages: ['05-gpt']

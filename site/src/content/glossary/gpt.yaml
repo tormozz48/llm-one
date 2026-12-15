@@ -1,0 +1,9 @@
+term: { ru: 'GPT (decoder-only)', en: 'GPT (decoder-only)' }
+short:
+  ru: 'Трансформер, который предсказывает следующий токен по предыдущим.'
+  en: 'A transformer that predicts the next token from the previous ones.'
+long:
+  ru: 'Только self-attention с каузальной маской, без отдельного кодировщика. Наша модель устроена как GPT-2 (2019), затем модернизирована до Llama-стиля.'
+  en: 'Only self-attention with a causal mask, with no separate encoder. Our model is built like GPT-2 (2019) and then modernised to the Llama style.'
+related: ['transformer-block', 'causal-mask', 'autoregressive']
+stages: ['05-gpt', '10-llama']

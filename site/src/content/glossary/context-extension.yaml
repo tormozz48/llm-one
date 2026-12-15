@@ -1,0 +1,9 @@
+term: { ru: 'Расширение контекста', en: 'Context extension' }
+short:
+  ru: 'Короткое дообучение на более длинных окнах в конце обучения.'
+  en: 'A short fine-tuning on longer windows at the end of training.'
+long:
+  ru: 'Основное обучение идёт на коротком контексте (дёшево), затем несколько сотен шагов на длинном. RoPE позволяет подать те же веса с окнами длиннее. Так сделаны LLaMA 2 и Code Llama.'
+  en: 'The main training runs on a short context (cheap), then a few hundred steps on a long one. RoPE lets the same weights take longer windows. This is how LLaMA 2 and Code Llama were made.'
+related: ['context-length', 'rope', 'fine-tuning']
+stages: ['20-context', '23-long-run']

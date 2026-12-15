@@ -1,0 +1,9 @@
+term: { ru: 'Карта внимания', en: 'Attention map' }
+short:
+  ru: 'Матрица T×T весов: кто на кого смотрит.'
+  en: 'A T×T matrix of weights: who looks at whom.'
+long:
+  ru: 'Строка — позиция, которая смотрит, клетка — вес. В шаге 4 карта показала, что единственная голова смотрит в основном на саму себя; в шаге 5 головы разошлись на ближние и дальние.'
+  en: 'A row is the looking position, a cell is the weight. In stage 4 the map showed that the single head mostly looks at itself; in stage 5 the heads split into near and far.'
+related: ['self-attention', 'causal-mask']
+stages: ['04-attention', '05-gpt']

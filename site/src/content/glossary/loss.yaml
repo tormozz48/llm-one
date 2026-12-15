@@ -1,0 +1,9 @@
+term: { ru: 'Loss (функция потерь)', en: 'Loss' }
+short:
+  ru: 'Одно число, показывающее, насколько модель ошибается; обучение его уменьшает.'
+  en: 'A single number showing how wrong the model is; training minimises it.'
+long:
+  ru: 'Мы используем cross-entropy, усреднённую по всем позициям батча. Всё, что мы улучшаем на протяжении проекта (размер модели, данные, настройки), измеряется падением этой величины на val-части корпуса.'
+  en: 'We use cross-entropy averaged over all batch positions. Everything we improve throughout the project (model size, data, settings) is measured as a drop of this value on the val part of the corpus.'
+related: ['cross-entropy', 'loss-per-char', 'train-val-split']
+stages: ['02-bigram', '23-long-run']

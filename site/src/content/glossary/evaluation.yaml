@@ -1,0 +1,9 @@
+term: { ru: 'Оценка на фиксированных батчах', en: 'Evaluation on fixed batches' }
+short:
+  ru: 'Один и тот же набор батчей для каждого сравнения.'
+  en: 'The same set of batches for every comparison.'
+long:
+  ru: 'Случайные 5 батчей давали шум ±0.01–0.02, как раз размер искомых эффектов. Фиксированные 40 батчей × 16 (seed 7) дают одинаковые числа при повторе, и loss считается отдельно по литературе и Википедии.'
+  en: 'Random 5 batches gave noise of ±0.01–0.02, exactly the size of the effects we look for. Fixed 40 batches × 16 (seed 7) give identical numbers on repetition, and loss is computed separately for literature and Wikipedia.'
+related: ['loss', 'ema', 'train-val-split']
+stages: ['18-eval-ema']

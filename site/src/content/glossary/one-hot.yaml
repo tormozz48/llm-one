@@ -1,0 +1,9 @@
+term: { ru: 'One-hot вектор', en: 'One-hot vector' }
+short:
+  ru: 'Вектор из нулей с единицей на месте номера токена.'
+  en: 'A vector of zeros with a one at the token number.'
+long:
+  ru: 'Умножение one-hot вектора на матрицу просто выбирает строку, то есть это и есть эмбеддинг. Позже мы заменили его на gather (чтение по индексу), потому что матрица [позиции × словарь] стоила трети времени на GPU.'
+  en: 'Multiplying a one-hot vector by a matrix just selects a row, which is exactly an embedding. Later we replaced it with gather (indexed reads) because a [positions × vocabulary] matrix took a third of GPU time.'
+related: ['embedding']
+stages: ['02-bigram', '13-fast-training']

@@ -1,0 +1,9 @@
+term: { ru: 'Dropout', en: 'Dropout' }
+short:
+  ru: 'Случайное зануление активаций во время обучения против переобучения.'
+  en: 'Random zeroing of activations during training to fight overfitting.'
+long:
+  ru: 'Мы его не используем: корпус много больше, чем модель способна запомнить. Регуляризация планируется отдельным шагом 16.'
+  en: 'We do not use it: the corpus is much larger than the model can memorise. Regularisation is planned as a separate stage 16.'
+related: ['overfitting', 'weight-decay']
+stages: ['05-gpt']

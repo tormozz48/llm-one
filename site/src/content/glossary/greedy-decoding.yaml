@@ -1,0 +1,9 @@
+term: { ru: 'Жадный выбор (argmax)', en: 'Greedy decoding (argmax)' }
+short:
+  ru: 'Всегда брать самый вероятный токен.'
+  en: 'Always take the most likely token.'
+long:
+  ru: 'Детерминированно, но быстро зацикливается: «что я не могу сказать, что я не могу сказать…». Поэтому токен выбирают случайно по вероятностям, с температурой и top-p.'
+  en: 'Deterministic but quickly loops: "что я не могу сказать, что я не могу сказать…". That is why the token is sampled by probabilities, with temperature and top-p.'
+related: ['temperature', 'top-p', 'autoregressive']
+stages: ['02-bigram', '09-inference']

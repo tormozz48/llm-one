@@ -1,0 +1,9 @@
+term: { ru: 'Seed (зерно случайности)', en: 'Seed' }
+short:
+  ru: 'Число, которое делает случайность воспроизводимой.'
+  en: 'A number that makes randomness reproducible.'
+long:
+  ru: 'Одинаковый seed даёт одинаковые батчи и одинаковые тексты, поэтому эксперименты сравнимы. Но каждый вариант обучен один раз с одним seed, и разница порядка 0.01 близка к шуму.'
+  en: 'The same seed gives the same batches and the same texts, so experiments are comparable. But each variant was trained once with one seed and differences around 0.01 are close to noise.'
+related: ['batch', 'train-val-split']
+stages: ['01-tokenizer', '10-llama']

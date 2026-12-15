@@ -1,0 +1,9 @@
+term: { ru: 'Градиент', en: 'Gradient' }
+short:
+  ru: 'Для каждого параметра: как изменится loss, если его чуть увеличить.'
+  en: 'For each parameter: how the loss changes if it grows a little.'
+long:
+  ru: 'Положительный градиент значит «параметр надо уменьшать», отрицательный — «увеличивать». Градиенты всех параметров даёт один обратный проход (autograd); норма их вектора контролируется clipping.'
+  en: 'A positive gradient means "decrease the parameter", a negative one "increase it". One backward pass (autograd) yields the gradients of all parameters; the norm of their vector is controlled by clipping.'
+related: ['autograd', 'gradient-descent', 'gradient-clipping']
+stages: ['03-autograd']

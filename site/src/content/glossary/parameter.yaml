@@ -1,0 +1,9 @@
+term: { ru: 'Параметр (вес)', en: 'Parameter (weight)' }
+short:
+  ru: 'Число внутри модели, которое подбирается при обучении.'
+  en: 'A number inside the model that is tuned during training.'
+long:
+  ru: 'Размер модели считают в параметрах: биграмма 26 тыс., первый GPT 125 тыс., итоговая 12.2 млн. Параметры хранятся в матрицах (эмбеддинги, проекции внимания, MLP), и именно их меняет оптимизатор.'
+  en: 'Model size is counted in parameters: bigram 26K, the first GPT 125K, the final one 12.2M. Parameters are stored in matrices (embeddings, attention projections, MLP) and these are what the optimiser changes.'
+related: ['gradient', 'embedding']
+stages: ['02-bigram', '05-gpt', '15-bigger']

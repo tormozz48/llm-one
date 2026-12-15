@@ -1,0 +1,9 @@
+term: { ru: 'Тензор', en: 'Tensor' }
+short:
+  ru: 'Многомерный массив чисел, с которым работает tfjs.'
+  en: 'A multidimensional array of numbers that tfjs works with.'
+long:
+  ru: 'Одна операция над тензором (например matMul) заменяет тысячи скалярных узлов нашего autograd и выполняется оптимизированным кодом, поэтому tfjs в тысячу раз быстрее скалярной версии.'
+  en: 'One tensor operation (for example matMul) replaces thousands of scalar nodes of our autograd and runs optimised code, which makes tfjs about a thousand times faster than the scalar version.'
+related: ['autograd', 'webgpu']
+stages: ['03-autograd']
