@@ -1,5 +1,6 @@
 ---
-import { t, other, type Lang } from '../i18n';
+import { type Lang } from '../i18n';
+import Header from '../components/Header.astro';
 interface Props { lang: Lang; title: string; altPath: string; wide?: boolean }
 const { lang, title, altPath, wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -13,15 +14,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </head>
   <body>
     <div class="read-progress" aria-hidden="true"></div>
-    <header>
-      <a class="brand" href={`${base}/${lang}/`}>LLM-one</a>
-      <nav>
-        <a href={`${base}/${lang}/stages/`}>{t(lang, 'stages')}</a>
-        <a href={`${base}/${lang}/progress/`}>{t(lang, 'progress')}</a>
-        <a href={`${base}/${lang}/glossary/`}>{t(lang, 'glossary')}</a>
-        <a class="lang" href={`${base}/${other(lang)}/${altPath}`}>{other(lang).toUpperCase()}</a>
-      </nav>
-    </header>
+    <Header lang={lang} altPath={altPath} path={Astro.url.pathname} />
     <main class={wide ? 'wide' : ''}><slot /></main>
     <script>
       const bar = document.querySelector<HTMLElement>('.read-progress')!;
@@ -46,11 +39,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   @media (prefers-color-scheme: dark) { :root { --bg: #1c1815; --fg: #efe6d8; --muted: #a89c8c; --line: #3a322b; --card: #26211c; --code: #231e1a; --accent: #e8a46a; --p1: #7fb0e0; --p2: #c98bbd; --p3: #6fc4ae; --p4: #e8b84a; --p5: #ef8a6a; } }
   h1, h2, h3 { font-family: 'Iowan Old Style', 'Palatino Linotype', Charter, Georgia, serif; letter-spacing: -0.01em; }
   body { margin: 0; font: 17px/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
-  header { display: flex; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid #8884; }
-  header nav { display: flex; gap: 1.25rem; }
   a { color: var(--accent); }
   a.term { text-decoration: underline dotted; text-underline-offset: 3px; }
-  .brand { font-weight: 700; text-decoration: none; }
   main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
   main.wide { max-width: 78rem; }
   table { border-collapse: collapse; width: 100%; }
