@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { LANGS, t, type Lang } from '../../../i18n';
+import StagesSidebar from '../../../components/StagesSidebar.astro';
 import Base from '../../../layouts/Base.astro';
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -14,11 +15,20 @@ const items = data
   .map((d) => ({ d, p: prose.find((s) => s.id === `${d.id}/${lang}`) }))
   .filter((x) => x.p);
 ---
-<Base lang={lang} title={t(lang, 'stages')} altPath="stages/">
+<Base lang={lang} title={t(lang, 'stages')} altPath="stages/" wide>
+  <div class="layout">
+    <aside><StagesSidebar lang={lang} /></aside>
+    <div>
   <h1>{t(lang, 'stages')}</h1>
   <ul>
     {items.map(({ d, p }) => (
       <li><a href={`${base}/${lang}/stages/${d.id}/`}>{t(lang, 'step')} {d.data.step}. {p!.data.title}</a> — <span class="muted">{p!.data.summary}</span></li>
     ))}
   </ul>
+    </div>
+  </div>
 </Base>
+<style>
+  .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+</style>

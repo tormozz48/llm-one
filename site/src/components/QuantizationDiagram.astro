@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  ru: { cap: 'Точные числа (кружки) округляются до ближайшей «отметки» на шкале. Отметок мало, значит число занимает меньше места, но немного искажается. Здесь 8 отметок вместо бесконечного числа значений.', exact: 'точные веса', grid: 'доступные значения' },
+  en: { cap: 'Exact numbers (circles) are rounded to the nearest "mark" on a scale. With few marks a number takes less space but is slightly distorted. Here there are 8 marks instead of an endless number of values.', exact: 'exact weights', grid: 'available values' },
+}[lang];
+const levels = Array.from({ length: 8 }, (_, i) => -1 + (2 * i) / 7);
+const vals = [-0.83, -0.41, 0.07, 0.38, 0.9];
+const X = (v: number) => 30 + (v + 1) * 170;
+const near = (v: number) => levels.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
+---
+<figure class="diagram">
+  <svg viewBox="0 0 400 130" role="img" aria-label={L.cap}>
+    <line x1="30" y1="90" x2="370" y2="90" stroke="currentColor" stroke-opacity="0.5" />
+    {levels.map((l) => (<line x1={X(l)} y1="82" x2={X(l)} y2="98" stroke="#3b5bdb" stroke-width="2" />))}
+    {vals.map((v) => (<g><circle cx={X(v)} cy="40" r="6" fill="#e8590c" /><line x1={X(v)} y1="46" x2={X(near(v))} y2="82" stroke="#e8590c" stroke-dasharray="3 3" /></g>))}
+    <text x="30" y="20" class="ax" fill="#e8590c">{L.exact}</text>
+    <text x="30" y="120" class="ax" fill="#3b5bdb">{L.grid}</text>
+  </svg>
+  <figcaption class="muted">{L.cap}</figcaption>
+</figure>
+<style>
+  .diagram svg { width: 100%; max-width: 480px; height: auto; color: var(--fg); }
+  .ax { font-size: 12px; fill: var(--muted); }
+</style>

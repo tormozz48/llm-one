@@ -19,6 +19,14 @@ const ui = {
   related: { ru: 'См. также', en: 'See also' },
   usedIn: { ru: 'Этапы', en: 'Stages' },
   step: { ru: 'Этап', en: 'Stage' },
+  plain: { ru: 'Простыми словами', en: 'In plain words' },
+  analogy: { ru: 'Пример из жизни', en: 'A real-life example' },
+  technical: { ru: 'Технически', en: 'Technically' },
+  allTerms: { ru: 'Все термины', en: 'All terms' },
+  glossaryIntro: {
+    ru: 'Объяснения терминов, которыми мы пользуемся на всём пути. Выберите термин в меню слева.',
+    en: 'Explanations of the terms we use along the way. Pick a term in the menu on the left.',
+  },
   progress: { ru: 'Путь loss', en: 'Loss journey' },
 } satisfies Record<string, Localized>;
 

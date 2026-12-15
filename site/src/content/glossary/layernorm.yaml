@@ -8,3 +8,4 @@ long:
   en: 'Without it activation scale drifts from layer to layer. We put it before attention and the MLP (pre-norm), like GPT-2.'
 related: ['residual']
 stages: ['05-gpt']
+diagram: transformer-block

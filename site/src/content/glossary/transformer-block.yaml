@@ -8,3 +8,4 @@ long:
   en: 'x = x + Attention(Norm(x)); x = x + FFN(Norm(x)). A stack of such blocks plus embeddings and an output layer makes a GPT. Attention moves information between positions, the MLP computes within a position.'
 related: ['residual', 'multi-head', 'ffn', 'layernorm']
 stages: ['05-gpt']
+diagram: transformer-block

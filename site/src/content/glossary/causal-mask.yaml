@@ -8,3 +8,4 @@ long:
   en: 'During training the model predicts character t+1; if it could see it the task would be trivial. −10⁹ is added above the diagonal so softmax gives 0 there.'
 related: ['self-attention']
 stages: ['04-attention']
+diagram: attention-demo

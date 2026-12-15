@@ -8,3 +8,4 @@ long:
   en: 'Shrinks the KV cache by the number of heads per group. Llama 2 70B uses 8 k/v heads instead of 64: a 1.3 GB cache instead of 10.7. The extreme case, one pair for all heads, is called multi-query attention (MQA).'
 related: ['kv-cache', 'multi-head']
 stages: ['11-gqa']
+diagram: gqa

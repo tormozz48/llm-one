@@ -60,9 +60,12 @@ const glossary = defineCollection({
       'optimization',
       'generation',
     ]),
+    diagram: z.string().optional(), // id from components/TermDiagram.astro
     term: localized,
     short: localized,
     long: localized,
+    explain: localized.optional(), // plain-language explanation for a non-specialist (paragraphs split by a blank line)
+    analogy: localized.optional(), // an example from real life
     aliases: z
       .object({ ru: z.array(z.string()).default([]), en: z.array(z.string()).default([]) })
       .optional(),

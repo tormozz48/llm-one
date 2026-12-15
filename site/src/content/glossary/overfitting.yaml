@@ -8,3 +8,4 @@ long:
   en: 'Sign: train loss is noticeably lower than val loss. Small models on a large corpus hardly show it.'
 related: ['train-val-split']
 stages: ['02-bigram']
+diagram: overfitting

@@ -8,3 +8,4 @@ long:
   en: 'Three linear projections of the embedding. The query is compared with the key of every past position; the larger the dot product, the more weight its value receives. We divide by √H so softmax does not degenerate.'
 related: ['self-attention']
 stages: ['04-attention']
+diagram: attention-demo

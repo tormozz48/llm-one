@@ -8,3 +8,4 @@ long:
   en: 'A position builds a query, a key and a value. The weight of position j for position i comes from q_i·k_j normalised with softmax. This is the central idea of the transformer (2017).'
 related: ['qkv', 'causal-mask']
 stages: ['04-attention']
+diagram: attention-demo

@@ -8,3 +8,9 @@ long:
   en: 'A composition of linear layers is linear again, so without a nonlinearity two layers would be no stronger than one. In the mini MLP of stage 3 it is tanh, in GPT GELU, later SiLU inside SwiGLU.'
 related: ['gelu', 'swiglu', 'mlp']
 stages: ['03-autograd', '05-gpt', '10-llama']
+explain:
+  ru: "Функция активации — маленький «выключатель с оттенками» после каждого слоя нейронов. Без неё сколько слоёв ни складывай, получится всё та же простая пропорция, а не умение распознавать сложное. Нелинейность позволяет сети складывать из простых деталей сложные закономерности.\n\nПримеры: tanh «зажимает» значения между −1 и 1, ReLU обнуляет отрицательные, GELU и SiLU делают это плавно. В нашей модели использовались GELU, затем SiLU."
+  en: "An activation function is a small \"switch with shades\" after every layer of neurons. Without it, however many layers are stacked, the result stays the same simple proportion rather than an ability to recognise complex things. The nonlinearity lets the network assemble complex patterns from simple parts.\n\nExamples: tanh \"squeezes\" values between −1 and 1, ReLU zeroes negatives, GELU and SiLU do it smoothly. Our model used GELU and later SiLU."
+analogy:
+  ru: 'Регулятор яркости с «порогом»: пока сигнал слабый, лампа не горит, а при достаточном начинает светить. Ответ не просто пропорционален нажатию.'
+  en: 'A dimmer with a "threshold": while the signal is weak the lamp stays off, and once it is strong enough it begins to glow. The response is not merely proportional to the push.'

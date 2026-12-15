@@ -28,6 +28,16 @@ for (const id of terms) {
   for (const s of list(text, 'stages'))
     if (!stages.has(s)) errors.push(`glossary/${id}: unknown stage "${s}"`);
 }
+const registry = readFileSync(
+  new URL('../src/components/TermDiagram.astro', import.meta.url),
+  'utf8',
+);
+for (const id of terms) {
+  const text = readFileSync(join(root, 'glossary', `${id}.yaml`), 'utf8');
+  const m = text.match(/^diagram: (\S+)/m);
+  if (m && !new RegExp(`['"]?${m[1]}['"]?:`).test(registry))
+    errors.push(`glossary/${id}: unknown diagram "${m[1]}"`);
+}
 for (const id of stages) {
   for (const lang of ['ru', 'en']) {
     if (!existsSync(join(root, 'stages', id, `${lang}.mdx`)))

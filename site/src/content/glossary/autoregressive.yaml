@@ -8,3 +8,9 @@ long:
   en: 'This is how all modern language models generate. Every next token depends on all previous ones.'
 related: ['temperature', 'logits']
 stages: ['02-bigram']
+explain:
+  ru: "Авторегрессионная генерация означает: модель пишет текст по одному кусочку, и каждый новый кусочек выбирается с учётом всего, что уже написано, включая только что добавленное. Выбрали слово, дописали его к тексту, посмотрели на новый текст и выбрали следующее.\n\nТак пишут тексты все современные языковые модели. У этого есть неприятное следствие: ошибка в начале тянет за собой всё продолжение, потому что модель продолжает то, что уже написала."
+  en: "Autoregressive generation means the model writes a text one piece at a time and every new piece is chosen taking into account everything already written, including what was just added. Pick a word, append it to the text, look at the new text and pick the next one.\n\nAll modern language models write text this way. It has an unpleasant consequence: a mistake at the start drags the whole continuation along because the model continues what it has already written."
+analogy:
+  ru: 'Игра «слово за словом»: каждый игрок добавляет по одному слову, глядя на всю историю. Общий рассказ получается из последовательности коротких решений.'
+  en: 'The game of telling a story "one word at a time": each player adds one word looking at the whole history. A shared story emerges from a sequence of short decisions.'

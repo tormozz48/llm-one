@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { LANGS, CATEGORIES, categoryNames, t, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import GlossarySidebar from '../../../components/GlossarySidebar.astro';
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = await getCollection('glossary');
+---
+<Base lang={lang} title={t(lang, 'glossary')} altPath="glossary/" wide>
+  <div class="layout">
+    <aside><GlossarySidebar lang={lang} /></aside>
+    <div>
+      <h1>{t(lang, 'glossary')}</h1>
+      <p>{t(lang, 'glossaryIntro')}</p>
+      {CATEGORIES.map((c) => (
+        <section>
+          <h2>{categoryNames[c][lang]}</h2>
+          <ul class="cards">
+            {all.filter((x) => x.data.category === c).toSorted((a, b) => a.data.term[lang].localeCompare(b.data.term[lang], lang)).map((x) => (
+              <li><a href={`${base}/${lang}/glossary/${x.id}/`}><strong>{x.data.term[lang]}</strong></a><span class="muted">{x.data.short[lang]}</span></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+<style>
+  .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.6rem; }
+  .cards li { display: flex; flex-direction: column; border: 1px solid #8884; border-radius: 8px; padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+</style>

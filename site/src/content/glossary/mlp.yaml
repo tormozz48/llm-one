@@ -8,3 +8,9 @@ long:
   en: 'A neuron computes tanh(w·x + b). In stage 3 we built an MLP from the scalar nodes of our own autograd; in the transformer the same thing is called feed-forward and is applied to each position separately.'
 related: ['ffn', 'activation']
 stages: ['03-autograd', '05-gpt']
+explain:
+  ru: "MLP (многослойный перцептрон) — самая простая «нейросеть»: несколько слоёв «нейронов». Каждый нейрон берёт числа, умножает их на свои веса, складывает и пропускает через функцию активации. Слои идут друг за другом, и выход одного — вход следующего.\n\nВ трансформере такая сеть работает «внутри каждого слова» после внимания: внимание собирает информацию от соседей, а MLP её обдумывает. Именно здесь хранится большая часть «знаний» модели."
+  en: "An MLP (multilayer perceptron) is the simplest \"neural network\": several layers of \"neurons\". Each neuron takes numbers, multiplies them by its weights, sums them and passes the result through an activation function. Layers follow each other and one layer's output is the next layer's input.\n\nIn a transformer such a network works \"inside every word\" after attention: attention gathers information from neighbours and the MLP thinks it over. This is where most of the model's \"knowledge\" is stored."
+analogy:
+  ru: 'Конвейер на заводе: на каждой станции деталь немного обрабатывают, и после нескольких станций из заготовки получается готовое изделие.'
+  en: 'An assembly line in a factory: at each station the part is processed a little and after several stations a blank becomes a finished product.'

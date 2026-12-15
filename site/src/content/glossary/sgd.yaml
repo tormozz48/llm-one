@@ -8,3 +8,4 @@ long:
   en: 'Stochastic gradient descent with no memory of past steps. We used it on our own autograd; in tfjs models it was replaced by Adam and then AdamW.'
 related: ['gradient-descent', 'adam']
 stages: ['03-autograd']
+diagram: gradient-descent
