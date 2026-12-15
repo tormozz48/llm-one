@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Градиентный спуск', en: 'Gradient descent' }
 short:
   ru: 'Сдвиг параметров против градиента loss.'

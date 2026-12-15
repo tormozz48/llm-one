@@ -1,3 +1,4 @@
+category: metrics
 term: { ru: 'Контрольный прогон', en: 'Control run' }
 short:
   ru: 'Тот же эксперимент без проверяемого изменения.'

@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'GPT (decoder-only)', en: 'GPT (decoder-only)' }
 short:
   ru: 'Трансформер, который предсказывает следующий токен по предыдущим.'

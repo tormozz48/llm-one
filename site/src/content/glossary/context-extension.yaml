@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Расширение контекста', en: 'Context extension' }
 short:
   ru: 'Короткое дообучение на более длинных окнах в конце обучения.'

@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'μP (эвристика LR от ширины)', en: 'μP (LR width heuristic)' }
 short:
   ru: 'LR скрытых матриц обратно пропорционален ширине сети.'

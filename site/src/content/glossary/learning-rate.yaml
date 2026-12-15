@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Learning rate', en: 'Learning rate' }
 short:
   ru: 'Размер шага градиентного спуска; самый важный гиперпараметр обучения.'

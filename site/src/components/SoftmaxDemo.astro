@@ -33,6 +33,12 @@ const logits = [3.2, 2.4, 1.9, 1.5, 1.0, 0.2, -0.5, -1.5];
   .demo .pct { text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 <script>
+  const softmax = (z: number[]) => {
+    const m = Math.max(...z);
+    const e = z.map((v) => Math.exp(v - m));
+    const s = e.reduce((a, b) => a + b, 0);
+    return e.map((v) => v / s);
+  };
   document.querySelectorAll<HTMLElement>('.demo.softmax').forEach((root) => {
     const tokens: string[] = JSON.parse(root.dataset.tokens!);
     const logits: number[] = JSON.parse(root.dataset.logits!);
@@ -42,12 +48,6 @@ const logits = [3.2, 2.4, 1.9, 1.5, 1.0, 0.2, -0.5, -1.5];
     const out = (n: string) => root.querySelector<HTMLElement>(`[data-out=${n}]`)!;
     const bars = root.querySelector<HTMLElement>('[data-bars]')!;
     const info = root.querySelector<HTMLElement>('[data-info]')!;
-    const softmax = (z: number[]) => {
-      const m = Math.max(...z);
-      const e = z.map((v) => Math.exp(v - m));
-      const s = e.reduce((a, b) => a + b, 0);
-      return e.map((v) => v / s);
-    };
     const render = () => {
       const T = Number(inp('t').value);
       const k = Number(inp('k').value);

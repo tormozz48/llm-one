@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Dropout', en: 'Dropout' }
 short:
   ru: 'Случайное зануление активаций во время обучения против переобучения.'

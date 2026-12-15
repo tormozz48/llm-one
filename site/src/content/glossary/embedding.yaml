@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'Эмбеддинг', en: 'Embedding' }
 short:
   ru: 'Обучаемый вектор для токена (или позиции).'

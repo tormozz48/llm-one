@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'LayerNorm', en: 'LayerNorm' }
 short:
   ru: 'Нормирует вектор каждой позиции к среднему 0 и дисперсии 1.'

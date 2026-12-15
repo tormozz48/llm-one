@@ -1,3 +1,4 @@
+category: generation
 term: { ru: 'top-p (nucleus sampling)', en: 'top-p (nucleus sampling)' }
 short:
   ru: 'Берёт самые вероятные токены, пока их сумма не достигнет p.'

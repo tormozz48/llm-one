@@ -1,3 +1,4 @@
+category: generation
 term: { ru: 'Авторегрессионная генерация', en: 'Autoregressive generation' }
 short:
   ru: 'Модель выбирает токен, дописывает его в контекст и повторяет.'

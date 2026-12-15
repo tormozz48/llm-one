@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Предразбиение на слова', en: 'Pre-tokenisation' }
 short:
   ru: 'Перед BPE текст режется на «слова» регулярным выражением.'

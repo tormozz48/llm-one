@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Adam', en: 'Adam' }
 short:
   ru: 'Оптимизатор с отдельным размером шага для каждого параметра.'

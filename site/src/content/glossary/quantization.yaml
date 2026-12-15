@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'Квантование', en: 'Quantization' }
 short:
   ru: 'Замена float32 на маленькие целые с общим множителем.'

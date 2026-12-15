@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'RoPE', en: 'RoPE' }
 short:
   ru: 'Позиция поворачивает векторы query и key, а не прибавляется к токену.'

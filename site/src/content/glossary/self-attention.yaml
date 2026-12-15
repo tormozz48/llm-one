@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Self-attention', en: 'Self-attention' }
 short:
   ru: 'Каждая позиция собирает информацию с предыдущих, взвешивая их по содержимому.'

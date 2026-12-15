@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Токен <unk>', en: 'The <unk> token' }
 short:
   ru: 'Особый токен для редких символов, которых нет в словаре.'

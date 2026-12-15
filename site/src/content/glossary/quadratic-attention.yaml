@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Квадратичная стоимость внимания', en: 'Quadratic cost of attention' }
 short:
   ru: 'Матрица внимания T×T растёт как квадрат длины контекста.'

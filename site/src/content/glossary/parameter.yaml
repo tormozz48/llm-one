@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'Параметр (вес)', en: 'Parameter (weight)' }
 short:
   ru: 'Число внутри модели, которое подбирается при обучении.'

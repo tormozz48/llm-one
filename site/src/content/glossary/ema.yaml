@@ -1,3 +1,4 @@
+category: training
 term: { ru: EMA весов, en: Weight EMA }
 short:
   ru: Скользящее среднее весов модели во время обучения.

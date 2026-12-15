@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'GELU', en: 'GELU' }
 short:
   ru: 'Гладкая версия ReLU: x·Φ(x).'

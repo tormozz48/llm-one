@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'Профилирование', en: 'Profiling' }
 short:
   ru: 'Измерение, куда уходит время, прежде чем что-то ускорять.'

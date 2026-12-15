@@ -1,7 +1,7 @@
 ---
 import { t, other, type Lang } from '../i18n';
-interface Props { lang: Lang; title: string; altPath: string }
-const { lang, title, altPath } = Astro.props;
+interface Props { lang: Lang; title: string; altPath: string; wide?: boolean }
+const { lang, title, altPath, wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <a class="lang" href={`${base}/${other(lang)}/${altPath}`}>{other(lang).toUpperCase()}</a>
       </nav>
     </header>
-    <main><slot /></main>
+    <main class={wide ? 'wide' : ''}><slot /></main>
   </body>
 </html>
 <style is:global>
@@ -34,6 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   a.term { text-decoration: underline dotted; text-underline-offset: 3px; }
   .brand { font-weight: 700; text-decoration: none; }
   main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  main.wide { max-width: 78rem; }
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #8884; }
   pre, blockquote { overflow-x: auto; }

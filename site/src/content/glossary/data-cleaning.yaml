@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Очистка данных', en: 'Data cleaning' }
 short:
   ru: 'Удаление мусора из текста до обучения.'

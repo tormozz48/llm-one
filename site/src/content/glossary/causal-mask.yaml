@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Каузальная маска', en: 'Causal mask' }
 short:
   ru: 'Запрещает позиции смотреть в будущее.'

@@ -1,3 +1,4 @@
+category: metrics
 term: { ru: 'Законы масштабирования', en: 'Scaling laws' }
 short:
   ru: 'Как loss зависит от размера модели, данных и вычислений.'

@@ -23,7 +23,7 @@ function loadTerms(dir) {
   }
   const out = {};
   for (const lang of ['ru', 'en']) {
-    const names = [...byLang[lang].keys()].sort((a, b) => b.length - a.length);
+    const names = [...byLang[lang].keys()].toSorted((a, b) => b.length - a.length);
     const suffix = lang === 'ru' ? '[\\p{L}]{0,3}' : '';
     out[lang] = {
       map: byLang[lang],

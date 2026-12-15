@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Weight decay', en: 'Weight decay' }
 short:
   ru: 'Тянет веса к нулю, чтобы модель не опиралась на отдельные признаки.'

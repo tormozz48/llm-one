@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Правило слияния', en: 'Merge rule' }
 short:
   ru: 'Запись «пара A + B → новый токен», выученная BPE.'

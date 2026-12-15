@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Gradient clipping', en: 'Gradient clipping' }
 short:
   ru: 'Ограничивает длину градиента, сохраняя направление.'

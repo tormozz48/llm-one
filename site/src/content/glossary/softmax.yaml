@@ -1,3 +1,4 @@
+category: basics
 term: { ru: 'Softmax', en: 'Softmax' }
 short:
   ru: 'Превращает логиты в вероятности, сумма которых равна 1.'

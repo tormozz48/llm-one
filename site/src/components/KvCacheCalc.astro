@@ -33,19 +33,19 @@ const fields = [['layers', L.layers], ['kv', L.kv], ['hd', L.hd], ['ctx', L.ctx]
   .demo.kv .result { font-size: 1.1rem; }
 </style>
 <script>
+  const fmt = (b: number) => {
+    const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let i = 0;
+    while (b >= 1024 && i < u.length - 1) {
+      b /= 1024;
+      i++;
+    }
+    return `${b.toFixed(b < 10 ? 2 : 1)} ${u[i]}`;
+  };
   document.querySelectorAll<HTMLElement>('.demo.kv').forEach((root) => {
     const ids = ['layers', 'kv', 'hd', 'ctx', 'bytes'];
     const inputs = ids.map((id) => root.querySelector<HTMLInputElement>(`[data-f=${id}]`)!);
     const result = root.querySelector<HTMLElement>('[data-result]')!;
-    const fmt = (b: number) => {
-      const u = ['B', 'KB', 'MB', 'GB', 'TB'];
-      let i = 0;
-      while (b >= 1024 && i < u.length - 1) {
-        b /= 1024;
-        i++;
-      }
-      return `${b.toFixed(b < 10 ? 2 : 1)} ${u[i]}`;
-    };
     const render = () => {
       const [l, kv, hd, ctx, by] = inputs.map((i) => Math.max(1, Number(i.value) || 1)) as [number, number, number, number, number];
       result.textContent = fmt(2 * l * kv * hd * ctx * by);

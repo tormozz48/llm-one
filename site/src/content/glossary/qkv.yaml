@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Query, Key, Value', en: 'Query, Key, Value' }
 short:
   ru: 'Что позиция ищет, что содержит и что отдаст.'

@@ -51,6 +51,15 @@ const stageData = defineCollection({
 const glossary = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/glossary' }),
   schema: z.object({
+    category: z.enum([
+      'basics',
+      'data',
+      'architecture',
+      'training',
+      'metrics',
+      'optimization',
+      'generation',
+    ]),
     term: localized,
     short: localized,
     long: localized,

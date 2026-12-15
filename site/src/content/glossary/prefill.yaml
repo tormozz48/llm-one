@@ -1,3 +1,4 @@
+category: generation
 term: { ru: 'Prefill и инкрементальный шаг', en: 'Prefill and incremental step' }
 short:
   ru: 'Сначала подсказка обрабатывается целиком, затем по одному токену.'

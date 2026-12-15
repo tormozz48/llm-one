@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Multi-head attention', en: 'Multi-head attention' }
 short:
   ru: 'Несколько голов внимания с разными картами, результаты склеиваются.'

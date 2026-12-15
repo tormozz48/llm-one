@@ -1,3 +1,4 @@
+category: metrics
 term: { ru: 'Loss на символ', en: 'Loss per character' }
 short:
   ru: 'Честная мера для сравнения моделей с разными токенизаторами.'

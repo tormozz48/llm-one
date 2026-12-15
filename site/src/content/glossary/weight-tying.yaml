@@ -1,3 +1,4 @@
+category: architecture
 term: { ru: 'Weight tying', en: 'Weight tying' }
 short:
   ru: 'Выходной слой использует ту же матрицу, что и эмбеддинг.'

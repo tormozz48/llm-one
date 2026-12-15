@@ -1,3 +1,4 @@
+category: training
 term: { ru: 'Autograd', en: 'Autograd' }
 short:
   ru: 'Автоматическое вычисление градиентов обратным проходом по графу операций.'

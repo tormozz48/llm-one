@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Длина контекста', en: 'Context length' }
 short:
   ru: 'Максимум токенов, которые модель видит за один раз.'

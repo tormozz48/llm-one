@@ -1,3 +1,4 @@
+category: optimization
 term: { ru: 'float32, int8, int4', en: 'float32, int8, int4' }
 short:
   ru: 'Форматы числа: 32 бита, 8 бит и 4 бита.'

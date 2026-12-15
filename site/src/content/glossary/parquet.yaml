@@ -1,3 +1,4 @@
+category: data
 term: { ru: 'Parquet', en: 'Parquet' }
 short:
   ru: 'Колоночный формат файлов; столбец text читается отдельно.'
