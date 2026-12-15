@@ -1,5 +1,15 @@
 # Step 8. Our own BPE tokenizer
 
+## How it went
+
+My model read text one letter at a time, and that was starting to feel awkward: its context of 128 tokens held about one sentence. Real large models cut text into pieces of words, so I decided to write such a tokenizer myself. The idea turned out to be childishly simple: find the most frequent pair of neighboring pieces, glue it into a new one, and repeat until the vocabulary grows to 4000.
+
+I enjoyed watching what came out. First it glues a space to a common letter and short syllables, and at the very end whole words like " подошла" appear. The phrase "Мой дядя самых честных правил" shrank from 29 tokens to 11. A naive version would have taken forever, but after a couple of tricks training took about 15 seconds.
+
+Comparing the models was tricky: error per token cannot be compared with error per letter, so I measured error per character. It came to 1.266 against 1.453, the biggest gain since the transformer appeared. To be fair, though: the model grew to 3.3 million parameters instead of 1.8, a step took longer, and in the same number of steps it saw three times more text.
+
+There was also a funny trap. A prompt ending in a space produced text with double spaces, because the space is glued to the start of the next word. Next I turned to making the model write faster.
+
 So far the model has seen text letter by letter: a token equals one character, with a
 vocabulary of 161 tokens. Modern LLMs do not work this way. GPT-2/3/4, Llama, and almost
 all the others cut text into **word pieces** with the BPE algorithm (byte-pair encoding).

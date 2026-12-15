@@ -1,5 +1,15 @@
 # Step 23. Long training with the best settings
 
+## How it went
+
+This was the step all the previous ones had been leading to: gathering everything that worked into one long run. Twenty thousand steps instead of three thousand, then the context extension, then fine-tuning on literature. Training took about an hour and a half, and I glanced at the log from time to time. Once the run was interrupted at step 14,000, and I simply resumed from the saved point.
+
+What surprised me most was that almost all of the gain came not from some clever trick but from how long it trained: the error fell by 0.157 per character. It turned out that at three thousand steps the model had been badly undertrained, it just had not been given enough text. The context extension and the fine-tuning added their share, and in total the error on literature dropped from 1.448 to 1.237 without making the model bigger.
+
+But the nicest part was not the number but the text. Before, nearly every sixth word was made up, like "Моакинович", while now 96.7% of the words are real. Dialogue with dashes appeared, and phrases like "кроткий денщик" (a meek orderly).
+
+There is still no meaning in the text, though: characters change every sentence, and Moscow turns out to be the capital of a nonexistent district. That is normal for 2.5 million parameters. This is where the project stands now: the model firmly handles the form of Russian, and the next big step is a model 5 to 10 times larger.
+
 ## The recipe
 
 Everything that worked in steps 18–22, together. The model size is unchanged: 4 layers ×

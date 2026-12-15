@@ -7,7 +7,7 @@ long:
   ru: 'Слишком маленький не дойдёт до хорошей точки, слишком большой даёт скачки или расходимость. Малым моделям обычно подходит LR больше, чем большим. У нас оптимум 4e-3 для 2.5 млн параметров.'
   en: 'Too small never reaches a good point, too large causes jumps or divergence. Small models usually take a larger LR than large ones. Our optimum is 4e-3 for 2.5M parameters.'
 related: ['warmup-cosine', 'adamw']
-stages: [21-tuning]
+stages: [15-bigger, 18-eval-ema, 21-tuning]
 diagram: learning-rate
 explain:
   ru: "После того как мы выяснили, в какую сторону двигать каждое число модели, нужно решить, на сколько именно двигать. Это и задаёт learning rate, по-русски «скорость обучения». Это просто маленькое число, на которое умножается каждый шаг.\n\nЕсли шаги слишком крошечные, модель будет учиться мучительно долго. Если слишком большие, она будет перепрыгивать хорошие значения, и обучение развалится. Нужна золотая середина."

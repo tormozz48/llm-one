@@ -1,5 +1,13 @@
 # Step 6. RoPE: positions via rotation
 
+## How it went
+
+What bothered me was how my model learned the order of letters. Every position got its own learned vector, like a coat-check ticket, and the model had to memorize separately that positions 57 and 55 resemble positions 12 and 10. For position 129 there simply was no ticket. For language, what matters is "two letters earlier", not "position 57".
+
+The fix I found is called RoPE, and I liked how simple it is: instead of adding a position, you use it to rotate the vectors inside attention, a bit like the hands of a clock. When both vectors are rotated, only the difference between positions survives the comparison, and the absolute numbers cancel out. A test confirmed it: the score for the pair of positions (5, 2) matched the score for (9, 6).
+
+I ran the same experiment as before, changing only the positions, and RoPE learned faster: by the end the validation error was 1.534 against 1.573, and the model had 24,576 fewer parameters. A step got a bit slower, about 280 milliseconds instead of 240. I also noticed a warning sign: for the first time the error on training text (1.495) pulled away from the validation one, so the model had started to memorize a little. That suggested it was time to teach it more seriously.
+
 ## What is wrong with learned positions
 
 So far the model learned the order of characters from **learned position embeddings**: a

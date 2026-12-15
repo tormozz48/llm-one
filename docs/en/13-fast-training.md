@@ -1,5 +1,13 @@
 # Step 13. Fast training: profiling and bottlenecks
 
+## How it went
+
+I was about to make the model bigger and train it longer, and suddenly realized I had no idea where the time was going right now. The usual advice is to measure first and speed up afterwards. So I built a profiler (a kind of stopwatch that times every part of a training step), fully convinced that copying weights between threads was to blame.
+
+I was wrong. That copying took just 2%. What I found instead was a hidden time thief: checking the model's quality took 55 seconds, which added up to 6.5 minutes out of 20. I never saw it in the log, because the log showed time per step, not time per check. There was also a small thing: a plain loop over indices turned out to be several times faster than the prettier loop over elements. And the GPU was spending a third of its time on operations the size of the whole vocabulary.
+
+After I fixed it all, the check took 0.7 seconds, a step got about 1.9 times faster, and training shrank from 19.6 to 13.7 minutes, with the loss unchanged. I also wondered whether rewriting everything in Rust would help, and it turned out it would barely matter. Now I could confidently go for more data and a bigger model.
+
 For the model to write coherent text, it has to be made larger and trained on more data
 (steps 14–17). Each of these changes multiplies training time, so first we need to
 understand where the time goes now. The rule of optimization: **measure first, speed up

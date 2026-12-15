@@ -1,5 +1,15 @@
 # Step 19. Fine-tuning on literature
 
+## How it went
+
+My model was learning from a mix of Wikipedia and books, and books made up only sixteen percent of it. I wanted it to write like Russian classics, but the opposite happened: on literature its error even crept up, from 1.27 to 1.45 per character. A tiny model simply had no room for two styles at once.
+
+Then I remembered how the big models are trained. First they read everything and absorb the language, and then they get a short specialised course on the material you actually care about, like a graduate sent on a narrow internship. That is called fine-tuning. I took the finished model and fed it only literature, with a small step size so it would not trample what it already knew.
+
+First I checked that I wasn't fooling myself: maybe the gain came just from the model studying longer. So I ran the same number of steps on the whole corpus. That improved literature by only 0.025, while fine-tuning gave 0.109. The honest gain from specialising, 0.084, turned out to be bigger than all the earlier improvements put together.
+
+There was a price: on Wikipedia the error rose from 1.29 to 1.48, so the model quickly forgot what it was no longer taught. But the text began to look like nineteenth-century prose, with dialogue and dashes. I took this recipe into the long training run.
+
 ## The idea
 
 After step 14 the model learns on a corpus where literature is only 16%. Its small capacity

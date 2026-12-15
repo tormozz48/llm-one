@@ -1,5 +1,13 @@
 # Step 22. Network shape at the same parameter count
 
+## How it went
+
+After tuning the settings, one question kept nagging me: is the network itself even built the right way? The same two and a half million parameters can be assembled in different ways, like the same pile of bricks turned into a tall tower or a low wide house. Many thin layers, where the text is processed step by step, or a few wide ones, where each word is described more richly.
+
+I tested four shapes with the same budget. I expected one of them to be noticeably better, and I waited for it with interest. But the winner was the one I already had, 4 layers of 192. The deep 8-layer network was both worse and 60% slower: layers are computed one after another, and tiny matrices load the graphics card poorly. Three layers lost slightly, by 0.005: three processing steps are already a bit too few.
+
+It was slightly disappointing that the idea gave no gain, but the result is useful. It says the model is already close to the best layout for its size, and shuffling the bricks further is pointless. The only thing left is to let it learn for longer, and that is exactly what I did in the next step.
+
 ## The idea
 
 The same ~2.5M parameters can be laid out in different ways: many thin layers or a few wide

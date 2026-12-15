@@ -1,5 +1,15 @@
 # Step 21. Tuning LR and batch size
 
+## How it went
+
+I had an uneasy thought: I had set the training settings back in the early steps, when both the model and the corpus were different, and had never checked them since. The most important one, the learning rate, is the size of the step the model uses to correct itself after each mistake. Too small, and it will not reach a good place in time; too large, and it gets thrown from side to side.
+
+So I held a small fair tournament: the same 3000 steps every time, changing one setting at a time. I had read that small models usually like a bigger step than huge ones, and indeed, when I raised it from 2e-3 to 4e-3, the error dropped by 0.010. After that came a plateau, 6e-3 added nothing, so I picked the calmer value.
+
+There were pleasant little discoveries too. Averaging the weights helped more when they jittered more. And if the step is shrunk almost to zero near the end, the last few hundred steps are simply wasted.
+
+One more finding puzzled me a bit: with batch size 64 the training log showed a strange loss, 1.86 instead of the real 1.31, even though the model itself trained fine. I never checked the cause. But I got a new baseline, 1.3104 instead of 1.3184, and moved on.
+
 ## The idea
 
 The training hyperparameters were inherited from the early steps, when the model and the

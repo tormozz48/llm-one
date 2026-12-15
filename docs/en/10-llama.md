@@ -1,5 +1,15 @@
 # Step 10. Llama-style details: RMSNorm, SwiGLU, weight tying
 
+## How it went
+
+My model was built like GPT-2 from 2019, and I got curious how it differs from modern models like Llama. It turned out the skeleton is almost the same and the differences are in the details, so I decided to swap three of them, one by one.
+
+The first, RMSNorm, simply drops the subtraction of the mean from normalization: the authors showed that it is the scaling that stabilizes training. The second, SwiGLU, puts "gates" into the block: one part proposes values and another decides how much of each to let through. Amusingly, the author of that idea wrote quite honestly that its success should be credited to "divine benevolence". The third, weight tying, uses the same table both for reading tokens in and for choosing the next one out.
+
+The first two swaps gave a small but steady gain: 1.254 against 1.266 at every stage of training. The third removed 23% of the parameters, from 3.32 to 2.54 million, and sped a step up from roughly 390 to 300 milliseconds, while quality barely slipped: 1.270. I keep the caveat in mind: each variant was trained once, and a difference of 0.01 is close to noise, so it should be read as "no worse", not as exact numbers.
+
+In the end I kept the full Llama style: the model became smaller and faster, with text of the same quality.
+
 Our GPT is built like GPT-2 (2019). Models from 2023–2025 (Llama, Mistral, Qwen,
 Gemma) share the same skeleton: embeddings, "attention + MLP" blocks with residual
 connections and normalization, and an output layer. The details differ. We already did

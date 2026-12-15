@@ -1,5 +1,15 @@
 # Step 4. Self-attention: a single attention head
 
+## How it went
+
+What annoyed me about the bigram was that after "пр" and after just "р" it predicted the same thing, even though in the first case a vowel almost surely comes next. It needed to look back, so I took on attention, the central idea of transformers.
+
+Imagine every letter asks "what do I need?", and each earlier letter answers "here is what I have". The better the question fits the answer, the more attention the letter pays to that spot. I also forbade peeking into the future, otherwise the task becomes far too easy.
+
+The result first disappointed me a little: an error of 2.50 against 2.60 for the bigram, a modest gain. So I printed a map of attention to see where the head was looking, and things fell into place. It was looking at itself almost all the time. Its output was the only road to the answer, so it had to carry the current letter along instead of searching for context.
+
+It is nice when a failure points so clearly to the next move. Let the current letter bypass attention, and add several heads so they can look in different places. I also noticed the price: a step got about three times slower, because attention grows quadratically with the length of the context.
+
 ## The problem with the bigram
 
 A bigram sees only the current character. After "пр" and after "р" it predicts the same thing,

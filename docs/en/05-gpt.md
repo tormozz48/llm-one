@@ -1,5 +1,15 @@
 # Step 5. The transformer block: a small GPT
 
+## How it went
+
+After the single-head experiment I knew what was missing: the current letter must bypass attention, and I needed several heads. So I assembled a proper transformer block from four additions and stacked two of them. The result was a small GPT with 124,961 parameters.
+
+One of the additions I liked especially: while attention moves information between letters, a separate small network thinks about each position on its own. Together they work like "talk it over, then think".
+
+Training took about sixteen minutes, and I watched the error fall with real interest: from 5.08 to 2.01. That is a bigger jump than from the bigram to one head, and I had not expected it. For the first time the text looked seriously like Russian, with real words such as "она", "не хотела", "голова" and familiar word endings.
+
+Then I peeked inside to see how the work had been divided. The heads in the first block look one or two letters back and collect small letter combinations, while the heads in the second cover a whole word. The error was still falling at the end, so the model is under-trained. The steps, though, were painfully slow, because everything runs in a single thread. That is where the next step began.
+
 ## What is wrong with a single head
 
 In step 4 a single attention head almost always looked at the current character: its output was the

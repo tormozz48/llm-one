@@ -1,5 +1,15 @@
 # Step 9. Inference: KV cache and top-p
 
+## How it went
+
+Once the model was finally trained, it bothered me how wastefully it wrote text. To produce the hundredth token, it re-read all the previous 99 again, although it had already worked everything out about them on the previous step. It is like re-reading a book from page one every time you want to write the next word.
+
+The fix is called a KV cache: the keys and values of past tokens can be computed once and kept, like a set of study notes. The trickiest part was shifting positions and the mask carefully, but a test showed the cached result matches a full recomputation almost to the last digit. And at 256 tokens the time per token fell from 44.4 to 2.9 milliseconds, a 15-fold speedup. The cache costs little on our model, around 800 KB.
+
+Then I ran into a different problem: if you always pick the most likely word, the text loops ("I cannot say that I cannot say..."). Random picking, on the other hand, sometimes drags nonsense out of the long tail of rare tokens. Top-p helped: at every step you keep just as many options as it takes to collect the chosen share of probability. Where the model is sure, one token remains; where it doubts, hundreds do.
+
+Generation became fast and pleasant, and I could go back to the model itself.
+
 The model is trained, and now it needs to be **used** quickly and well. This step covers
 two techniques found in any text generation system: the KV cache speeds up generation, and
 top-p (nucleus sampling) improves the choice of the next token.

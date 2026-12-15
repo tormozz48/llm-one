@@ -1,5 +1,13 @@
 # Step 12. int8 and int4 quantization
 
+## How it went
+
+At some point I caught myself wondering: Llama 3 8B weighs 32 GB in its usual form, yet people run it on laptops in about five. How? The answer is quantization: instead of exact decimal numbers, store small whole numbers plus one shared multiplier per group. It is like swapping a precise ruler for a coarser one with a clearly labelled scale.
+
+I expected the model to get noticeably dumber. At first it did: with a single multiplier for a whole matrix, the 4-bit version simply wrecked the model, a loss of 0.16 per character. The click came when I gave every 32 neighbouring numbers their own multiplier. The loss dropped to 0.012 and the file got 6.3 times smaller. The 8-bit version was literally free, with no visible loss.
+
+One letdown: the model did not get faster. Our library can only multiply ordinary numbers, so the weights are unpacked again on loading, and the gain is only in file size. Still, it was satisfying to watch a simple idea about groups save the quality. Now a small model can be carried around, which made me want to look at how to train it faster.
+
 ## Why
 
 Trained weights are stored in float32: 4 bytes per number. Llama 3 8B weighs 32 GB in

@@ -1,5 +1,13 @@
 # Step 14. More data: literature and Wikipedia
 
+## How it went
+
+My model had been learning from the prose of six classic authors, and the numbers showed it had started simply memorizing the texts: it did visibly better on the training part than on the held-out part. I decided to give it a lot more to read and added a piece of the Russian Wikipedia. The corpus grew from 17 to 249 million characters, about 15 times.
+
+The first run both amused and upset me. The model started producing lines like "See also: :Category:Events". Those are the tail ends of articles, service sections full of links, and Wikipedia has plenty of them, so the model learned them quickly and with great enthusiasm. I had to write a cleaner: it cuts articles at "See also", removes categories, and throws out stubs and list pages. I also removed stress marks, which were confusing the tokenizer.
+
+The result was two-sided. The gap between training and checking almost vanished, so the model stopped memorizing. But it got worse on literature, and the text started to sound encyclopedic, since Wikipedia is now 84% of the mix. Honestly, more data alone did not help a small model. But it prepared the ground for the next step: a bigger model would no longer learn everything by heart.
+
 Until this step the model was trained on the prose of six classic authors: 17 million
 characters, 5 million BPE tokens. Over 3000 steps the model saw each token about 2.5
 times, and the gap between train and val (3.70 versus 3.97) showed that it had started
