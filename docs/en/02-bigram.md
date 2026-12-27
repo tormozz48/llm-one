@@ -39,15 +39,17 @@ How do we tell whether the model is good? We look at the probability it gave to 
 next token and take the negative logarithm:
 
 ```
-loss = -log p(correct token)
+loss = −ln p(correct token)
 ```
 
-| probability the model gave the correct token | loss          |
-| -------------------------------------------- | ------------- |
-| 1.0 (confident and right)                    | 0             |
-| 0.5                                          | 0.69          |
-| 1/161 (guessing at random)                   | ln 161 = 5.08 |
-| 0.001 (confident and wrong)                  | 6.9           |
+| probability the model gave the correct token | loss                       |
+| -------------------------------------------- | -------------------------- |
+| 1.0 (confident and right)                    | −ln 1 = 0                  |
+| 0.5                                          | −ln 0.5 = 0.69             |
+| 1/161 (guessing at random)                   | −ln(1/161) = ln 161 = 5.08 |
+| 0.001 (confident and wrong)                  | −ln 0.001 = 6.9            |
+
+The minus sign is there because a probability is at most 1, so ln p ≤ 0: the logarithm itself is zero or negative, while a penalty should be positive. With the minus, the smaller p is, the bigger the loss.
 
 The loss is averaged over all positions in the batch. This gives an important reference point: an untrained
 model with identical logits yields **ln(V) = 5.081**. If the starting loss is much larger,
